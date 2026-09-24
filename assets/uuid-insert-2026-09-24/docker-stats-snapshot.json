@@ -1,0 +1,15 @@
+{
+  "captured_at_utc": "2026-09-24T08:32:13.494102+00:00",
+  "kind": "single_during_run_snapshot_not_time_series",
+  "stats": {
+    "BlockIO": "4.07GB / 35.6GB",
+    "CPUPerc": "39.66%",
+    "Container": "getddo-uuid-bench-20260924-172206-7d9d",
+    "ID": "5654a36c1a93",
+    "MemPerc": "55.97%",
+    "MemUsage": "573.1MiB / 1GiB",
+    "Name": "getddo-uuid-bench-20260924-172206-7d9d",
+    "NetIO": "2.33GB / 2.33MB",
+    "PIDs": "36"
+  }
+}

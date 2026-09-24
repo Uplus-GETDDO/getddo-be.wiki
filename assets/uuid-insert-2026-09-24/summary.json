@@ -1,0 +1,236 @@
+{
+  "measurement_count": 24,
+  "warmup_count": 2,
+  "groups": [
+    {
+      "rows": 100000,
+      "version": 4,
+      "samples": 6,
+      "generation_ms": {
+        "median": 25.4715,
+        "min": 21.158,
+        "max": 52.962
+      },
+      "insert_commit_ms": {
+        "median": 5120.7835,
+        "min": 5027.107,
+        "max": 7986.624
+      },
+      "rows_per_second": {
+        "median": 19530.182,
+        "min": 12520.935,
+        "max": 19892.158
+      },
+      "page_splits": {
+        "median": 2819.5,
+        "min": 2802.0,
+        "max": 2844.0
+      },
+      "buffer_pool_reads": {
+        "median": 76.0,
+        "min": 2.0,
+        "max": 321.0
+      },
+      "buffer_pool_read_requests": {
+        "median": 425847.0,
+        "min": 424846.0,
+        "max": 426031.0
+      },
+      "data_written_bytes": {
+        "median": 154507520.0,
+        "min": 136811008.0,
+        "max": 174626304.0
+      },
+      "primary_index_pages": {
+        "median": 3241.0,
+        "min": 3241.0,
+        "max": 3305.0
+      },
+      "adjacent_inversions": {
+        "median": 50020.5,
+        "min": 49904.0,
+        "max": 50051.0
+      }
+    },
+    {
+      "rows": 100000,
+      "version": 7,
+      "samples": 6,
+      "generation_ms": {
+        "median": 28.1355,
+        "min": 24.41,
+        "max": 57.174
+      },
+      "insert_commit_ms": {
+        "median": 4215.892,
+        "min": 3791.788,
+        "max": 7267.387
+      },
+      "rows_per_second": {
+        "median": 23728.8235,
+        "min": 13760.104,
+        "max": 26372.785
+      },
+      "page_splits": {
+        "median": 2003.0,
+        "min": 2003.0,
+        "max": 2003.0
+      },
+      "buffer_pool_reads": {
+        "median": 72.0,
+        "min": 0.0,
+        "max": 170.0
+      },
+      "buffer_pool_read_requests": {
+        "median": 396119.5,
+        "min": 395947.0,
+        "max": 396549.0
+      },
+      "data_written_bytes": {
+        "median": 88855808.0,
+        "min": 67581952.0,
+        "max": 119457280.0
+      },
+      "primary_index_pages": {
+        "median": 2021.0,
+        "min": 2021.0,
+        "max": 2021.0
+      },
+      "adjacent_inversions": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "rows": 500000,
+      "version": 4,
+      "samples": 6,
+      "generation_ms": {
+        "median": 150.6285,
+        "min": 127.369,
+        "max": 208.657
+      },
+      "insert_commit_ms": {
+        "median": 163652.1685,
+        "min": 156904.107,
+        "max": 171791.824
+      },
+      "rows_per_second": {
+        "median": 3055.3545,
+        "min": 2910.499,
+        "max": 3186.66
+      },
+      "page_splits": {
+        "median": 14113.0,
+        "min": 14075.0,
+        "max": 14152.0
+      },
+      "buffer_pool_reads": {
+        "median": 67412.0,
+        "min": 66790.0,
+        "max": 67888.0
+      },
+      "buffer_pool_read_requests": {
+        "median": 2292005.0,
+        "min": 2291694.0,
+        "max": 2292876.0
+      },
+      "data_written_bytes": {
+        "median": 4775019008.0,
+        "min": 4516756992.0,
+        "max": 5112006144.0
+      },
+      "primary_index_pages": {
+        "median": 16224.0,
+        "min": 16190.0,
+        "max": 16256.0
+      },
+      "adjacent_inversions": {
+        "median": 249880.5,
+        "min": 249782.0,
+        "max": 249972.0
+      }
+    },
+    {
+      "rows": 500000,
+      "version": 7,
+      "samples": 6,
+      "generation_ms": {
+        "median": 166.8065,
+        "min": 156.332,
+        "max": 180.661
+      },
+      "insert_commit_ms": {
+        "median": 19856.3745,
+        "min": 17815.507,
+        "max": 25708.365
+      },
+      "rows_per_second": {
+        "median": 25181.2615,
+        "min": 19448.923,
+        "max": 28065.437
+      },
+      "page_splits": {
+        "median": 10016.0,
+        "min": 10016.0,
+        "max": 10016.0
+      },
+      "buffer_pool_reads": {
+        "median": 492.0,
+        "min": 414.0,
+        "max": 667.0
+      },
+      "buffer_pool_read_requests": {
+        "median": 2112715.5,
+        "min": 2112673.0,
+        "max": 2113285.0
+      },
+      "data_written_bytes": {
+        "median": 365195776.0,
+        "min": 364058624.0,
+        "max": 368417280.0
+      },
+      "primary_index_pages": {
+        "median": 10034.0,
+        "min": 10034.0,
+        "max": 10034.0
+      },
+      "adjacent_inversions": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "rows": 100000,
+      "v7_time_reduction_pct_from_medians": 17.67095796961539,
+      "v4_over_v7_time_ratio_from_medians": 1.2146382070508448,
+      "paired_v4_over_v7_time_ratios": [
+        0.6917351449702623,
+        1.2265478825706717,
+        1.357012152300391,
+        1.3638869050695872,
+        1.824115221355966,
+        1.1709820824087287
+      ],
+      "paired_time_ratio_median": 1.2917800174355314
+    },
+    {
+      "rows": 500000,
+      "v7_time_reduction_pct_from_medians": 87.8667208128073,
+      "v4_over_v7_time_ratio_from_medians": 8.241795021543332,
+      "paired_v4_over_v7_time_ratios": [
+        9.134875589002322,
+        6.56153901658079,
+        7.27796376531672,
+        8.253456069811316,
+        8.190481326220153,
+        8.687672854610335
+      ],
+      "paired_time_ratio_median": 8.221968698015734
+    }
+  ]
+}
