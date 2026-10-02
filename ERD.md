@@ -2,7 +2,7 @@
 
 정리: Codex (담당자 확인 전) · 작성일: 2026-10-02 · 상태: 검토 대기
 
-제공된 전체 ERD를 도메인별로 나누고, 각 테이블 영역을 원본 크기로 캡처했습니다. 도메인을 선택하면 테이블별 이미지를 볼 수 있습니다.
+도메인을 선택하면 해당 도메인의 전체 ERD와 테이블별 컬럼 표를 볼 수 있습니다. 11개 도메인, 41개 테이블, 395개 컬럼을 정리했습니다.
 
 [백엔드 README](https://github.com/GETDDO/getddo-be/tree/dev#erd) · [ERDCloud](https://www.erdcloud.com/d/vuDvgmGQcvHf6f6g9) · [전체 원본 이미지](https://raw.githubusercontent.com/wiki/GETDDO/getddo-be/assets/erd-2026-10-02/full.png)
 
