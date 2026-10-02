@@ -1,6 +1,6 @@
 # 이벤트·응모 ERD
 
-정리: Codex (담당자 확인 전) · 작성일: 2026-10-02 · 상태: 검토 대기
+정리: Codex · 작성일: 2026-10-02
 
 [ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/GETDDO/getddo-be/assets/erd-2026-10-02/full.png) · [ERDCloud](https://www.erdcloud.com/d/vuDvgmGQcvHf6f6g9)
 
