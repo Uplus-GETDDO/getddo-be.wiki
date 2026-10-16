@@ -87,3 +87,5 @@ JAR 실행도 systemd로 자동 재시작과 로그 관리가 가능합니다. `
 | [배포 스크립트](https://github.com/Uplus-GETDDO/getddo-be/blob/7e3b169c/infra/scripts/deploy-container.sh) | 이미지 검증·컨테이너 교체·상태 확인·복구 |
 
 이번 문서는 코드·공식 문서에 근거한 설계 비교이며, 세 방식의 성능이나 실제 장애 복구를 새로 실험한 결과는 포함하지 않습니다.
+
+배포 실패·정기 릴리스·버전 발행의 처리 범위는 [CI/CD 실패 대응](CI-CD-Release-Recovery)에서 확인합니다.
