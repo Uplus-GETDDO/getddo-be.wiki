@@ -23,6 +23,7 @@ GETDDO 백엔드에서 마주한 문제, 검토한 선택지와 검증 결과를
 
 문제와 제약, 실제로 검토한 대안, 선택 이유와 감수한 단점을 정리합니다.
 
+- [JAR 직접 실행 대신 Docker·Compose를 사용하는 이유](Docker-Compose-Choice)
 - [MySQL에서 UUID v7을 선택한 이유와 삽입 성능 검증](MySQL-UUID-v4-v7)
 
 ## 성능 검증

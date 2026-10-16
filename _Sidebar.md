@@ -16,6 +16,7 @@
 
 **기술 글**
 
+- [Docker·Compose 선택과 트레이드오프](Docker-Compose-Choice)
 - [UUID v7 선택과 MySQL 삽입 실험](MySQL-UUID-v4-v7)
 
 **ERD**
