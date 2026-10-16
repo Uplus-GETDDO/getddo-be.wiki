@@ -6,6 +6,13 @@
 - [문제 해결](Home#문제-해결)
 - [아키텍처](Home#아키텍처)
 
+**멘토링**
+
+- [소개와 발표 순서](Mentoring)
+- [전체 아키텍처](Mentoring-Architecture)
+- [기능별 설명·사용 이유](Mentoring-Features)
+- [테스트 결과](Mentoring-Tests)
+
 **기술 글**
 
 - [UUID v7 선택과 MySQL 삽입 실험](MySQL-UUID-v4-v7)
@@ -29,5 +36,5 @@
 
 - [운영 가이드](Wiki-Guide)
 - [문서 템플릿](Article-Template)
-- [백엔드 저장소](https://github.com/GETDDO/getddo-be)
-- [공용 명세](https://github.com/GETDDO/getddo-spec)
+- [백엔드 저장소](https://github.com/Uplus-GETDDO/getddo-be)
+- [공용 명세](https://github.com/Uplus-GETDDO/getddo-spec)

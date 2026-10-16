@@ -1,6 +1,17 @@
 # GETDDO Backend 기술 기록
 
-GETDDO 백엔드에서 마주한 문제, 검토한 선택지와 검증 결과를 기록합니다. 프로젝트는 출석·미션을 통한 응모권 적립과 이벤트 응모 등을 다루며, 현재 초기 구조를 구성하고 있습니다. 기능 범위와 도메인 정책은 [공용 명세](https://github.com/GETDDO/getddo-spec)를 기준으로 확인합니다.
+GETDDO 백엔드에서 마주한 문제, 검토한 선택지와 검증 결과를 기록합니다. 프로젝트는 출석·미션·게임 활동과 응모권·이벤트·추첨을 다룹니다. 구현된 기능과 후속 연결은 기준 dev를 명시한 멘토링 자료에서 구분합니다. 기능 범위와 도메인 정책은 [공용 명세](https://github.com/Uplus-GETDDO/getddo-spec)를 기준으로 확인합니다.
+
+## 멘토링 자료
+
+**소개 → ERD → 전체 아키텍처 → 기능별 설명·사용 이유 → 테스트 결과** 순서로 확인합니다.
+
+- [멘토링 안내](Mentoring)
+- [전체 아키텍처와 책임 경계](Mentoring-Architecture)
+- [기능별 구현·사용 이유·대표 테스트](Mentoring-Features)
+- [실제 테스트 결과와 확인 범위](Mentoring-Tests)
+
+기존 ERD는 2026-10-02 이미지이며 수정본으로 추후 교체합니다. 현재 정책과 DB 정의의 기준은 연결한 공용 spec과 Flyway입니다.
 
 ## 먼저 읽을 글
 
@@ -26,16 +37,16 @@ GETDDO 백엔드에서 마주한 문제, 검토한 선택지와 검증 결과를
 
 ## ERD
 
-[도메인별 ERD](ERD)에서 11개 도메인의 전체 ERD와 41개 테이블의 컬럼 표를 확인할 수 있습니다.
+[도메인별 ERD](ERD)에서 2026-10-02 기준 도메인 이미지와 컬럼 표를 확인할 수 있습니다. 수정 이미지를 추후 교체할 예정입니다.
 
 ## 아키텍처
 
-모듈의 책임과 의존 관계, 주요 데이터 흐름을 설명합니다. 현재 구조는 [백엔드 README](https://github.com/GETDDO/getddo-be#모듈-및-패키지-구조)에서 확인할 수 있습니다. 별도의 아키텍처 글은 아직 없습니다.
+모듈의 책임과 의존 관계, 주요 데이터 흐름을 설명합니다. 현재 모듈·요청·워커 흐름은 [전체 아키텍처](Mentoring-Architecture), [백엔드 README](https://github.com/Uplus-GETDDO/getddo-be/blob/dev/README.md#전체-아키텍처)에서 확인할 수 있습니다.
 
 ## 문서 작성
 
 - [Wiki 운영 가이드](Wiki-Guide)
 - [기술 문서 템플릿](Article-Template)
-- [백엔드 저장소](https://github.com/GETDDO/getddo-be) · [공용 명세](https://github.com/GETDDO/getddo-spec)
+- [백엔드 저장소](https://github.com/Uplus-GETDDO/getddo-be) · [공용 명세](https://github.com/Uplus-GETDDO/getddo-spec)
 
 같은 글이 여러 분야에 해당하면 목차에서 함께 연결합니다. 문서에 기록된 검증 범위와 한계를 기준으로 해석합니다.

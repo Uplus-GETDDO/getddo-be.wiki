@@ -1,0 +1,93 @@
+{
+  "container": "getddo-s3mock",
+  "endpoint": "http://127.0.0.1:9090",
+  "bucket": "getddo-images-local",
+  "checks": [
+    {
+      "check": "health",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "check": "create-bucket",
+      "httpStatus": 409,
+      "passed": true
+    },
+    {
+      "check": "head-bucket",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "check": "event-upload",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "check": "event-download",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "check": "event-sha256-match",
+      "passed": true
+    },
+    {
+      "check": "prize-upload",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "check": "prize-download",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "check": "prize-sha256-match",
+      "passed": true
+    },
+    {
+      "check": "image-metadata",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "check": "list-objects",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "check": "listed-event-and-prize",
+      "passed": true
+    },
+    {
+      "check": "delete-probe-upload",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "check": "delete-object",
+      "httpStatus": 204,
+      "passed": true
+    },
+    {
+      "check": "deleted-object-not-found",
+      "httpStatus": 404,
+      "passed": true
+    },
+    {
+      "check": "https-download",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "check": "https-sha256-match",
+      "passed": true
+    }
+  ],
+  "imageUrls": [
+    "http://127.0.0.1:9090/getddo-images-local/images/events/smoke-test.png",
+    "http://127.0.0.1:9090/getddo-images-local/images/prizes/smoke-test.png"
+  ],
+  "scope": "Standalone S3Mock smoke test; GETDDO backend upload integration, AWS IAM and CloudFront were not tested."
+}

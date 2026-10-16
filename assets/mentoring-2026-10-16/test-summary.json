@@ -1,0 +1,161 @@
+{
+  "sourceRevision": "15f2d95c0ddd26083b80149bfb5c9bd576fc67cc",
+  "executedOnKst": "2026-10-16",
+  "recordedAtKst": "2026-10-16T10:50:25+09:00",
+  "command": ".\\gradlew.bat test build --continue --offline --no-daemon --init-script gradle/test-limits.init.gradle --max-workers=1 --no-parallel",
+  "buildResult": "BUILD SUCCESSFUL",
+  "totals": {
+    "tests": 2204,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "byTask": [
+    {
+      "module": "api",
+      "task": "test",
+      "tests": 325,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "api",
+      "task": "integrationTest",
+      "tests": 216,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "core",
+      "task": "test",
+      "tests": 820,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "storage/db",
+      "task": "test",
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "storage/db",
+      "task": "integrationTest",
+      "tests": 793,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "byDomain": [
+    {
+      "domain": "attendance",
+      "unit": 55,
+      "integration": 47,
+      "tests": 102,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "audit",
+      "unit": 22,
+      "integration": 8,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "common",
+      "unit": 137,
+      "integration": 17,
+      "tests": 154,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "drawing",
+      "unit": 300,
+      "integration": 107,
+      "tests": 407,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "entry",
+      "unit": 77,
+      "integration": 210,
+      "tests": 287,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "event",
+      "unit": 131,
+      "integration": 124,
+      "tests": 255,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "game",
+      "unit": 80,
+      "integration": 22,
+      "tests": 102,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "mission",
+      "unit": 89,
+      "integration": 117,
+      "tests": 206,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "notification",
+      "unit": 104,
+      "integration": 88,
+      "tests": 192,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "ticket",
+      "unit": 135,
+      "integration": 231,
+      "tests": 366,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "domain": "user",
+      "unit": 65,
+      "integration": 38,
+      "tests": 103,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "method": "Sum testsuite totals from the five Gradle JUnit XML result directories; parameterized executions count separately. No stdout/test data copied.",
+  "limits": [
+    "Not a load/performance test",
+    "Not actual AWS/CloudFront/IAM/SSM/FE end-to-end verification"
+  ]
+}
