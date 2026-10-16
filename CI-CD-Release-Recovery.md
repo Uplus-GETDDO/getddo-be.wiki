@@ -4,7 +4,7 @@
 - 작성: Codex 초안 · 담당자 검토 대기
 - 확인일: 2026-10-16
 - 배포 코드: main [b3ee6e27](https://github.com/Uplus-GETDDO/getddo-be/tree/b3ee6e270aad4e90fc37cfd6b582e0286f38cfc8)
-- 추가 구성: [PR #115](https://github.com/Uplus-GETDDO/getddo-be/pull/115), 기준 [8f0ac990](https://github.com/Uplus-GETDDO/getddo-be/tree/8f0ac990ed8ddccc5441d40f8765eb9caa5a1742)
+- dev 반영: [PR #115](https://github.com/Uplus-GETDDO/getddo-be/pull/115), 기준 [6daa5119](https://github.com/Uplus-GETDDO/getddo-be/tree/6daa51196d24cce298d2824cdeae0ef883fa4408)
 
 ## 핵심 구분
 
@@ -14,7 +14,7 @@
 - 서버 교체에 실패하면 이전 이미지·설정 복구를 시도합니다.
 - 서버 교체가 성공한 뒤 Release 발행만 실패하면 서버를 롤백하지 않습니다.
 
-PR #115는 확인 시점에 열려 있고 `DAILY_RELEASE_ENABLED=false`입니다. 아래 정기 병합·버전 발행은 PR 반영 후의 흐름이며, 현재 정상 배포 기록과 구분합니다. 현재 CD의 대상은 EC2_INSTANCE_ID 한 대이며 두 서버 순차 배포는 별도 구현 범위입니다.
+정기 병합·버전 발행 코드는 2026-10-16 dev에 반영됐습니다. 현재 `DAILY_RELEASE_ENABLED=false`로 정기 실행은 비활성화돼 있습니다. 현재 CD의 대상은 EC2_INSTANCE_ID 한 대이며 두 서버 순차 배포는 별도 구현 범위입니다.
 
 ## 1. dev → main 정기 반영
 
@@ -28,7 +28,7 @@ flowchart LR
     Merge --> Main["main Build"]
 ```
 
-변경 없음·CI 누락/미완료/실패·초안·충돌·검증 중 브랜치 변경이면 병합하지 않습니다. CI는 같은 dev SHA의 가장 최근 push Build와 빌드·테스트·이미지 작업 성공을 확인합니다. 수동 실행은 기본값이 dry-run이라 PR을 만들거나 병합하지 않습니다. DAILY_RELEASE_ENABLED=false는 새 정기 병합을 막는 설정이며, 이미 병합된 main의 Build·CD까지 자동 취소하지는 않습니다. [코드](https://github.com/Uplus-GETDDO/getddo-be/blob/8f0ac990ed8ddccc5441d40f8765eb9caa5a1742/infra/scripts/daily-release.py), [워크플로](https://github.com/Uplus-GETDDO/getddo-be/blob/8f0ac990ed8ddccc5441d40f8765eb9caa5a1742/.github/workflows/daily-release.yml).
+변경 없음·CI 누락/미완료/실패·초안·충돌·검증 중 브랜치 변경이면 병합하지 않습니다. CI는 같은 dev SHA의 가장 최근 push Build와 빌드·테스트·이미지 작업 성공을 확인합니다. 수동 실행은 기본값이 dry-run이라 PR을 만들거나 병합하지 않습니다. DAILY_RELEASE_ENABLED=false는 새 정기 병합을 막는 설정이며, 이미 병합된 main의 Build·CD까지 자동 취소하지는 않습니다. [코드](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/infra/scripts/daily-release.py), [워크플로](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/.github/workflows/daily-release.yml).
 
 | 선택 | 얻는 점 | 트레이드오프 |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ flowchart LR
     Publish -->|"아니오"| Retry["새 앱 유지 · 발행 재시도"]
 ```
 
-첫 버전은 v0.1.0, 이후 기존 정식 버전의 패치를 증가시킵니다. 동일 커밋 재실행은 기존 태그·Release를 재사용합니다. 버전은 코드에 붙이는 기록이며 서버 이미지의 SHA 식별을 바꾸지 않습니다. [코드](https://github.com/Uplus-GETDDO/getddo-be/blob/8f0ac990ed8ddccc5441d40f8765eb9caa5a1742/infra/scripts/publish-release.py).
+첫 버전은 v0.1.0, 이후 기존 정식 버전의 패치를 증가시킵니다. 동일 커밋 재실행은 기존 태그·Release를 재사용합니다. 버전은 코드에 붙이는 기록이며 서버 이미지의 SHA 식별을 바꾸지 않습니다. [코드](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/infra/scripts/publish-release.py).
 
 | 상태 | 처리 |
 | --- | --- |
@@ -85,7 +85,7 @@ flowchart LR
 | 같은 SHA의 정식 Release가 이미 있음 | 기존 버전 재사용 |
 | 버전 발행만 실패 | CD 전체는 실패로 보일 수 있지만 **서버 앱은 새 버전 유지**. publish 작업 또는 같은 SHA 배포를 재실행 |
 
-버전 발행 실패로 정상 서비스까지 롤백하면 불필요한 앱 교체가 생기므로, 서버 교체와 버전 기록을 별도 작업으로 분리합니다. 그 대신 Actions 상태만 보고 앱이 이전 버전으로 돌아갔다고 판단하면 안 됩니다. 실제 배포 SHA와 태그·Release의 SHA를 각각 확인해야 합니다. Contents 쓰기 권한도 publish 작업에만 부여합니다. [Container CD 변경](https://github.com/Uplus-GETDDO/getddo-be/blob/8f0ac990ed8ddccc5441d40f8765eb9caa5a1742/.github/workflows/cd.yml).
+버전 발행 실패로 정상 서비스까지 롤백하면 불필요한 앱 교체가 생기므로, 서버 교체와 버전 기록을 별도 작업으로 분리합니다. 그 대신 Actions 상태만 보고 앱이 이전 버전으로 돌아갔다고 판단하면 안 됩니다. 실제 배포 SHA와 태그·Release의 SHA를 각각 확인해야 합니다. Contents 쓰기 권한도 publish 작업에만 부여합니다. [Container CD 변경](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/.github/workflows/cd.yml).
 
 ## 현재 확인한 범위
 
@@ -105,4 +105,4 @@ flowchart LR
 
 확인 순서는 **Daily Release → main Build → Container CD의 container 작업 → publish 작업 → 실제 서버 이미지·응답 → 태그·Release SHA**입니다. 예약 작업 성공 하나로 전체 배포 성공을 판단하지 않습니다.
 
-운영 설정·활성화 절차: [PR #115 런북](https://github.com/Uplus-GETDDO/getddo-be/blob/8f0ac990ed8ddccc5441d40f8765eb9caa5a1742/docs/06-runbook/daily-release.md). Docker·Compose 자체의 선택 이유는 [별도 비교 글](Docker-Compose-Choice)에 정리했습니다.
+운영 설정·활성화 절차: [정기 릴리스 런북](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/docs/06-runbook/daily-release.md). Docker·Compose 자체의 선택 이유는 [별도 비교 글](Docker-Compose-Choice)에 정리했습니다.
