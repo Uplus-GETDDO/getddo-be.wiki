@@ -1,165 +1,112 @@
 # 응모권 ERD
 
-정리: Codex · 작성일: 2026-10-02
+정리: Codex · 갱신일: 2026-10-16 · 담당자 확인 전
 
-[ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/GETDDO/getddo-be/assets/erd-2026-10-02/full.png) · [ERDCloud](https://www.erdcloud.com/d/vuDvgmGQcvHf6f6g9)
+[ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/full.png) · [ERDCloud](https://www.erdcloud.com/d/vuDvgmGQcvHf6f6g9)
 
-지갑·원장·배분·반환·회수에 해당하는 전체 ERD와 테이블별 컬럼을 정리했습니다.
+응모권 한 장의 현재 상태와 처리 이력에 해당하는 도메인 이미지와 2개 테이블의 컬럼·관계를 정리했습니다.
 
 ## 도메인 전체 ERD
 
-[![응모권 도메인 전체 ERD](https://raw.githubusercontent.com/wiki/GETDDO/getddo-be/assets/erd-2026-10-02/domains/ticket.png)](https://raw.githubusercontent.com/wiki/GETDDO/getddo-be/assets/erd-2026-10-02/domains/ticket.png)
+[![응모권 도메인 ERD](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/domains/ticket.png)](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/domains/ticket.png)
 
-제공된 ERD의 도메인 영역입니다. 인접한 다른 도메인의 표는 제외했으며, 이미지를 누르면 원본 크기로 열립니다.
+제공된 ERDCloud PNG를 원본 해상도로 잘라낸 이미지입니다. 겹치는 영역의 인접 도메인 표만 가렸으며, 도메인 내 테이블·문구·관계선은 다시 그리지 않았습니다. 이미지를 누르면 원본 크기로 열립니다. 아래 컬럼·관계 표는 전체 Flyway 적용 결과 기준이며, 캡처가 실제 DB 정의를 대체하지 않습니다.
 
 ## 테이블 목록
 
 | 테이블 | 역할 |
 | --- | --- |
-| [`ticket_wallets`](#ticket_wallets) | 사용자별 만료월 지갑과 잔액 |
-| [`ticket_ledger`](#ticket_ledger) | 응모권 거래 원장 |
-| [`ticket_ledger_allocations`](#ticket_ledger_allocations) | 거래별 응모권 지급 출처와 배분 수량 |
-| [`ticket_refund_jobs`](#ticket_refund_jobs) | 응모권 반환 작업과 재시도 상태 |
-| [`ticket_recovery_targets`](#ticket_recovery_targets) | 부정 획득분 회수 결정과 근거 |
+| [`tickets`](#tickets) | 응모권 한 장의 등급·상태·사용 가능 기간·지급 출처 |
+| [`ticket_histories`](#ticket_histories) | 응모권 지급·사용·반환·만료·정정 이력 |
+
+## 테이블 관계
+
+방향은 **부모 → 자식**입니다. `1:N`은 부모 1건에 자식 0..N건, `1:1`은 부모 1건에 자식 0..1건을 뜻합니다. 복합 FK는 구성 컬럼을 묶어 한 관계로 표시합니다. 자식 FK가 NULL 가능하면 부모 연결은 선택입니다. 사용자 관계선이 캡처에서 생략돼도 아래에는 실제 FK를 표시합니다. FK만으로 연쇄 삭제를 뜻하지 않습니다.
+
+| 부모 → 자식 | 관계 | FK 컬럼: 자식 → 부모 | 자식에서 부모 연결 |
+| --- | --- | --- | --- |
+| [`users`](ERD-user#users) → [`tickets`](ERD-ticket#tickets) | 1:N | (`user_id`) → (`id`) | 필수 |
+| [`attendance_reward_claims`](ERD-attendance#attendance_reward_claims) → [`tickets`](ERD-ticket#tickets) | 1:N | (`attendance_reward_claim_id`, `user_id`) → (`id`, `user_id`) | 선택 — NULL 가능: `attendance_reward_claim_id` |
+| [`mission_reward_claims`](ERD-mission#mission_reward_claims) → [`tickets`](ERD-ticket#tickets) | 1:1 | (`mission_reward_claim_id`, `user_id`) → (`id`, `user_id`) | 선택 — NULL 가능: `mission_reward_claim_id` |
+| [`game_reward_claims`](ERD-game#game_reward_claims) → [`tickets`](ERD-ticket#tickets) | 1:1 | (`game_reward_claim_id`, `user_id`) → (`id`, `user_id`) | 선택 — NULL 가능: `game_reward_claim_id` |
+| [`tickets`](ERD-ticket#tickets) → [`ticket_histories`](ERD-ticket#ticket_histories) | 1:N | (`ticket_id`) → (`id`) | 필수 |
+| [`event_entries`](ERD-event#event_entries) → [`ticket_histories`](ERD-ticket#ticket_histories) | 1:N | (`event_entry_id`) → (`id`) | 선택 — NULL 가능: `event_entry_id` |
+| [`ticket_histories`](ERD-ticket#ticket_histories) → [`ticket_histories`](ERD-ticket#ticket_histories) | 1:1 | (`original_use_history_id`, `ticket_id`) → (`id`, `ticket_id`) | 선택 — NULL 가능: `original_use_history_id` |
+| [`ticket_histories`](ERD-ticket#ticket_histories) → [`ticket_histories`](ERD-ticket#ticket_histories) | 1:N | (`corrected_history_id`, `ticket_id`) → (`id`, `ticket_id`) | 선택 — NULL 가능: `corrected_history_id` |
 
 ## 컬럼 설명
 
-컬럼·키·NULL·기본값은 [Flyway SQL](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/ticket/V008__create_ticket_tables.sql)과 [DBML](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/docs/03-database/schema.dbml) 기준입니다. 기준 커밋: `ff7e31b`.
+기준은 BE dev `88833cef`의 전체 Flyway 24개 적용 결과입니다. 기존 MySQL 메타데이터를 추출한 커밋 이후 마이그레이션 변경이 없음을 확인했습니다. 아래 SQL 링크는 해당 테이블의 최초 생성 위치이며, 후속 ALTER까지 적용한 최종 컬럼을 표에 적었습니다.
 
-`PK`는 기본 키, `FK`는 외래 키, `UQ`는 단일 컬럼 고유 키입니다. 복합 고유 키는 각 표 아래에 따로 표시합니다. 기본값의 `—`는 명시된 기본값이 없다는 뜻입니다.
+관련 마이그레이션: [V008__create_ticket_tables.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/ticket/V008__create_ticket_tables.sql) · [V018__add_ticket_usable_lookup_index.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/ticket/V018__add_ticket_usable_lookup_index.sql) · [V023__add_ticket_expiry_scan_index.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/ticket/V023__add_ticket_expiry_scan_index.sql)
 
-### ticket_wallets
+[정의 원본 JSON](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/schema.json) · [이미지·버전 정보](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/manifest.json)
 
-사용자별 만료월 지갑과 잔액 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/ticket/V008__create_ticket_tables.sql#L7)
+`PK`는 기본 키, `FK`는 외래 키, `UQ`는 단일 컬럼 고유 키입니다. 복합 고유 키는 표 아래에 표시합니다. 기본값 `—`는 별도의 비NULL 기본값이 없다는 뜻입니다. `TINYINT(1)`은 MySQL의 BOOLEAN 저장 타입이며 참/거짓은 1/0입니다. 물리 ENUM 허용값은 API에서 새로 사용할 상태를 확정하는 의미가 아닙니다.
 
-| 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
-| --- | --- | --- | --- | --- | --- |
-| `id` | `BINARY(16)` | PK | 불가 | — | 응모권 지갑 ID |
-| `user_id` | `BINARY(16)` | FK | 불가 | — | 사용자 ID |
-| `expiry_month` | `DATE` | — | 불가 | — | 사용 가능한 마지막 KST 월의 1일. 지급월이 아니라 만료 묶음 구분값 |
-| `valid_from` | `DATETIME(6)` | — | 불가 | — | 지갑 사용 가능 시작 시각 UTC. 반환분도 반환 즉시 사용 가능, 다음 달까지 잠금 금지 |
-| `expires_at` | `DATETIME(6)` | — | 불가 | — | 만료일별 지갑의 공통 만료 시각 UTC. KST 만료 경계를 변환해 저장 |
-| `balance` | `BIGINT` | — | 불가 | `0` | 현재 잔액. 0 이상 |
-| `status` | `ENUM` | — | 불가 | — | ACTIVE=활성 / EXPIRED=만료<br>허용값: `ACTIVE`, `EXPIRED` |
-| `version` | `BIGINT` | — | 불가 | `0` | 동시 변경 검증용 버전 |
-| `created_at` | `DATETIME(6)` | — | 불가 | — | 생성 시각 UTC |
-| `updated_at` | `DATETIME(6)` | — | 불가 | — | 수정 시각 UTC |
+### tickets
 
-고유 제약: (`user_id`, `expiry_month`) · (`id`, `user_id`)
-
-외래 키:
-
-- (`user_id`) → [`users`](ERD-user#users) (`id`)
-
-### ticket_ledger
-
-응모권 거래 원장 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/ticket/V008__create_ticket_tables.sql#L25)
+응모권 한 장의 등급·상태·사용 가능 기간·지급 출처 · [SQL 생성 정의](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/ticket/V008__create_ticket_tables.sql#L5)
 
 | 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
 | --- | --- | --- | --- | --- | --- |
-| `id` | `BINARY(16)` | PK | 불가 | — | 응모권 원장 ID |
-| `wallet_id` | `BINARY(16)` | FK | 불가 | — | 응모권 지갑 ID |
-| `actor_id` | `BINARY(16)` | FK | 허용 | — | 처리자 사용자 ID. 시스템 처리이면 NULL |
-| `event_entry_id` | `BINARY(16)` | FK | 허용 | — | 관련 개별 응모 ID |
-| `mission_reward_claim_id` | `BINARY(16)` | FK | 허용 | — | 미션 보상 지급 ID |
-| `attendance_reward_claim_id` | `BINARY(16)` | FK | 허용 | — | 출석 보상 지급 ID |
-| `game_reward_claim_id` | `BINARY(16)` | FK | 허용 | — | 게임 보상 지급 ID |
-| `recovery_target_id` | `BINARY(16)` | FK | 허용 | — | REVOKE에서 필수인 회수 결정 근거 ID. 같은 결정의 여러 입금·만료 지갑별 회수를 허용하므로 UNIQUE를 걸지 않음 |
-| `expires_at` | `DATETIME(6)` | — | 허용 | — | GRANT 및 REFUND 입금의 만료 시각 UTC. 그 외 NULL. 같은 지갑의 만료와 일치 |
-| `refund_of_id` | `BINARY(16)` | FK, UQ | 허용 | — | REFUND에서 필수인 원본 SPEND ID. 다른 유형은 NULL. 원본 차감 한 건은 전액 반환 원장 한 행으로 기록 |
-| `related_ledger_id` | `BINARY(16)` | FK | 허용 | — | 회수 또는 정정 대상 원본 지급·거래 ID |
-| `transaction_type` | `ENUM` | — | 불가 | — | 응모권 거래 유형<br>허용값: `GRANT`, `SPEND`, `REFUND`, `EXPIRE`, `REVOKE`, `CORRECTION` |
-| `quantity` | `BIGINT` | — | 불가 | — | 증가는 양수, 감소는 음수. 0 금지 |
-| `idempotency_key` | `VARCHAR(160)` | UQ | 불가 | — | 서버가 생성하는 원장 행별 고정 키. 거래 유형·업무 건 ID·지갑 또는 원본 거래 ID를 포함. 한 API 요청의 여러 원장 행은 서로 다른 키, 같은 거래 재시도는 같은 키 |
-| `reason` | `TEXT` | — | 불가 | — | 처리 사유 |
-| `created_at` | `DATETIME(6)` | — | 불가 | — | 생성 시각 UTC |
-| `balance_after` | `BIGINT` | — | 불가 | — | 이번 거래 직후 지갑 잔액. 0 이상 |
-| `wallet_version` | `BIGINT` | — | 불가 | — | 원장 기록 시점 지갑 version. 행당 지갑 UPDATE 한 번 |
-| `user_id` | `BINARY(16)` | FK | 불가 | — | 지갑 소유 사용자 ID. wallet_id·user_id 복합 FK로 일치 검증 |
+| `id` | `BINARY(16)` | PK | 불가 | — | 응모권 한 장 ID. 반환과 재사용 후에도 유지 |
+| `user_id` | `BINARY(16)` | FK | 불가 | — | 소유 사용자 ID. 최초 확정 후 변경 금지 |
+| `attendance_reward_claim_id` | `BINARY(16)` | FK | 허용 | — | 최초 출석 지급 근거 ID. 다른 보상 종류이면 NULL. 같은 청구로 여러 장 지급 가능. 확정 후 변경 금지 |
+| `mission_reward_claim_id` | `BINARY(16)` | FK·UQ | 허용 | — | 최초 미션 지급 근거 ID. 다른 보상 종류이면 NULL. 청구당 티켓 1장. 확정 후 변경 금지 |
+| `game_reward_claim_id` | `BINARY(16)` | FK·UQ | 허용 | — | 최초 게임 지급 근거 ID. 다른 보상 종류이면 NULL. 청구당 티켓 1장. 확정 후 변경 금지 |
+| `grade` | `ENUM` | — | 불가 | — | 최초 지급 등급. 출석 BRONZE 고정, 게임·미션은 최초 확정한 무작위 등급. 이후 불변. 기존 무등급 응모권은 없다고 가정하며 있다면 일괄 BRONZE로 전환<br>물리 허용값: `BRONZE`, `SILVER`, `GOLD` |
+| `status` | `ENUM` | — | 불가 | — | 현재 상태. 최초 사용 가능 / 반환 후 사용 가능 / 사용됨 / 만료 처리됨<br>물리 허용값: `AVAILABLE`, `RETURNED`, `SPENT`, `EXPIRED` |
+| `expires_at` | `DATETIME(6)` | — | 불가 | — | 현재 만료 시각 UTC. 반환 성공 시 갱신 |
+| `version` | `BIGINT` | — | 불가 | `1` | 현재 변경 순번. 최초 지급 1, 변경마다 1 증가. 마지막 이력 버전과 일치 |
+| `created_at` | `DATETIME(6)` | — | 불가 | — | 최초 지급 시각 UTC. 변경 금지 |
+| `updated_at` | `DATETIME(6)` | — | 불가 | — | 최근 업무 처리 시각 UTC. 현재값 갱신과 함께 반영 |
 
-고유 제약: (`idempotency_key`) · (`refund_of_id`) · (`wallet_id`, `wallet_version`)
+고유 제약: (`mission_reward_claim_id`) · (`game_reward_claim_id`)
 
-외래 키:
+<details>
+<summary>CHECK 제약</summary>
 
-- (`actor_id`) → [`users`](ERD-user#users) (`id`)
-- (`event_entry_id`) → [`event_entries`](ERD-event#event_entries) (`id`)
-- (`mission_reward_claim_id`) → [`mission_reward_claims`](ERD-mission#mission_reward_claims) (`id`)
-- (`attendance_reward_claim_id`) → [`attendance_reward_claims`](ERD-attendance#attendance_reward_claims) (`id`)
-- (`game_reward_claim_id`) → [`game_reward_claims`](ERD-game#game_reward_claims) (`id`)
-- (`recovery_target_id`) → [`ticket_recovery_targets`](ERD-ticket#ticket_recovery_targets) (`id`)
-- (`refund_of_id`) → [`ticket_ledger`](ERD-ticket#ticket_ledger) (`id`)
-- (`related_ledger_id`) → [`ticket_ledger`](ERD-ticket#ticket_ledger) (`id`)
-- (`user_id`) → [`users`](ERD-user#users) (`id`)
-- (`wallet_id`, `user_id`) → [`ticket_wallets`](ERD-ticket#ticket_wallets) (`id`, `user_id`)
+- `chk_ticket_attendance_bronze`: ``((`attendance_reward_claim_id` is null) or (`grade` = _utf8mb4\'BRONZE\'))``
+- `chk_ticket_source`: ``((((`attendance_reward_claim_id` is not null) + (`mission_reward_claim_id` is not null)) + (`game_reward_claim_id` is not null)) = 1)``
+- `chk_ticket_times`: ``(`updated_at` >= `created_at`)``
+- `chk_ticket_version`: ``(`version` >= 1)``
 
-### ticket_ledger_allocations
+</details>
 
-거래별 응모권 지급 출처와 배분 수량 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/ticket/V008__create_ticket_tables.sql#L66)
+### ticket_histories
+
+응모권 지급·사용·반환·만료·정정 이력 · [SQL 생성 정의](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/ticket/V008__create_ticket_tables.sql#L30)
 
 | 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
 | --- | --- | --- | --- | --- | --- |
-| `id` | `BINARY(16)` | PK | 불가 | — | 원장 배분 ID |
-| `ledger_id` | `BINARY(16)` | FK | 불가 | — | 이번 사용·반환·만료·회수 거래 ID |
-| `source_credit_ledger_id` | `BINARY(16)` | FK | 불가 | — | 수량 변동 대상 입금 GRANT 또는 REFUND 원장 ID |
-| `original_grant_id` | `BINARY(16)` | FK | 불가 | — | 추적되는 최초 GRANT ID. 반환 재사용 후에도 유지 |
-| `quantity` | `BIGINT` | — | 불가 | — | 출처별 수량 변동. 입금 잔여 계산 시 사용·만료·회수는 음수, 반환 입금은 양수 |
-| `created_at` | `DATETIME(6)` | — | 불가 | — | 생성 시각 UTC |
+| `id` | `BINARY(16)` | PK | 불가 | — | 응모권 한 장의 처리 이력 ID. 확정 후 수정·삭제 없이 보존 |
+| `ticket_id` | `BINARY(16)` | FK | 불가 | — | 처리 대상 응모권 ID. 한 티켓에 여러 버전의 이력이 누적됨 |
+| `original_use_history_id` | `BINARY(16)` | FK·UQ | 허용 | — | REFUND의 원본 USE 이력 ID. 동일 사용 이력은 한 번만 반환. 다른 유형 NULL |
+| `corrected_history_id` | `BINARY(16)` | FK | 허용 | — | CORRECTION의 정정 대상 이력 ID. 같은 티켓의 과거 기록. 다른 유형 NULL. 원본 수정 없이 새 이력 추가 |
+| `event_entry_id` | `BINARY(16)` | FK | 허용 | — | USE 개별 응모 ID. 한 응모에 여러 티켓 사용 가능. 다른 처리 NULL |
+| `operation_type` | `ENUM` | — | 불가 | — | 지급 / 사용 / 반환 / 만료 / 정정. 반환·정정은 해당 원본 이력에 연결<br>물리 허용값: `GRANT`, `USE`, `REFUND`, `EXPIRE`, `CORRECTION` |
+| `ticket_version` | `BIGINT` | — | 불가 | — | 처리 후 티켓 버전. 최초 GRANT 1, 이후 1씩 증가하는 이력 순서 |
+| `status` | `ENUM` | — | 불가 | — | 처리 결과 상태. 해당 버전 처리 완료 당시 값이며 이후 변경하지 않음<br>물리 허용값: `AVAILABLE`, `RETURNED`, `SPENT`, `EXPIRED` |
+| `expires_at` | `DATETIME(6)` | — | 불가 | — | 처리 결과 만료 시각 UTC. 해당 버전 완료 당시 값이며 이후 변경하지 않음 |
+| `reason` | `TEXT` | — | 불가 | — | 처리 사유. 원문 예외·개인정보·비밀값 저장 금지 |
+| `created_at` | `DATETIME(6)` | — | 불가 | — | 실제 처리 시각 UTC. 반환 만료 계산의 기준 |
 
-고유 제약: (`ledger_id`, `source_credit_ledger_id`, `original_grant_id`)
+고유 제약: (`id`, `ticket_id`) · (`original_use_history_id`) · (`ticket_id`, `ticket_version`) · (`event_entry_id`, `ticket_id`)
 
-외래 키:
+<details>
+<summary>CHECK 제약</summary>
 
-- (`ledger_id`) → [`ticket_ledger`](ERD-ticket#ticket_ledger) (`id`)
-- (`source_credit_ledger_id`) → [`ticket_ledger`](ERD-ticket#ticket_ledger) (`id`)
-- (`original_grant_id`) → [`ticket_ledger`](ERD-ticket#ticket_ledger) (`id`)
+- `chk_history_correction_source`: ``(((`operation_type` = _utf8mb4\'CORRECTION\') and (`corrected_history_id` is not null)) or ((`operation_type` <> _utf8mb4\'CORRECTION\') and (`corrected_history_id` is null)))``
+- `chk_history_entry`: ``(((`operation_type` = _utf8mb4\'USE\') and (`event_entry_id` is not null)) or ((`operation_type` <> _utf8mb4\'USE\') and (`event_entry_id` is null)))``
+- `chk_history_no_self_correction`: ``((`corrected_history_id` is null) or (`corrected_history_id` <> `id`))``
+- `chk_history_no_self_refund`: ``((`original_use_history_id` is null) or (`original_use_history_id` <> `id`))``
+- `chk_history_refund_source`: ``(((`operation_type` = _utf8mb4\'REFUND\') and (`original_use_history_id` is not null)) or ((`operation_type` <> _utf8mb4\'REFUND\') and (`original_use_history_id` is null)))``
+- `chk_history_state`: ``(((`operation_type` = _utf8mb4\'GRANT\') and (`status` = _utf8mb4\'AVAILABLE\')) or ((`operation_type` = _utf8mb4\'USE\') and (`status` = _utf8mb4\'SPENT\')) or ((`operation_type` = _utf8mb4\'REFUND\') and (`status` = _utf8mb4\'RETURNED\')) or ((`operation_type` = _utf8mb4\'EXPIRE\') and (`status` = _utf8mb4\'EXPIRED\')) or (`operation_type` = _utf8mb4\'CORRECTION\'))``
+- `chk_history_version`: ``(((`operation_type` = _utf8mb4\'GRANT\') and (`ticket_version` = 1)) or ((`operation_type` <> _utf8mb4\'GRANT\') and (`ticket_version` >= 2)))``
 
-### ticket_refund_jobs
+</details>
 
-응모권 반환 작업과 재시도 상태 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/ticket/V008__create_ticket_tables.sql#L80)
-
-| 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
-| --- | --- | --- | --- | --- | --- |
-| `id` | `BINARY(16)` | PK | 불가 | — | 응모권 반환 작업 ID |
-| `spend_ledger_id` | `BINARY(16)` | FK, UQ | 불가 | — | 반환 대상 차감 원장 ID |
-| `reason_type` | `ENUM` | — | 불가 | — | EVENT_CANCELED=이벤트 취소 / PARTICIPANT_EXCLUDED=추첨 대상 제외<br>허용값: `EVENT_CANCELED`, `PARTICIPANT_EXCLUDED` |
-| `reason` | `TEXT` | — | 불가 | — | 처리 사유 |
-| `status` | `ENUM` | — | 불가 | — | PENDING=대기 / PROCESSING=처리 중 / COMPLETED=완료 / FAILED=실패<br>허용값: `PENDING`, `PROCESSING`, `COMPLETED`, `FAILED` |
-| `target_expires_at` | `DATETIME(6)` | — | 허용 | — | 실제 반환 성공 KST 월의 다다음 달 1일 00시를 UTC로 변환. 실패 후 다음 달 성공 시 재계산하며 완료된 반환의 재요청은 기존 값 유지 |
-| `attempt_count` | `INT` | — | 불가 | `0` | 작업 실행 시도 횟수 |
-| `last_error` | `TEXT` | — | 허용 | — | 마지막 작업 오류 내용 |
-| `created_at` | `DATETIME(6)` | — | 불가 | — | 반환 요청·행 생성 시각 UTC |
-| `completed_at` | `DATETIME(6)` | — | 허용 | — | 완료 시각 UTC |
-
-고유 제약: (`spend_ledger_id`)
-
-외래 키:
-
-- (`spend_ledger_id`) → [`ticket_ledger`](ERD-ticket#ticket_ledger) (`id`)
-
-### ticket_recovery_targets
-
-부정 획득분 회수 결정과 근거 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/ticket/V008__create_ticket_tables.sql#L96)
-
-| 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
-| --- | --- | --- | --- | --- | --- |
-| `id` | `BINARY(16)` | PK | 불가 | — | 지급 건별 회수 결정 ID |
-| `abuse_case_id` | `BINARY(16)` | FK | 불가 | — | 관리자 부정 확인 검토 건 ID |
-| `original_grant_id` | `BINARY(16)` | FK | 불가 | — | 최초 지급 GRANT ID |
-| `target_quantity` | `BIGINT` | — | 불가 | — | 회수 대상으로 결정한 수량. 실제 회수량과 다름 |
-| `decided_by` | `BINARY(16)` | FK | 불가 | — | 회수 결정 관리자 ID |
-| `created_at` | `DATETIME(6)` | — | 불가 | — | 관리자 회수 결정·행 생성 시각 UTC |
-| `reason` | `TEXT` | — | 불가 | — | 회수 결정 사유 |
-| `status` | `ENUM` | — | 불가 | — | ACTIVE=유효 결정 / SUPERSEDED=후속 결정으로 대체<br>허용값: `ACTIVE`, `SUPERSEDED` |
-| `supersedes_target_id` | `BINARY(16)` | FK | 허용 | — | 변경 전 회수 결정 ID. 기존 결정과 실제 원장은 보존 |
-| `active_guard` | `BINARY(16)` | — | 허용 | — | MySQL STORED 생성 컬럼. ACTIVE일 때 original_grant_id, 그 외 NULL. 앱에서 직접 입력 금지<br>DB 생성 컬럼: `STORED` |
-
-고유 제약: (`abuse_case_id`, `active_guard`)
-
-외래 키:
-
-- (`abuse_case_id`) → [`abuse_cases`](ERD-abuse#abuse_cases) (`id`)
-- (`original_grant_id`) → [`ticket_ledger`](ERD-ticket#ticket_ledger) (`id`)
-- (`decided_by`) → [`users`](ERD-user#users) (`id`)
-- (`supersedes_target_id`) → [`ticket_recovery_targets`](ERD-ticket#ticket_recovery_targets) (`id`)
+`original_use_history_id`는 USE 원본의 반환 연결(최대 1건), `corrected_history_id`는 정정 대상 연결(여러 건 가능)입니다. 둘 다 `ticket_id`를 포함한 복합 FK로 같은 티켓의 이력만 참조합니다.
 
 [← 보상 정책](ERD-reward) · [ERD 목록](ERD) · [어뷰징 검토 →](ERD-abuse)

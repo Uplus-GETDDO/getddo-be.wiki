@@ -1,41 +1,76 @@
 # 미션 ERD
 
-정리: Codex · 작성일: 2026-10-02
+정리: Codex · 갱신일: 2026-10-16 · 담당자 확인 전
 
-[ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/GETDDO/getddo-be/assets/erd-2026-10-02/full.png) · [ERDCloud](https://www.erdcloud.com/d/vuDvgmGQcvHf6f6g9)
+[ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/full.png) · [ERDCloud](https://www.erdcloud.com/d/vuDvgmGQcvHf6f6g9)
 
-퀴즈·설문·제출·보상 기록에 해당하는 전체 ERD와 테이블별 컬럼을 정리했습니다.
+퀴즈·설문·제출·보상 청구에 해당하는 도메인 이미지와 10개 테이블의 컬럼·관계를 정리했습니다.
 
 ## 도메인 전체 ERD
 
-[![미션 도메인 전체 ERD](https://raw.githubusercontent.com/wiki/GETDDO/getddo-be/assets/erd-2026-10-02/domains/mission.png)](https://raw.githubusercontent.com/wiki/GETDDO/getddo-be/assets/erd-2026-10-02/domains/mission.png)
+[![미션 도메인 ERD](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/domains/mission.png)](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/domains/mission.png)
 
-제공된 ERD의 도메인 영역입니다. 인접한 다른 도메인의 표는 제외했으며, 이미지를 누르면 원본 크기로 열립니다.
+제공된 ERDCloud PNG를 원본 해상도로 잘라낸 이미지입니다. 겹치는 영역의 인접 도메인 표만 가렸으며, 도메인 내 테이블·문구·관계선은 다시 그리지 않았습니다. 이미지를 누르면 원본 크기로 열립니다. 아래 컬럼·관계 표는 전체 Flyway 적용 결과 기준이며, 캡처가 실제 DB 정의를 대체하지 않습니다.
 
 ## 테이블 목록
 
 | 테이블 | 역할 |
 | --- | --- |
-| [`missions`](#missions) | 퀴즈·설문 미션과 운영 기간 |
-| [`mission_submissions`](#mission_submissions) | 미션 제출과 완료 판정 |
-| [`mission_reward_claims`](#mission_reward_claims) | 미션 보상 지급 기록 |
-| [`mission_quiz_questions`](#mission_quiz_questions) | 퀴즈 문항과 정답 |
-| [`quiz_question_options`](#quiz_question_options) | 퀴즈 선택지 |
-| [`quiz_answers`](#quiz_answers) | 제출별 퀴즈 답변과 채점 결과 |
-| [`quiz_question_progress`](#quiz_question_progress) | 사용자별 퀴즈 문항 완료 상태 |
+| [`missions`](#missions) | 일회성 미션 기본 정보와 수행 조건 |
+| [`mission_submissions`](#mission_submissions) | 사용자 미션 제출 결과와 요청 동일성 근거 |
+| [`mission_quiz_questions`](#mission_quiz_questions) | 퀴즈 문항과 정답·진행 조건 |
+| [`quiz_question_options`](#quiz_question_options) | 퀴즈 문항 선택지 |
+| [`quiz_answers`](#quiz_answers) | 제출별 퀴즈 답변 |
+| [`quiz_question_progress`](#quiz_question_progress) | 사용자별 퀴즈 문항 진행 기록 |
 | [`survey_questions`](#survey_questions) | 설문 문항 |
 | [`survey_question_options`](#survey_question_options) | 설문 선택지 |
 | [`survey_answers`](#survey_answers) | 제출별 설문 답변 |
+| [`mission_reward_claims`](#mission_reward_claims) | 미션 완료 보상 청구 |
+
+## 테이블 관계
+
+방향은 **부모 → 자식**입니다. `1:N`은 부모 1건에 자식 0..N건, `1:1`은 부모 1건에 자식 0..1건을 뜻합니다. 복합 FK는 구성 컬럼을 묶어 한 관계로 표시합니다. 자식 FK가 NULL 가능하면 부모 연결은 선택입니다. 사용자 관계선이 캡처에서 생략돼도 아래에는 실제 FK를 표시합니다. FK만으로 연쇄 삭제를 뜻하지 않습니다.
+
+| 부모 → 자식 | 관계 | FK 컬럼: 자식 → 부모 | 자식에서 부모 연결 |
+| --- | --- | --- | --- |
+| [`reward_policies`](ERD-reward#reward_policies) → [`missions`](ERD-mission#missions) | 1:N | (`reward_policy_id`) → (`id`) | 필수 |
+| [`users`](ERD-user#users) → [`missions`](ERD-mission#missions) | 1:N | (`created_by`) → (`id`) | 필수 |
+| [`missions`](ERD-mission#missions) → [`mission_submissions`](ERD-mission#mission_submissions) | 1:N | (`mission_id`) → (`id`) | 필수 |
+| [`users`](ERD-user#users) → [`mission_submissions`](ERD-mission#mission_submissions) | 1:N | (`user_id`) → (`id`) | 필수 |
+| [`reward_policies`](ERD-reward#reward_policies) → [`mission_submissions`](ERD-mission#mission_submissions) | 1:N | (`reward_policy_id`) → (`id`) | 필수 |
+| [`missions`](ERD-mission#missions) → [`mission_quiz_questions`](ERD-mission#mission_quiz_questions) | 1:N | (`mission_id`) → (`id`) | 필수 |
+| [`mission_quiz_questions`](ERD-mission#mission_quiz_questions) → [`quiz_question_options`](ERD-mission#quiz_question_options) | 1:N | (`quiz_question_id`) → (`id`) | 필수 |
+| [`mission_submissions`](ERD-mission#mission_submissions) → [`quiz_answers`](ERD-mission#quiz_answers) | 1:N | (`submission_id`, `mission_id`) → (`id`, `mission_id`) | 필수 |
+| [`mission_quiz_questions`](ERD-mission#mission_quiz_questions) → [`quiz_answers`](ERD-mission#quiz_answers) | 1:N | (`quiz_question_id`, `mission_id`) → (`id`, `mission_id`) | 필수 |
+| [`quiz_question_options`](ERD-mission#quiz_question_options) → [`quiz_answers`](ERD-mission#quiz_answers) | 1:N | (`selected_option_id`, `quiz_question_id`) → (`id`, `quiz_question_id`) | 선택 — NULL 가능: `selected_option_id` |
+| [`users`](ERD-user#users) → [`quiz_question_progress`](ERD-mission#quiz_question_progress) | 1:N | (`user_id`) → (`id`) | 필수 |
+| [`mission_quiz_questions`](ERD-mission#mission_quiz_questions) → [`quiz_question_progress`](ERD-mission#quiz_question_progress) | 1:N | (`quiz_question_id`) → (`id`) | 필수 |
+| [`quiz_answers`](ERD-mission#quiz_answers) → [`quiz_question_progress`](ERD-mission#quiz_question_progress) | 1:N | (`correct_answer_id`) → (`id`) | 필수 |
+| [`missions`](ERD-mission#missions) → [`survey_questions`](ERD-mission#survey_questions) | 1:N | (`mission_id`) → (`id`) | 필수 |
+| [`survey_questions`](ERD-mission#survey_questions) → [`survey_question_options`](ERD-mission#survey_question_options) | 1:N | (`survey_question_id`) → (`id`) | 필수 |
+| [`mission_submissions`](ERD-mission#mission_submissions) → [`survey_answers`](ERD-mission#survey_answers) | 1:N | (`submission_id`, `mission_id`) → (`id`, `mission_id`) | 필수 |
+| [`survey_questions`](ERD-mission#survey_questions) → [`survey_answers`](ERD-mission#survey_answers) | 1:N | (`survey_question_id`, `mission_id`) → (`id`, `mission_id`) | 필수 |
+| [`survey_question_options`](ERD-mission#survey_question_options) → [`survey_answers`](ERD-mission#survey_answers) | 1:N | (`selected_option_id`, `survey_question_id`) → (`id`, `survey_question_id`) | 선택 — NULL 가능: `selected_option_id` |
+| [`users`](ERD-user#users) → [`mission_reward_claims`](ERD-mission#mission_reward_claims) | 1:N | (`user_id`) → (`id`) | 필수 |
+| [`reward_policies`](ERD-reward#reward_policies) → [`mission_reward_claims`](ERD-mission#mission_reward_claims) | 1:N | (`reward_policy_id`) → (`id`) | 필수 |
+| [`missions`](ERD-mission#missions) → [`mission_reward_claims`](ERD-mission#mission_reward_claims) | 1:N | (`mission_id`) → (`id`) | 필수 |
+| [`mission_submissions`](ERD-mission#mission_submissions) → [`mission_reward_claims`](ERD-mission#mission_reward_claims) | 1:N | (`mission_submission_id`) → (`id`) | 필수 |
+
+다른 도메인에서 이 도메인을 참조하는 테이블: [`abuse_cases`](ERD-abuse#abuse_cases) · [`tickets`](ERD-ticket#tickets).
 
 ## 컬럼 설명
 
-컬럼·키·NULL·기본값은 [Flyway SQL](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql)과 [DBML](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/docs/03-database/schema.dbml) 기준입니다. 기준 커밋: `ff7e31b`.
+기준은 BE dev `88833cef`의 전체 Flyway 24개 적용 결과입니다. 기존 MySQL 메타데이터를 추출한 커밋 이후 마이그레이션 변경이 없음을 확인했습니다. 아래 SQL 링크는 해당 테이블의 최초 생성 위치이며, 후속 ALTER까지 적용한 최종 컬럼을 표에 적었습니다.
 
-`PK`는 기본 키, `FK`는 외래 키, `UQ`는 단일 컬럼 고유 키입니다. 복합 고유 키는 각 표 아래에 따로 표시합니다. 기본값의 `—`는 명시된 기본값이 없다는 뜻입니다.
+관련 마이그레이션: [V003__create_mission_tables.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql) · [V025__add_mission_submission_request_hash.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/mission/V025__add_mission_submission_request_hash.sql)
+
+[정의 원본 JSON](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/schema.json) · [이미지·버전 정보](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/manifest.json)
+
+`PK`는 기본 키, `FK`는 외래 키, `UQ`는 단일 컬럼 고유 키입니다. 복합 고유 키는 표 아래에 표시합니다. 기본값 `—`는 별도의 비NULL 기본값이 없다는 뜻입니다. `TINYINT(1)`은 MySQL의 BOOLEAN 저장 타입이며 참/거짓은 1/0입니다. 물리 ENUM 허용값은 API에서 새로 사용할 상태를 확정하는 의미가 아닙니다.
 
 ### missions
 
-퀴즈·설문 미션과 운영 기간 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L4)
+일회성 미션 기본 정보와 수행 조건 · [SQL 생성 정의](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L5)
 
 | 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
 | --- | --- | --- | --- | --- | --- |
@@ -44,174 +79,133 @@
 | `created_by` | `BINARY(16)` | FK | 불가 | — | 등록 관리자 ID |
 | `title` | `VARCHAR(200)` | — | 불가 | — | 미션 제목 |
 | `description` | `TEXT` | — | 불가 | — | 상세 설명 |
-| `mission_type` | `ENUM` | — | 불가 | — | SURVEY=설문 / QUIZ=퀴즈<br>허용값: `SURVEY`, `QUIZ` |
+| `mission_type` | `ENUM` | — | 불가 | — | SURVEY=설문 / QUIZ=퀴즈<br>물리 허용값: `SURVEY`, `QUIZ` |
 | `starts_at` | `DATETIME(6)` | — | 불가 | — | 미션 운영 시작 시각 UTC |
 | `ends_at` | `DATETIME(6)` | — | 불가 | — | 미션 운영 종료 시각 UTC |
-| `status` | `ENUM` | — | 불가 | — | DRAFT=작성 중 / ACTIVE=운영 중 / ENDED=종료<br>허용값: `DRAFT`, `ACTIVE`, `ENDED` |
+| `status` | `ENUM` | — | 불가 | — | ACTIVE=운영 중 / ENDED=종료<br>물리 허용값: `ACTIVE`, `ENDED` |
 | `created_at` | `DATETIME(6)` | — | 불가 | — | 생성 시각 UTC |
 | `updated_at` | `DATETIME(6)` | — | 불가 | — | 수정 시각 UTC |
 | `image_key` | `VARCHAR(500)` | — | 허용 | — | 미션 설명 이미지 한 개의 저장소 경로 |
 
-외래 키:
+<details>
+<summary>CHECK 제약</summary>
 
-- (`reward_policy_id`) → [`reward_policies`](ERD-reward#reward_policies) (`id`)
-- (`created_by`) → [`users`](ERD-user#users) (`id`)
+- `chk_mission_dates`: ``(`ends_at` > `starts_at`)``
+
+</details>
 
 ### mission_submissions
 
-미션 제출과 완료 판정 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L23)
+사용자 미션 제출 결과와 요청 동일성 근거 · [SQL 생성 정의](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L24)
 
 | 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
 | --- | --- | --- | --- | --- | --- |
 | `id` | `BINARY(16)` | PK | 불가 | — | 미션 제출 ID |
 | `mission_id` | `BINARY(16)` | FK | 불가 | — | 미션 ID |
-| `user_id` | `BINARY(16)` | FK | 불가 | — | 사용자 ID |
 | `reward_policy_id` | `BINARY(16)` | FK | 불가 | — | 적용 보상 정책 ID |
-| `idempotency_key` | `VARCHAR(100)` | — | 불가 | — | 동일 요청 중복 처리 방지 키 |
-| `received_at` | `DATETIME(6)` | — | 불가 | — | 서버 수신 시각 UTC. 시작 이상 종료 미만 인정 |
-| `is_completed` | `BOOLEAN` | — | 불가 | — | true=완료 / false=미완료 |
+| `user_id` | `BINARY(16)` | FK | 불가 | — | 사용자 ID |
+| `is_completed` | `TINYINT(1)` | — | 불가 | — | true=완료 / false=미완료 |
 | `created_at` | `DATETIME(6)` | — | 불가 | — | 생성 시각 UTC |
+| `request_hash` | `CHAR(64)` | — | 불가 | `` | 처음 요청(사용자·미션·답변)의 SHA-256 16진수. 재전송 본문 비교용 |
 
-고유 제약: (`user_id`, `mission_id`, `idempotency_key`) · (`id`, `mission_id`)
-
-외래 키:
-
-- (`mission_id`) → [`missions`](ERD-mission#missions) (`id`)
-- (`user_id`) → [`users`](ERD-user#users) (`id`)
-- (`reward_policy_id`) → [`reward_policies`](ERD-reward#reward_policies) (`id`)
-
-### mission_reward_claims
-
-미션 보상 지급 기록 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L40)
-
-| 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
-| --- | --- | --- | --- | --- | --- |
-| `id` | `BINARY(16)` | PK | 불가 | — | 미션 보상 지급 ID |
-| `user_id` | `BINARY(16)` | FK | 불가 | — | 보상 대상 사용자 ID |
-| `reward_policy_id` | `BINARY(16)` | FK | 불가 | — | 적용 미션 보상 정책 ID |
-| `mission_id` | `BINARY(16)` | FK | 불가 | — | 완료 미션 ID |
-| `mission_submission_id` | `BINARY(16)` | FK | 불가 | — | 최종 완료 근거 제출 ID |
-| `source_key` | `VARCHAR(160)` | — | 불가 | — | 사용자별 미션 보상 식별 키. 정책 변경으로 보상 재지급 안 함 |
-| `ticket_count` | `INT` | — | 불가 | — | 실제 지급 수량 |
-| `created_at` | `DATETIME(6)` | — | 불가 | — | 보상 지급 이력 생성 시각 UTC |
-
-고유 제약: (`user_id`, `mission_id`)
-
-외래 키:
-
-- (`user_id`) → [`users`](ERD-user#users) (`id`)
-- (`reward_policy_id`) → [`reward_policies`](ERD-reward#reward_policies) (`id`)
-- (`mission_id`) → [`missions`](ERD-mission#missions) (`id`)
-- (`mission_submission_id`) → [`mission_submissions`](ERD-mission#mission_submissions) (`id`)
+고유 제약: (`id`, `mission_id`)
 
 ### mission_quiz_questions
 
-퀴즈 문항과 정답 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L58)
+퀴즈 문항과 정답·진행 조건 · [SQL 생성 정의](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L38)
 
 | 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
 | --- | --- | --- | --- | --- | --- |
-| `id` | `BINARY(16)` | PK | 불가 | — | 퀴즈 문항 ID. 기존 임시 Key 교체 |
-| `mission_id` | `BINARY(16)` | FK | 불가 | — | 퀴즈 미션 ID. 한 미션에 여러 문항 |
-| `question_type` | `ENUM` | — | 불가 | — | OX / 단일 선택 / 단답형<br>허용값: `OX`, `SINGLE_CHOICE`, `SHORT_ANSWER` |
+| `id` | `BINARY(16)` | PK | 불가 | — | 퀴즈 문항 ID |
+| `mission_id` | `BINARY(16)` | FK | 불가 | — | 퀴즈 미션 ID |
+| `question_type` | `ENUM` | — | 불가 | — | OX / 단일 선택 / 단답형<br>물리 허용값: `OX`, `SINGLE_CHOICE`, `SHORT_ANSWER` |
 | `question_text` | `TEXT` | — | 불가 | — | 문제 내용 |
 | `display_order` | `INT` | — | 불가 | — | 문항 표시 순서 |
 | `created_at` | `DATETIME(6)` | — | 불가 | — | 생성 시각 UTC |
-| `correct_answer` | `TEXT` | — | 허용 | — | 단답형 정답 하나. 단답형 필수, OX·단일 선택 NULL. 앞뒤 공백 제거·영문 대소문자 무시·내부 공백 유지 |
+| `correct_answer` | `TEXT` | — | 허용 | — | 단답형 정답 하나 |
 
 고유 제약: (`mission_id`, `display_order`) · (`id`, `mission_id`)
 
-외래 키:
+<details>
+<summary>CHECK 제약</summary>
 
-- (`mission_id`) → [`missions`](ERD-mission#missions) (`id`)
+- `chk_quiz_correct_answer`: ``(((`question_type` = _utf8mb4\'SHORT_ANSWER\') and (`correct_answer` is not null)) or ((`question_type` <> _utf8mb4\'SHORT_ANSWER\') and (`correct_answer` is null)))``
+
+</details>
 
 ### quiz_question_options
 
-퀴즈 선택지 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L76)
+퀴즈 문항 선택지 · [SQL 생성 정의](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L53)
 
 | 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
 | --- | --- | --- | --- | --- | --- |
 | `id` | `BINARY(16)` | PK | 불가 | — | 퀴즈 선택지 ID |
 | `quiz_question_id` | `BINARY(16)` | FK | 불가 | — | 퀴즈 문항 ID |
-| `option_text` | `TEXT` | — | 불가 | — | 선택지 내용. OX는 O와 X 두 행 |
+| `option_text` | `TEXT` | — | 불가 | — | 선택지 내용 |
 | `display_order` | `INT` | — | 불가 | — | 선택지 순서 |
-| `is_correct` | `BOOLEAN` | — | 불가 | — | 정답 여부. OX 및 단일 선택은 정답 한 개. 공개 API에서 제외 |
+| `is_correct` | `TINYINT(1)` | — | 불가 | — | 정답 여부 |
 | `created_at` | `DATETIME(6)` | — | 불가 | — | 생성 시각 UTC |
 
 고유 제약: (`quiz_question_id`, `display_order`) · (`id`, `quiz_question_id`)
 
-외래 키:
-
-- (`quiz_question_id`) → [`mission_quiz_questions`](ERD-mission#mission_quiz_questions) (`id`)
-
 ### quiz_answers
 
-제출별 퀴즈 답변과 채점 결과 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L89)
+제출별 퀴즈 답변 · [SQL 생성 정의](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L66)
 
 | 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
 | --- | --- | --- | --- | --- | --- |
 | `id` | `BINARY(16)` | PK | 불가 | — | 문항 답변 및 채점 기록 ID |
-| `submission_id` | `BINARY(16)` | FK | 불가 | — | 제출 요청 ID. 서버 수신 시각과 멱등 키는 제출에 보존 |
-| `mission_id` | `BINARY(16)` | FK | 불가 | — | 제출과 문항의 소속 미션 |
+| `submission_id` | `BINARY(16)` | FK | 불가 | — | 제출 요청 ID |
 | `quiz_question_id` | `BINARY(16)` | FK | 불가 | — | 응답 문항 ID |
 | `selected_option_id` | `BINARY(16)` | FK | 허용 | — | OX 및 단일 선택에서 필수, 단답형은 NULL |
+| `mission_id` | `BINARY(16)` | FK | 불가 | — | 제출과 문항의 소속 미션 |
 | `answer_text` | `TEXT` | — | 허용 | — | 단답형 입력, 선택형은 NULL |
-| `is_correct` | `BOOLEAN` | — | 불가 | — | 서버 채점 결과. 오답은 재도전 가능 |
-| `graded_at` | `DATETIME(6)` | — | 불가 | — | 서버 채점 시각 UTC |
+| `is_correct` | `TINYINT(1)` | — | 불가 | — | 서버 채점 결과 |
 | `created_at` | `DATETIME(6)` | — | 불가 | — | 생성 시각 UTC |
 
 고유 제약: (`submission_id`, `quiz_question_id`)
 
-외래 키:
+<details>
+<summary>CHECK 제약</summary>
 
-- (`submission_id`, `mission_id`) → [`mission_submissions`](ERD-mission#mission_submissions) (`id`, `mission_id`)
-- (`quiz_question_id`, `mission_id`) → [`mission_quiz_questions`](ERD-mission#mission_quiz_questions) (`id`, `mission_id`)
-- (`selected_option_id`, `quiz_question_id`) → [`quiz_question_options`](ERD-mission#quiz_question_options) (`id`, `quiz_question_id`)
+- `chk_quiz_answer_shape`: ``((`selected_option_id` is not null) or (`answer_text` is not null))``
+
+</details>
 
 ### quiz_question_progress
 
-사용자별 퀴즈 문항 완료 상태 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L109)
+사용자별 퀴즈 문항 진행 기록 · [SQL 생성 정의](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L83)
 
 | 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
 | --- | --- | --- | --- | --- | --- |
-| `user_id` | `BINARY(16)` | FK | 불가 | — | 사용자 ID |
+| `id` | `BINARY(16)` | PK | 불가 | — | 문항 정답 진행 ID |
 | `quiz_question_id` | `BINARY(16)` | FK | 불가 | — | 정답으로 완료한 퀴즈 문항 ID |
 | `correct_answer_id` | `BINARY(16)` | FK | 불가 | — | 정답 판정의 근거 답변 ID |
-| `completed_at` | `DATETIME(6)` | — | 불가 | — | 문항 정답 확정 시각 UTC |
+| `user_id` | `BINARY(16)` | FK | 불가 | — | 사용자 ID |
 | `created_at` | `DATETIME(6)` | — | 불가 | — | 생성 시각 UTC |
-| `id` | `BINARY(16)` | PK | 불가 | — | 문항 정답 진행 ID |
 
 고유 제약: (`user_id`, `quiz_question_id`)
 
-외래 키:
-
-- (`user_id`) → [`users`](ERD-user#users) (`id`)
-- (`quiz_question_id`) → [`mission_quiz_questions`](ERD-mission#mission_quiz_questions) (`id`)
-- (`correct_answer_id`) → [`quiz_answers`](ERD-mission#quiz_answers) (`id`)
-
 ### survey_questions
 
-설문 문항 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L123)
+설문 문항 · [SQL 생성 정의](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L96)
 
 | 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
 | --- | --- | --- | --- | --- | --- |
 | `id` | `BINARY(16)` | PK | 불가 | — | 설문 문항 ID |
 | `mission_id` | `BINARY(16)` | FK | 불가 | — | 설문 미션 ID |
-| `question_type` | `ENUM` | — | 불가 | — | 단일 선택 또는 자유 입력<br>허용값: `SINGLE_CHOICE`, `FREE_TEXT` |
+| `question_type` | `ENUM` | — | 불가 | — | 단일 선택 또는 자유 입력<br>물리 허용값: `SINGLE_CHOICE`, `FREE_TEXT` |
 | `question_text` | `TEXT` | — | 불가 | — | 질문 내용 |
-| `is_required` | `BOOLEAN` | — | 불가 | — | 필수 응답 여부 |
+| `is_required` | `TINYINT(1)` | — | 불가 | — | 필수 응답 여부 |
 | `display_order` | `INT` | — | 불가 | — | 문항 순서 |
 | `created_at` | `DATETIME(6)` | — | 불가 | — | 생성 시각 UTC |
 | `updated_at` | `DATETIME(6)` | — | 불가 | — | 마지막 수정 시각 UTC |
 
 고유 제약: (`mission_id`, `display_order`) · (`id`, `mission_id`)
 
-외래 키:
-
-- (`mission_id`) → [`missions`](ERD-mission#missions) (`id`)
-
 ### survey_question_options
 
-설문 선택지 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L138)
+설문 선택지 · [SQL 생성 정의](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L111)
 
 | 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
 | --- | --- | --- | --- | --- | --- |
@@ -223,13 +217,9 @@
 
 고유 제약: (`survey_question_id`, `display_order`) · (`id`, `survey_question_id`)
 
-외래 키:
-
-- (`survey_question_id`) → [`survey_questions`](ERD-mission#survey_questions) (`id`)
-
 ### survey_answers
 
-제출별 설문 답변 · [SQL 정의](https://github.com/GETDDO/getddo-be/blob/ff7e31b38afd0ce2708b078bfaa42c0e5f2e9ae2/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L150)
+제출별 설문 답변 · [SQL 생성 정의](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L123)
 
 | 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
 | --- | --- | --- | --- | --- | --- |
@@ -237,16 +227,34 @@
 | `submission_id` | `BINARY(16)` | FK | 불가 | — | 최종 제출 ID |
 | `mission_id` | `BINARY(16)` | FK | 불가 | — | 제출과 문항의 소속 미션 |
 | `survey_question_id` | `BINARY(16)` | FK | 불가 | — | 설문 문항 ID |
-| `selected_option_id` | `BINARY(16)` | FK | 허용 | — | 단일 선택 답변. 자유 입력이면 NULL |
-| `answer_text` | `TEXT` | — | 허용 | — | 자유 입력 답변. 단일 선택이면 NULL |
+| `selected_option_id` | `BINARY(16)` | FK | 허용 | — | 단일 선택 답변 |
+| `answer_text` | `TEXT` | — | 허용 | — | 자유 입력 답변 |
 | `created_at` | `DATETIME(6)` | — | 불가 | — | 응답 저장 시각 UTC |
 
 고유 제약: (`submission_id`, `survey_question_id`)
 
-외래 키:
+### mission_reward_claims
 
-- (`submission_id`, `mission_id`) → [`mission_submissions`](ERD-mission#mission_submissions) (`id`, `mission_id`)
-- (`survey_question_id`, `mission_id`) → [`survey_questions`](ERD-mission#survey_questions) (`id`, `mission_id`)
-- (`selected_option_id`, `survey_question_id`) → [`survey_question_options`](ERD-mission#survey_question_options) (`id`, `survey_question_id`)
+미션 완료 보상 청구 · [SQL 생성 정의](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql#L138)
+
+| 컬럼 | 타입 | 키 | NULL 허용 | 기본값 | 설명 |
+| --- | --- | --- | --- | --- | --- |
+| `id` | `BINARY(16)` | PK | 불가 | — | 미션 보상 지급 ID |
+| `reward_policy_id` | `BINARY(16)` | FK | 불가 | — | 적용 미션 보상 정책 ID |
+| `mission_id` | `BINARY(16)` | FK | 불가 | — | 완료 미션 ID |
+| `mission_submission_id` | `BINARY(16)` | FK | 불가 | — | 최종 완료 근거 제출 ID |
+| `user_id` | `BINARY(16)` | FK | 불가 | — | 보상 대상 사용자 ID |
+| `source_key` | `VARCHAR(160)` | — | 불가 | — | 사용자별 미션 보상 식별 키 |
+| `ticket_count` | `INT` | — | 불가 | — | 실제 지급 수량 |
+| `created_at` | `DATETIME(6)` | — | 불가 | — | 보상 지급 이력 생성 시각 UTC |
+
+고유 제약: (`id`, `user_id`) · (`user_id`, `mission_id`)
+
+<details>
+<summary>CHECK 제약</summary>
+
+- `chk_mission_claim_ticket`: ``(`ticket_count` = 1)``
+
+</details>
 
 [← 출석](ERD-attendance) · [ERD 목록](ERD) · [게임 →](ERD-game)

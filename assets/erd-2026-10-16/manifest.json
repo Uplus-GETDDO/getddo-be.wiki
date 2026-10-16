@@ -1,0 +1,282 @@
+{
+  "date": "2026-10-16",
+  "sourceImage": "1016 Copy of GETDDO MAIN ERD.png",
+  "sourceImageSize": [
+    8030,
+    4692
+  ],
+  "sourceSha256": "ad4248e569a4ded5ad59b498c47e0e7894ac7b43675ab5d5f309b20270e22b30",
+  "schemaRevision": "88833cef9971068d8042bb4fd7078db3da65f381",
+  "metadataRevision": "15f2d95c0ddd26083b80149bfb5c9bd576fc67cc",
+  "metadataValidation": "All migration files are unchanged between metadataRevision and schemaRevision.",
+  "migrationFiles": [
+    "storage/db/src/main/resources/db/migration/user/V001__create_user_tables.sql",
+    "storage/db/src/main/resources/db/migration/reward/V002__create_reward_tables.sql",
+    "storage/db/src/main/resources/db/migration/mission/V003__create_mission_tables.sql",
+    "storage/db/src/main/resources/db/migration/attendance/V004__create_attendance_tables.sql",
+    "storage/db/src/main/resources/db/migration/game/V005__create_game_tables.sql",
+    "storage/db/src/main/resources/db/migration/event/V006__create_event_tables.sql",
+    "storage/db/src/main/resources/db/migration/drawing/V007__create_drawing_tables.sql",
+    "storage/db/src/main/resources/db/migration/ticket/V008__create_ticket_tables.sql",
+    "storage/db/src/main/resources/db/migration/abuse/V009__create_abuse_tables.sql",
+    "storage/db/src/main/resources/db/migration/notification/V010__create_notification_tables.sql",
+    "storage/db/src/main/resources/db/migration/audit/V011__create_audit_tables.sql",
+    "storage/db/src/main/resources/db/migration/notification/V014__add_notification_worker_indexes.sql",
+    "storage/db/src/main/resources/db/migration/drawing/V016__add_initial_draw_terminal_states.sql",
+    "storage/db/src/main/resources/db/migration/event/V017__add_event_list_index.sql",
+    "storage/db/src/main/resources/db/migration/ticket/V018__add_ticket_usable_lookup_index.sql",
+    "storage/db/src/main/resources/db/migration/drawing/V019__add_draw_execution_control.sql",
+    "storage/db/src/main/resources/db/migration/game/V020__add_game_play_verification_context.sql",
+    "storage/db/src/main/resources/db/migration/notification/V021__add_notification_retry_baselines.sql",
+    "storage/db/src/main/resources/db/migration/drawing/V022__add_award_cancellation_request_key.sql",
+    "storage/db/src/main/resources/db/migration/ticket/V023__add_ticket_expiry_scan_index.sql",
+    "storage/db/src/main/resources/db/migration/drawing/V024__preserve_publication_execution_evidence.sql",
+    "storage/db/src/main/resources/db/migration/mission/V025__add_mission_submission_request_hash.sql",
+    "storage/db/src/main/resources/db/migration/event/V026__add_entry_rejection_columns.sql",
+    "storage/db/src/main/resources/db/migration/event/V027__add_event_lifecycle_due_indexes.sql"
+  ],
+  "tableCount": 45,
+  "columnCount": 397,
+  "foreignKeyCount": 96,
+  "domains": [
+    {
+      "id": "user",
+      "title": "사용자",
+      "tables": [
+        "users"
+      ],
+      "sourceViewport": [
+        4411,
+        1717,
+        5234,
+        2011
+      ],
+      "excludedNeighborTables": []
+    },
+    {
+      "id": "event",
+      "title": "이벤트·응모",
+      "tables": [
+        "events",
+        "event_prizes",
+        "event_participants",
+        "event_entries",
+        "banners"
+      ],
+      "sourceViewport": [
+        4250,
+        137,
+        7222,
+        1329
+      ],
+      "excludedNeighborTables": []
+    },
+    {
+      "id": "attendance",
+      "title": "출석",
+      "tables": [
+        "attendance_streak_policy_sets",
+        "attendance_streak_policies",
+        "attendances",
+        "attendance_streaks",
+        "attendance_reward_claims"
+      ],
+      "sourceViewport": [
+        1615,
+        1361,
+        3180,
+        2235
+      ],
+      "excludedNeighborTables": [
+        [
+          957,
+          1925,
+          1717,
+          2141
+        ]
+      ]
+    },
+    {
+      "id": "mission",
+      "title": "미션",
+      "tables": [
+        "missions",
+        "mission_submissions",
+        "mission_quiz_questions",
+        "quiz_question_options",
+        "quiz_answers",
+        "quiz_question_progress",
+        "survey_questions",
+        "survey_question_options",
+        "survey_answers",
+        "mission_reward_claims"
+      ],
+      "sourceViewport": [
+        0,
+        1741,
+        3258,
+        3501
+      ],
+      "excludedNeighborTables": [
+        [
+          1643,
+          1372,
+          2251,
+          1525
+        ],
+        [
+          2258,
+          1372,
+          2956,
+          1596
+        ],
+        [
+          1623,
+          1615,
+          2258,
+          1792
+        ],
+        [
+          2611,
+          1670,
+          3168,
+          1823
+        ],
+        [
+          1925,
+          1925,
+          2745,
+          2231
+        ],
+        [
+          1263,
+          2364,
+          2207,
+          2670
+        ]
+      ]
+    },
+    {
+      "id": "game",
+      "title": "게임",
+      "tables": [
+        "games",
+        "game_plays",
+        "user_game_stats",
+        "game_reward_claims",
+        "game_log_batches",
+        "game_play_analyses"
+      ],
+      "sourceViewport": [
+        718,
+        3678,
+        5866,
+        4474
+      ],
+      "excludedNeighborTables": [
+        [
+          4258,
+          3576,
+          5285,
+          3999
+        ]
+      ]
+    },
+    {
+      "id": "reward",
+      "title": "보상 정책",
+      "tables": [
+        "reward_policies"
+      ],
+      "sourceViewport": [
+        1259,
+        2360,
+        2207,
+        2662
+      ],
+      "excludedNeighborTables": []
+    },
+    {
+      "id": "ticket",
+      "title": "응모권",
+      "tables": [
+        "tickets",
+        "ticket_histories"
+      ],
+      "sourceViewport": [
+        3388,
+        2211,
+        4787,
+        2925
+      ],
+      "excludedNeighborTables": []
+    },
+    {
+      "id": "abuse",
+      "title": "어뷰징 검토",
+      "tables": [
+        "abuse_cases"
+      ],
+      "sourceViewport": [
+        4262,
+        3576,
+        5285,
+        3999
+      ],
+      "excludedNeighborTables": []
+    },
+    {
+      "id": "drawing",
+      "title": "추첨·발표",
+      "tables": [
+        "draw_runs",
+        "draw_candidates",
+        "draw_run_candidates",
+        "draw_results",
+        "award_cancellations",
+        "draw_publications",
+        "draw_failures",
+        "draw_checks",
+        "draw_result_confirmations",
+        "draw_publication_results",
+        "draw_publication_executions"
+      ],
+      "sourceViewport": [
+        5513,
+        1498,
+        7983,
+        3509
+      ],
+      "excludedNeighborTables": []
+    },
+    {
+      "id": "notification",
+      "title": "알림",
+      "tables": [
+        "notification_jobs",
+        "notifications"
+      ],
+      "sourceViewport": [
+        6128,
+        3682,
+        7705,
+        4692
+      ],
+      "excludedNeighborTables": []
+    },
+    {
+      "id": "audit",
+      "title": "감사 로그",
+      "tables": [
+        "audit_logs"
+      ],
+      "sourceViewport": [
+        4419,
+        1427,
+        5050,
+        1702
+      ],
+      "excludedNeighborTables": []
+    }
+  ]
+}

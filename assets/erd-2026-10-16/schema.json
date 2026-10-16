@@ -1,0 +1,7055 @@
+{
+  "revision": "88833cef9971068d8042bb4fd7078db3da65f381",
+  "columns": {
+    "abuse_cases": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "어뷰징 탐지 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "event_id",
+        "schema": "repo_schema",
+        "comment": "관련 이벤트 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "사용자 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "attendance_id",
+        "schema": "repo_schema",
+        "comment": "원본 출석 기록 ID",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "mission_submission_id",
+        "schema": "repo_schema",
+        "comment": "원본 미션 제출 ID",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "game_play_id",
+        "schema": "repo_schema",
+        "comment": "원본 게임 플레이 ID",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "reviewed_by",
+        "schema": "repo_schema",
+        "comment": "ALLOWED·CONFIRMED에서 필수, PENDING에서는 NULL",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(100)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "request_id",
+        "schema": "repo_schema",
+        "comment": "관련 HTTP 요청 추적 ID",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(160)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "detection_key",
+        "schema": "repo_schema",
+        "comment": "탐지 건 중복 저장 방지 키",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(50)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "detection_type",
+        "schema": "repo_schema",
+        "comment": "탐지 유형 코드",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "detection_reason",
+        "schema": "repo_schema",
+        "comment": "탐지 사유",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "evidence",
+        "schema": "repo_schema",
+        "comment": "탐지 근거",
+        "default": null,
+        "ordinal": 12,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "occurred_at",
+        "schema": "repo_schema",
+        "comment": "탐지 대상 행위 발생 시각 UTC",
+        "default": null,
+        "ordinal": 13,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "detected_at",
+        "schema": "repo_schema",
+        "comment": "탐지 시각 UTC",
+        "default": null,
+        "ordinal": 14,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('PENDING','ALLOWED','CONFIRMED')",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "review_status",
+        "schema": "repo_schema",
+        "comment": "PENDING=검토 전",
+        "default": null,
+        "ordinal": 15,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "reviewed_at",
+        "schema": "repo_schema",
+        "comment": "ALLOWED·CONFIRMED에서 필수, PENDING에서는 NULL",
+        "default": null,
+        "ordinal": 16,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "abuse_cases",
+        "column": "review_reason",
+        "schema": "repo_schema",
+        "comment": "ALLOWED·CONFIRMED에서 필수, PENDING에서는 NULL",
+        "default": null,
+        "ordinal": 17,
+        "nullable": "YES",
+        "generation": ""
+      }
+    ],
+    "attendance_reward_claims": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendance_reward_claims",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "출석 보상 지급 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendance_reward_claims",
+        "column": "attendance_id",
+        "schema": "repo_schema",
+        "comment": "보상 근거 출석 기록 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendance_reward_claims",
+        "column": "reward_policy_id",
+        "schema": "repo_schema",
+        "comment": "DAILY일 때 필수",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendance_reward_claims",
+        "column": "attendance_streak_policy_id",
+        "schema": "repo_schema",
+        "comment": "STREAK일 때 필수",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendance_reward_claims",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "보상 대상 사용자 ID",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('DAILY','STREAK')",
+        "extra": "",
+        "table": "attendance_reward_claims",
+        "column": "reward_type",
+        "schema": "repo_schema",
+        "comment": "DAILY=기본 / STREAK=연속 출석",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "date",
+        "extra": "",
+        "table": "attendance_reward_claims",
+        "column": "reward_date",
+        "schema": "repo_schema",
+        "comment": "보상 기준 날짜 KST",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "attendance_reward_claims",
+        "column": "milestone_days",
+        "schema": "repo_schema",
+        "comment": "연속 출석 달성 단계 일수",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(160)",
+        "extra": "",
+        "table": "attendance_reward_claims",
+        "column": "source_key",
+        "schema": "repo_schema",
+        "comment": "사용자·종류별 고정 업무 키. DAILY YYYY-MM-DD, STREAK YYYY-MM:단계일수. 정책 변경·재시도에도 유지",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "attendance_reward_claims",
+        "column": "ticket_count",
+        "schema": "repo_schema",
+        "comment": "실제 지급 수량",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "attendance_reward_claims",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "attendance_streak_policies": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendance_streak_policies",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "연속 출석 단계 정책 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendance_streak_policies",
+        "column": "policy_set_id",
+        "schema": "repo_schema",
+        "comment": "소속 정책 묶음 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "attendance_streak_policies",
+        "column": "milestone_days",
+        "schema": "repo_schema",
+        "comment": "연속 출석 기준 일수 1~28",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "attendance_streak_policies",
+        "column": "reward_ticket_count",
+        "schema": "repo_schema",
+        "comment": "단계 달성 시 지급 수량",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "attendance_streak_policies",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "attendance_streak_policy_sets": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendance_streak_policy_sets",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "연속 출석 정책 묶음 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendance_streak_policy_sets",
+        "column": "created_by",
+        "schema": "repo_schema",
+        "comment": "등록 관리자 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "date",
+        "extra": "",
+        "table": "attendance_streak_policy_sets",
+        "column": "effective_month",
+        "schema": "repo_schema",
+        "comment": "적용 시작월의 1일 KST",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "attendance_streak_policy_sets",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "attendance_streaks": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendance_streaks",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "월별 연속 출석 상태 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendance_streaks",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "사용자 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendance_streaks",
+        "column": "policy_set_id",
+        "schema": "repo_schema",
+        "comment": "해당 월에 적용한 연속 출석 정책 묶음 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "date",
+        "extra": "",
+        "table": "attendance_streaks",
+        "column": "streak_month",
+        "schema": "repo_schema",
+        "comment": "KST 기준 출석 기준월의 1일",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "attendance_streaks",
+        "column": "consecutive_days",
+        "schema": "repo_schema",
+        "comment": "마지막 출석일까지 이어진 연속 출석 일수",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "date",
+        "extra": "",
+        "table": "attendance_streaks",
+        "column": "last_attendance_date",
+        "schema": "repo_schema",
+        "comment": "마지막 출석 인정 날짜 KST",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "attendance_streaks",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "attendance_streaks",
+        "column": "updated_at",
+        "schema": "repo_schema",
+        "comment": "연속 출석 상태 갱신 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "attendances": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendances",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "출석 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "attendances",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "사용자 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "date",
+        "extra": "",
+        "table": "attendances",
+        "column": "attendance_date",
+        "schema": "repo_schema",
+        "comment": "출석 기준 날짜 KST",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "attendances",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "audit_logs": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "audit_logs",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "운영 감사 로그 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "audit_logs",
+        "column": "actor_id",
+        "schema": "repo_schema",
+        "comment": "처리자 사용자 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(60)",
+        "extra": "",
+        "table": "audit_logs",
+        "column": "action",
+        "schema": "repo_schema",
+        "comment": "감사 대상 작업 코드",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(60)",
+        "extra": "",
+        "table": "audit_logs",
+        "column": "target_type",
+        "schema": "repo_schema",
+        "comment": "감사 대상 테이블 또는 업무 객체 종류",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "audit_logs",
+        "column": "target_id",
+        "schema": "repo_schema",
+        "comment": "감사 대상 객체 UUID",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "audit_logs",
+        "column": "reason",
+        "schema": "repo_schema",
+        "comment": "처리 사유",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "audit_logs",
+        "column": "before_data",
+        "schema": "repo_schema",
+        "comment": "변경 전 데이터",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "audit_logs",
+        "column": "after_data",
+        "schema": "repo_schema",
+        "comment": "변경 후 데이터",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(100)",
+        "extra": "",
+        "table": "audit_logs",
+        "column": "request_id",
+        "schema": "repo_schema",
+        "comment": "관련 HTTP 요청 추적 ID",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "audit_logs",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "award_cancellations": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "award_cancellations",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "당첨 취소 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "award_cancellations",
+        "column": "draw_result_id",
+        "schema": "repo_schema",
+        "comment": "취소한 SELECTED 추첨 결과 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "award_cancellations",
+        "column": "draw_run_id",
+        "schema": "repo_schema",
+        "comment": "취소 저장 시 NULL, 재추첨 등록 시 설정 후 변경·해제 금지. 여러 취소가 같은 실행 참조 가능",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "award_cancellations",
+        "column": "canceled_by",
+        "schema": "repo_schema",
+        "comment": "당첨 취소를 확정한 관리자 ID",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "award_cancellations",
+        "column": "reason",
+        "schema": "repo_schema",
+        "comment": "당첨 취소 사유",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "award_cancellations",
+        "column": "canceled_at",
+        "schema": "repo_schema",
+        "comment": "당첨 취소 확정 시각 UTC",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "award_cancellations",
+        "column": "request_key",
+        "schema": "repo_schema",
+        "comment": "신규 AD05 요청의 UUID 멱등 키. 과거 이력은 NULL",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "YES",
+        "generation": ""
+      }
+    ],
+    "banners": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "banners",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "배너 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(500)",
+        "extra": "",
+        "table": "banners",
+        "column": "image_key",
+        "schema": "repo_schema",
+        "comment": "이미지 저장소 경로",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "banners",
+        "column": "display_order",
+        "schema": "repo_schema",
+        "comment": "서비스 전체 노출 순서 1~5",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "banners",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "banners",
+        "column": "updated_at",
+        "schema": "repo_schema",
+        "comment": "수정 시각 UTC",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(500)",
+        "extra": "",
+        "table": "banners",
+        "column": "event_url",
+        "schema": "repo_schema",
+        "comment": "이벤트 URL",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "YES",
+        "generation": ""
+      }
+    ],
+    "draw_candidates": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_candidates",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "최초 추첨 후보 ID. 재추첨에서도 같은 후보 정보를 재사용",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_candidates",
+        "column": "participant_id",
+        "schema": "repo_schema",
+        "comment": "원본 이벤트 응모자 관계 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_candidates",
+        "column": "draw_run_id",
+        "schema": "repo_schema",
+        "comment": "최초 후보 정보를 고정한 추첨 실행 ID. 재추첨 참여 실행은 draw_run_candidates에 연결",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "draw_candidates",
+        "column": "ticket_count",
+        "schema": "repo_schema",
+        "comment": "해당 이벤트에서 접수 완료된 응모의 실제 누적 차감 수량. 재추첨은 최초 추첨 당시 값",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "draw_candidates",
+        "column": "weight",
+        "schema": "repo_schema",
+        "comment": "해당 응모자의 추첨 가중치. 현재 선형 가중치 정책의 정수 값. 추가 배율 없음.",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "draw_candidates",
+        "column": "entry_snapshot",
+        "schema": "repo_schema",
+        "comment": "확정 응모 근거 스냅샷. 응모 ID·실제 장수·접수 시각·등급별 사용량·적용 가중치. 재추첨 시 최초 값 유지",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "draw_candidates",
+        "column": "eligibility_snapshot",
+        "schema": "repo_schema",
+        "comment": "후보 확정 당시 응모 자격과 제외 판단 스냅샷. 명단 확정 당시 자격·제외 판단 및 재추첨이면 최초 후보 ID.",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_candidates",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "후보 스냅샷 생성 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "draw_checks": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_checks",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "정합성 검증 기록 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_checks",
+        "column": "draw_run_id",
+        "schema": "repo_schema",
+        "comment": "검증한 확정 추첨 실행 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_checks",
+        "column": "checked_by",
+        "schema": "repo_schema",
+        "comment": "검증을 요청한 관리자 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "tinyint(1)",
+        "extra": "",
+        "table": "draw_checks",
+        "column": "passed",
+        "schema": "repo_schema",
+        "comment": "전체 검증 통과 여부. true=통과, false=불통과",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "draw_checks",
+        "column": "checks_snapshot",
+        "schema": "repo_schema",
+        "comment": "항목별 정합성 검증 결과 스냅샷. 검증 버전·검증 범위·항목 코드·통과 여부·메시지.",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_checks",
+        "column": "checked_at",
+        "schema": "repo_schema",
+        "comment": "검증 완료·기록 시각 UTC",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "draw_failures": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_failures",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "같은 실패 기록의 저장 재시도에는 같은 ID 사용",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_failures",
+        "column": "draw_run_id",
+        "schema": "repo_schema",
+        "comment": "동일 실행의 여러 실패를 연결",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(50)",
+        "extra": "",
+        "table": "draw_failures",
+        "column": "failure_code",
+        "schema": "repo_schema",
+        "comment": "실패 분류 코드. 원문 예외 메시지나 개인정보를 저장하지 않음",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_failures",
+        "column": "failed_at",
+        "schema": "repo_schema",
+        "comment": "UTC. 기록 저장 시각과 구분",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(100)",
+        "extra": "",
+        "table": "draw_failures",
+        "column": "trace_id",
+        "schema": "repo_schema",
+        "comment": "선택적인 상세 진단 기록 연결 ID. 발급·검색 시스템 연동 전에는 NULL 가능",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "YES",
+        "generation": ""
+      }
+    ],
+    "draw_publication_executions": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publication_executions",
+        "column": "publication_id",
+        "schema": "repo_schema",
+        "comment": "",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publication_executions",
+        "column": "draw_run_id",
+        "schema": "repo_schema",
+        "comment": "",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publication_executions",
+        "column": "event_id",
+        "schema": "repo_schema",
+        "comment": "",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publication_executions",
+        "column": "confirmation_id",
+        "schema": "repo_schema",
+        "comment": "",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "draw_publication_results": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publication_results",
+        "column": "publication_id",
+        "schema": "repo_schema",
+        "comment": "실제 공개 명단 버전 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publication_results",
+        "column": "draw_result_id",
+        "schema": "repo_schema",
+        "comment": "이 버전에 실제 포함한 SELECTED 결과 ID. 이전 실행 유지 결과와 새 재추첨 결과 모두 포함",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publication_results",
+        "column": "event_id",
+        "schema": "repo_schema",
+        "comment": "공개 버전과 결과 실행의 이벤트 일치를 복합 FK로 보장",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publication_results",
+        "column": "draw_run_id",
+        "schema": "repo_schema",
+        "comment": "포함 결과의 원본 실행 ID. 공개 계기 실행과 다를 수 있음",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publication_results",
+        "column": "confirmation_id",
+        "schema": "repo_schema",
+        "comment": "REPLACEMENT 결과의 관리자 확인 이력. INITIAL 결과는 NULL. 유지 재추첨 결과는 기존 확인 재사용",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "YES",
+        "generation": ""
+      }
+    ],
+    "draw_publications": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publications",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "공개 명단 버전 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publications",
+        "column": "event_id",
+        "schema": "repo_schema",
+        "comment": "명단을 공개한 이벤트 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publications",
+        "column": "source_draw_id",
+        "schema": "repo_schema",
+        "comment": "이번 공개·갱신의 원인이 된 추첨 실행 ID. 명단에는 이전 실행 결과도 포함 가능",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "draw_publications",
+        "column": "revision",
+        "schema": "repo_schema",
+        "comment": "이벤트별 공개 명단 버전 번호. 최초 1, 갱신마다 증가",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('INITIAL','UPDATE')",
+        "extra": "",
+        "table": "draw_publications",
+        "column": "publication_type",
+        "schema": "repo_schema",
+        "comment": "공개 종류. INITIAL=최초 자동 공개, UPDATE=관리자 확인 후 명단 갱신",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "draw_publications",
+        "column": "reason",
+        "schema": "repo_schema",
+        "comment": "공개 명단 변경 사유. UPDATE는 필수. 정상 최초 자동 공개는 NULL 가능",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_publications",
+        "column": "confirmed_by",
+        "schema": "repo_schema",
+        "comment": "공개 전 재추첨 결과 확인 관리자 ID. UPDATE는 필수. 정상 최초 추첨만 NULL 가능. 실행별 확인은 draw_result_confirmations에서 보존",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_publications",
+        "column": "confirmed_at",
+        "schema": "repo_schema",
+        "comment": "관리자 공개 확인 시각 UTC. UPDATE는 필수. 정상 최초 추첨만 NULL 가능. 실제 공개 시각과 구분",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_publications",
+        "column": "published_at",
+        "schema": "repo_schema",
+        "comment": "해당 명단 버전을 실제 공개에 반영한 시각 UTC",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "draw_result_confirmations": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_result_confirmations",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "재추첨 결과의 관리자 확인 이력 ID. 확정 후 수정·삭제 금지",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_result_confirmations",
+        "column": "draw_run_id",
+        "schema": "repo_schema",
+        "comment": "관리자가 확인한 REPLACEMENT 실행 ID. 최초 공개 전에도 기록",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_result_confirmations",
+        "column": "confirmed_by",
+        "schema": "repo_schema",
+        "comment": "실제 확인 관리자 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_result_confirmations",
+        "column": "confirmed_at",
+        "schema": "repo_schema",
+        "comment": "관리자 확인 시각 UTC. 실행 결과 확정 시각 및 실제 공개 시각과 구분",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "draw_results": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_results",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "SELECTED 결과의 ID가 API의 winId",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_results",
+        "column": "draw_run_id",
+        "schema": "repo_schema",
+        "comment": "결과를 생성한 추첨 실행 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_results",
+        "column": "event_prize_id",
+        "schema": "repo_schema",
+        "comment": "선정 또는 미충원된 이벤트 경품 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "draw_results",
+        "column": "slot_number",
+        "schema": "repo_schema",
+        "comment": "경품별 당첨 자리 번호. 1부터 해당 경품 당첨 인원까지",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('SELECTED','UNFILLED')",
+        "extra": "",
+        "table": "draw_results",
+        "column": "result_type",
+        "schema": "repo_schema",
+        "comment": "결과 종류. SELECTED=당첨자 선정, UNFILLED=후보 부족으로 미충원",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_results",
+        "column": "candidate_id",
+        "schema": "repo_schema",
+        "comment": "선정된 추첨 대상자 ID. UNFILLED는 NULL",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "draw_results",
+        "column": "selection_order",
+        "schema": "repo_schema",
+        "comment": "실행 내 실제 당첨 선정 순서. 상위 등수부터 선정하며 UNFILLED는 NULL",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_results",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "선정·미충원 결과 기록 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "draw_run_candidates": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_run_candidates",
+        "column": "draw_run_id",
+        "schema": "repo_schema",
+        "comment": "후보가 참여한 추첨 실행 ID. 최초 및 재추첨 실행",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_run_candidates",
+        "column": "candidate_id",
+        "schema": "repo_schema",
+        "comment": "재사용하는 최초 추첨 후보 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "draw_runs": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "추첨 실행 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "event_id",
+        "schema": "repo_schema",
+        "comment": "추첨 대상 이벤트 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "run_number",
+        "schema": "repo_schema",
+        "comment": "이벤트별 추첨 차수. 이벤트별 최초 0, 새 재추첨마다 증가. 실패 재시도는 유지.",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('INITIAL','REPLACEMENT')",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "draw_type",
+        "schema": "repo_schema",
+        "comment": "추첨 종류. INITIAL=최초 추첨, REPLACEMENT=당첨 취소에 따른 재추첨",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('PREPARING','READY','RUNNING','CONFIRMED','FAILED','NO_ENTRIES','NO_CANDIDATES')",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "status",
+        "schema": "repo_schema",
+        "comment": "실행 상태. NO_ENTRIES=응모자 없음, NO_CANDIDATES=전원 제외 정상 종료",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(100)",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "algorithm_version",
+        "schema": "repo_schema",
+        "comment": "READY 이후 필수·불변.",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "rules_snapshot",
+        "schema": "repo_schema",
+        "comment": "READY 이후 필수·불변. 경품·자리·가중치 기준·유지 당첨 결과 ID·대상 자리.",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "snapshot_fixed_at",
+        "schema": "repo_schema",
+        "comment": "UTC. 확정 전 NULL",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "started_at",
+        "schema": "repo_schema",
+        "comment": "UTC. 시작 전 NULL",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "confirmed_at",
+        "schema": "repo_schema",
+        "comment": "UTC. 확정 전 NULL",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "추첨 실행 및 작업 등록 시각 UTC",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "attempt_id",
+        "schema": "repo_schema",
+        "comment": "진행 중 시도와 멱등 실패 기록 ID",
+        "default": null,
+        "ordinal": 12,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "lease_until",
+        "schema": "repo_schema",
+        "comment": "UTC. 중단 복구용 소유권 만료 시각",
+        "default": null,
+        "ordinal": 13,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "retry_at",
+        "schema": "repo_schema",
+        "comment": "UTC. FAILED에서 NULL이면 운영자 대기",
+        "default": null,
+        "ordinal": 14,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "draw_runs",
+        "column": "retry_cycle_started_at",
+        "schema": "repo_schema",
+        "comment": "UTC. 자동 재시도 구간의 시작 경계",
+        "default": null,
+        "ordinal": 15,
+        "nullable": "YES",
+        "generation": ""
+      }
+    ],
+    "event_entries": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "event_entries",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "클라이언트가 최초 요청 전에 발급한 응모 UUID. 같은 응모 재시도는 동일 ID, 새로운 추가 응모는 새 ID 사용. PK로 중복 저장 방지",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "event_entries",
+        "column": "event_id",
+        "schema": "repo_schema",
+        "comment": "응모 대상 이벤트 ID. 거절 건은 응모자가 없어 직접 보관한다",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "event_entries",
+        "column": "participant_id",
+        "schema": "repo_schema",
+        "comment": "접수 완료된 응모의 이벤트 참여자 ID. 거절 건은 NULL",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "event_entries",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "사용자 ID",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('ACCEPTED','REJECTED')",
+        "extra": "",
+        "table": "event_entries",
+        "column": "status",
+        "schema": "repo_schema",
+        "comment": "접수 결과. ACCEPTED는 응모자·차감이 있고 REJECTED는 업무 규칙 거절 이력이다",
+        "default": "ACCEPTED",
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(20)",
+        "extra": "",
+        "table": "event_entries",
+        "column": "rejection_code",
+        "schema": "repo_schema",
+        "comment": "거절 건의 오류 코드(예: ENTRY-005, TICKET-006). 접수 건은 NULL",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(200)",
+        "extra": "",
+        "table": "event_entries",
+        "column": "rejection_reason",
+        "schema": "repo_schema",
+        "comment": "거절 건의 사용자 안내 사유. 원문 예외·개인정보 저장 금지. 접수 건은 NULL",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "event_entries",
+        "column": "requested_ticket_count",
+        "schema": "repo_schema",
+        "comment": "요청한 응모권 차감 수량",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "event_entries",
+        "column": "deducted_ticket_count",
+        "schema": "repo_schema",
+        "comment": "실제 차감 응모권 수량",
+        "default": "0",
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "event_entries",
+        "column": "requested_bronze_count",
+        "schema": "repo_schema",
+        "comment": "요청한 브론즈 응모권 장수",
+        "default": "0",
+        "ordinal": 10,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "event_entries",
+        "column": "requested_silver_count",
+        "schema": "repo_schema",
+        "comment": "요청한 실버 응모권 장수",
+        "default": "0",
+        "ordinal": 11,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "event_entries",
+        "column": "requested_gold_count",
+        "schema": "repo_schema",
+        "comment": "요청한 골드 응모권 장수",
+        "default": "0",
+        "ordinal": 12,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "event_entries",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "접수 완료된 응모의 처리 결과 기록 시각 UTC. 접수 성립·마감 판정은 차감과 함께 트랜잭션 확정 기준",
+        "default": null,
+        "ordinal": 13,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "event_participants": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "event_participants",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "이벤트 응모자 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "event_participants",
+        "column": "event_id",
+        "schema": "repo_schema",
+        "comment": "연결 이벤트 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "event_participants",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "사용자 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "event_participants",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "최초 응모 접수 완료·행 생성 시각 UTC",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "event_participants",
+        "column": "used_ticket_count",
+        "schema": "repo_schema",
+        "comment": "사용자별 이벤트 누적 차감 응모권 수",
+        "default": "0",
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "event_prizes": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "event_prizes",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "이벤트 경품 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "event_prizes",
+        "column": "event_id",
+        "schema": "repo_schema",
+        "comment": "연결 이벤트 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "event_prizes",
+        "column": "prize_rank",
+        "schema": "repo_schema",
+        "comment": "경품 등수",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(200)",
+        "extra": "",
+        "table": "event_prizes",
+        "column": "name",
+        "schema": "repo_schema",
+        "comment": "경품명",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "event_prizes",
+        "column": "description",
+        "schema": "repo_schema",
+        "comment": "상세 설명",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "event_prizes",
+        "column": "winner_count",
+        "schema": "repo_schema",
+        "comment": "당첨 인원",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "event_prizes",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "event_prizes",
+        "column": "updated_at",
+        "schema": "repo_schema",
+        "comment": "수정 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(500)",
+        "extra": "",
+        "table": "event_prizes",
+        "column": "image_key",
+        "schema": "repo_schema",
+        "comment": "경품 이미지 저장소 경로",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "YES",
+        "generation": ""
+      }
+    ],
+    "events": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "events",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "이벤트 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(200)",
+        "extra": "",
+        "table": "events",
+        "column": "title",
+        "schema": "repo_schema",
+        "comment": "이벤트 제목",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "events",
+        "column": "description",
+        "schema": "repo_schema",
+        "comment": "상세 설명",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(500)",
+        "extra": "",
+        "table": "events",
+        "column": "image_key",
+        "schema": "repo_schema",
+        "comment": "이미지 저장소 경로",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "enum('NO_TICKET','TICKET')",
+        "extra": "",
+        "table": "events",
+        "column": "event_type",
+        "schema": "repo_schema",
+        "comment": "NO_TICKET=응모권 미사용 / TICKET=응모권 사용",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "tinyint(1)",
+        "extra": "",
+        "table": "events",
+        "column": "weighting_enabled",
+        "schema": "repo_schema",
+        "comment": "추첨 가중치 적용 여부",
+        "default": "0",
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "events",
+        "column": "max_tickets_per_user",
+        "schema": "repo_schema",
+        "comment": "사용자별 이벤트 누적 상한",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "events",
+        "column": "starts_at",
+        "schema": "repo_schema",
+        "comment": "응모 시작 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "events",
+        "column": "ends_at",
+        "schema": "repo_schema",
+        "comment": "응모 마감 시각 UTC",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('SCHEDULED','OPEN','CLOSED','DRAW_CONFIRMED','PUBLISHED','CANCELED','REDRAWING','NO_ENTRANTS','NO_ELIGIBLE_ENTRANTS')",
+        "extra": "",
+        "table": "events",
+        "column": "status",
+        "schema": "repo_schema",
+        "comment": "이벤트 상태",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "events",
+        "column": "canceled_at",
+        "schema": "repo_schema",
+        "comment": "취소 시각 UTC",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "events",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 12,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "events",
+        "column": "updated_at",
+        "schema": "repo_schema",
+        "comment": "수정 시각 UTC",
+        "default": null,
+        "ordinal": 13,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "events",
+        "column": "deleted_at",
+        "schema": "repo_schema",
+        "comment": "논리 삭제 시각 UTC",
+        "default": null,
+        "ordinal": 14,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "enum('excellent','vip','vvip')",
+        "extra": "",
+        "table": "events",
+        "column": "membership_rule",
+        "schema": "repo_schema",
+        "comment": "excellent=우수 / vip=VIP / vvip=VVIP",
+        "default": null,
+        "ordinal": 15,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "game_log_batches": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "로그 묶음 ID. 같은 묶음 재전송 시 동일 ID 유지",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "game_play_id",
+        "schema": "repo_schema",
+        "comment": "원본 게임 플레이 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "char(64)",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "payload_hash",
+        "schema": "repo_schema",
+        "comment": "서버가 계산한 원본 내용 SHA-256",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "event_count",
+        "schema": "repo_schema",
+        "comment": "묶음에 포함된 행동 이벤트 수",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "first_sequence_no",
+        "schema": "repo_schema",
+        "comment": "묶음 내 최소 행동 순번",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "last_sequence_no",
+        "schema": "repo_schema",
+        "comment": "묶음 내 최대 행동 순번",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(63)",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "s3_bucket",
+        "schema": "repo_schema",
+        "comment": "원본을 저장할 S3 버킷",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(1024)",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "s3_object_key",
+        "schema": "repo_schema",
+        "comment": "원본 객체 키. 경로 기록만으로 저장 완료를 의미하지 않음",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('PENDING','STORED','FAILED')",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "storage_status",
+        "schema": "repo_schema",
+        "comment": "원본 저장 대기 / 저장 완료 / 저장 실패",
+        "default": "PENDING",
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(100)",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "last_error_code",
+        "schema": "repo_schema",
+        "comment": "최근 원본 저장 실패 사유 코드",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "received_at",
+        "schema": "repo_schema",
+        "comment": "API 최초 수신 시각 UTC",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "stored_at",
+        "schema": "repo_schema",
+        "comment": "S3 저장 성공 확인 시각 UTC",
+        "default": null,
+        "ordinal": 12,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "DB 기록 생성 시각 UTC",
+        "default": null,
+        "ordinal": 13,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "game_log_batches",
+        "column": "updated_at",
+        "schema": "repo_schema",
+        "comment": "최근 상태 변경 시각 UTC",
+        "default": null,
+        "ordinal": 14,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "game_play_analyses": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "플레이 분석 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "game_play_id",
+        "schema": "repo_schema",
+        "comment": "분석 대상 게임 플레이 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(50)",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "analyzer_version",
+        "schema": "repo_schema",
+        "comment": "분석 로직과 규칙 및 설정을 식별하는 버전",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "char(64)",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "input_hash",
+        "schema": "repo_schema",
+        "comment": "정규화한 분석 입력 목록과 수집 종료 정보의 SHA-256",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "input_manifest",
+        "schema": "repo_schema",
+        "comment": "분석한 batchId와 payloadHash 목록 및 기대 최종 순번 등 입력 스냅샷",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('PENDING','PROCESSING','COMPLETED','FAILED')",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "status",
+        "schema": "repo_schema",
+        "comment": "분석 작업 대기 / 처리 중 / 완료 / 실패",
+        "default": "PENDING",
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('UNKNOWN','PARTIAL','COMPLETE')",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "data_completeness",
+        "schema": "repo_schema",
+        "comment": "로그 수집 완전성. 어뷰징 판정과 별개",
+        "default": "UNKNOWN",
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('NORMAL','ABUSE')",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "verdict",
+        "schema": "repo_schema",
+        "comment": "정상 / 어뷰징. 분석 전과 실패 시 NULL",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "event_count",
+        "schema": "repo_schema",
+        "comment": "중복 제거 후 분석한 행동 이벤트 수",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "duplicate_event_count",
+        "schema": "repo_schema",
+        "comment": "분석 입력에서 확인한 중복 이벤트 수",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "missing_sequence_count",
+        "schema": "repo_schema",
+        "comment": "누락 순번 수. 최종 범위를 모르면 NULL",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "metrics",
+        "schema": "repo_schema",
+        "comment": "클릭 수와 입력 간격 및 반복 패턴 등 분석 지표",
+        "default": null,
+        "ordinal": 12,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "detection_reasons",
+        "schema": "repo_schema",
+        "comment": "자동 판정 근거. 규칙 코드와 관측값 및 기준값",
+        "default": null,
+        "ordinal": 13,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(100)",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "last_error_code",
+        "schema": "repo_schema",
+        "comment": "최근 분석 작업 실패 사유 코드",
+        "default": null,
+        "ordinal": 14,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "started_at",
+        "schema": "repo_schema",
+        "comment": "최근 분석 시도 시작 시각 UTC",
+        "default": null,
+        "ordinal": 15,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "completed_at",
+        "schema": "repo_schema",
+        "comment": "분석 성공 완료 시각 UTC",
+        "default": null,
+        "ordinal": 16,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "분석 작업 생성 시각 UTC",
+        "default": null,
+        "ordinal": 17,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "game_play_analyses",
+        "column": "updated_at",
+        "schema": "repo_schema",
+        "comment": "최근 상태 변경 시각 UTC",
+        "default": null,
+        "ordinal": 18,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "game_plays": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "game_plays",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "게임 플레이 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "game_plays",
+        "column": "game_id",
+        "schema": "repo_schema",
+        "comment": "게임 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "game_plays",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "사용자 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(30)",
+        "extra": "",
+        "table": "game_plays",
+        "column": "rule_version",
+        "schema": "repo_schema",
+        "comment": "적용 게임 규칙 버전",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "game_plays",
+        "column": "score",
+        "schema": "repo_schema",
+        "comment": "서버가 판정한 게임 점수",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(64)",
+        "extra": "",
+        "table": "game_plays",
+        "column": "result_hash",
+        "schema": "repo_schema",
+        "comment": "같은 플레이에 다른 결과 제출을 방지하는 해시",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "game_plays",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "플레이 시작·행 생성 시각 UTC",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "game_plays",
+        "column": "completed_at",
+        "schema": "repo_schema",
+        "comment": "완료 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "game_plays",
+        "column": "rules_snapshot",
+        "schema": "repo_schema",
+        "comment": "시작 시점 공개 규칙 원본",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(64)",
+        "extra": "",
+        "table": "game_plays",
+        "column": "play_token_hash",
+        "schema": "repo_schema",
+        "comment": "서버 발급 플레이 토큰 SHA-256",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(50)",
+        "extra": "",
+        "table": "game_plays",
+        "column": "generator_version",
+        "schema": "repo_schema",
+        "comment": "문제 생성 알고리즘 버전",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "game_plays",
+        "column": "generation_seed",
+        "schema": "repo_schema",
+        "comment": "0이 아닌 unsigned 32-bit 문제 생성값",
+        "default": null,
+        "ordinal": 12,
+        "nullable": "YES",
+        "generation": ""
+      }
+    ],
+    "game_reward_claims": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "game_reward_claims",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "게임 보상 지급 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "game_reward_claims",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "보상 대상 사용자 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "game_reward_claims",
+        "column": "game_id",
+        "schema": "repo_schema",
+        "comment": "보상 대상 게임 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "game_reward_claims",
+        "column": "game_play_id",
+        "schema": "repo_schema",
+        "comment": "유효 플레이 ID",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "game_reward_claims",
+        "column": "reward_policy_id",
+        "schema": "repo_schema",
+        "comment": "적용 정책 ID",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "date",
+        "extra": "",
+        "table": "game_reward_claims",
+        "column": "reward_date",
+        "schema": "repo_schema",
+        "comment": "게임별 일일 보상 기준 날짜 KST",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(160)",
+        "extra": "",
+        "table": "game_reward_claims",
+        "column": "source_key",
+        "schema": "repo_schema",
+        "comment": "게임과 KST 날짜로 식별. 같은 플레이 재제출·정책 변경에도 새 보상 건으로 만들지 않음",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "game_reward_claims",
+        "column": "ticket_count",
+        "schema": "repo_schema",
+        "comment": "보상 수량",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "game_reward_claims",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "games": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "games",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "게임 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(50)",
+        "extra": "",
+        "table": "games",
+        "column": "code",
+        "schema": "repo_schema",
+        "comment": "게임 구분 코드",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(100)",
+        "extra": "",
+        "table": "games",
+        "column": "name",
+        "schema": "repo_schema",
+        "comment": "게임명",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "games",
+        "column": "description",
+        "schema": "repo_schema",
+        "comment": "상세 설명",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "games",
+        "column": "rules",
+        "schema": "repo_schema",
+        "comment": "게임 규칙",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(30)",
+        "extra": "",
+        "table": "games",
+        "column": "rule_version",
+        "schema": "repo_schema",
+        "comment": "적용 게임 규칙 버전",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "tinyint(1)",
+        "extra": "",
+        "table": "games",
+        "column": "is_active",
+        "schema": "repo_schema",
+        "comment": "true=활성 / false=비활성",
+        "default": "1",
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "games",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "games",
+        "column": "updated_at",
+        "schema": "repo_schema",
+        "comment": "수정 시각 UTC",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "mission_quiz_questions": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "mission_quiz_questions",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "퀴즈 문항 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "mission_quiz_questions",
+        "column": "mission_id",
+        "schema": "repo_schema",
+        "comment": "퀴즈 미션 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('OX','SINGLE_CHOICE','SHORT_ANSWER')",
+        "extra": "",
+        "table": "mission_quiz_questions",
+        "column": "question_type",
+        "schema": "repo_schema",
+        "comment": "OX / 단일 선택 / 단답형",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "mission_quiz_questions",
+        "column": "question_text",
+        "schema": "repo_schema",
+        "comment": "문제 내용",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "mission_quiz_questions",
+        "column": "display_order",
+        "schema": "repo_schema",
+        "comment": "문항 표시 순서",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "mission_quiz_questions",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "mission_quiz_questions",
+        "column": "correct_answer",
+        "schema": "repo_schema",
+        "comment": "단답형 정답 하나",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "YES",
+        "generation": ""
+      }
+    ],
+    "mission_reward_claims": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "mission_reward_claims",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "미션 보상 지급 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "mission_reward_claims",
+        "column": "reward_policy_id",
+        "schema": "repo_schema",
+        "comment": "적용 미션 보상 정책 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "mission_reward_claims",
+        "column": "mission_id",
+        "schema": "repo_schema",
+        "comment": "완료 미션 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "mission_reward_claims",
+        "column": "mission_submission_id",
+        "schema": "repo_schema",
+        "comment": "최종 완료 근거 제출 ID",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "mission_reward_claims",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "보상 대상 사용자 ID",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(160)",
+        "extra": "",
+        "table": "mission_reward_claims",
+        "column": "source_key",
+        "schema": "repo_schema",
+        "comment": "사용자별 미션 보상 식별 키",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "mission_reward_claims",
+        "column": "ticket_count",
+        "schema": "repo_schema",
+        "comment": "실제 지급 수량",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "mission_reward_claims",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "보상 지급 이력 생성 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "mission_submissions": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "mission_submissions",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "미션 제출 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "mission_submissions",
+        "column": "mission_id",
+        "schema": "repo_schema",
+        "comment": "미션 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "mission_submissions",
+        "column": "reward_policy_id",
+        "schema": "repo_schema",
+        "comment": "적용 보상 정책 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "mission_submissions",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "사용자 ID",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "tinyint(1)",
+        "extra": "",
+        "table": "mission_submissions",
+        "column": "is_completed",
+        "schema": "repo_schema",
+        "comment": "true=완료 / false=미완료",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "mission_submissions",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "char(64)",
+        "extra": "",
+        "table": "mission_submissions",
+        "column": "request_hash",
+        "schema": "repo_schema",
+        "comment": "처음 요청(사용자·미션·답변)의 SHA-256 16진수. 재전송 본문 비교용",
+        "default": "",
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "missions": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "missions",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "미션 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "missions",
+        "column": "reward_policy_id",
+        "schema": "repo_schema",
+        "comment": "적용 보상 정책 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "missions",
+        "column": "created_by",
+        "schema": "repo_schema",
+        "comment": "등록 관리자 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(200)",
+        "extra": "",
+        "table": "missions",
+        "column": "title",
+        "schema": "repo_schema",
+        "comment": "미션 제목",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "missions",
+        "column": "description",
+        "schema": "repo_schema",
+        "comment": "상세 설명",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('SURVEY','QUIZ')",
+        "extra": "",
+        "table": "missions",
+        "column": "mission_type",
+        "schema": "repo_schema",
+        "comment": "SURVEY=설문 / QUIZ=퀴즈",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "missions",
+        "column": "starts_at",
+        "schema": "repo_schema",
+        "comment": "미션 운영 시작 시각 UTC",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "missions",
+        "column": "ends_at",
+        "schema": "repo_schema",
+        "comment": "미션 운영 종료 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('ACTIVE','ENDED')",
+        "extra": "",
+        "table": "missions",
+        "column": "status",
+        "schema": "repo_schema",
+        "comment": "ACTIVE=운영 중 / ENDED=종료",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "missions",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "missions",
+        "column": "updated_at",
+        "schema": "repo_schema",
+        "comment": "수정 시각 UTC",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(500)",
+        "extra": "",
+        "table": "missions",
+        "column": "image_key",
+        "schema": "repo_schema",
+        "comment": "미션 설명 이미지 한 개의 저장소 경로",
+        "default": null,
+        "ordinal": 12,
+        "nullable": "YES",
+        "generation": ""
+      }
+    ],
+    "notification_jobs": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "알림 생성 작업 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "event_id",
+        "schema": "repo_schema",
+        "comment": "연결 이벤트 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "source_job_id",
+        "schema": "repo_schema",
+        "comment": "일정 변경 및 취소 시 기존 시작 알림 수신자를 찾는 원본 작업 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "json",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "payload",
+        "schema": "repo_schema",
+        "comment": "알림 내용과 최초 생성 시점의 대상 스냅샷",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(160)",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "occurrence_key",
+        "schema": "repo_schema",
+        "comment": "작업별 고정 발생 키",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('EVENT_START','RESULT_PUBLISHED','ENTRY_EXCLUDED','EVENT_SCHEDULE_CHANGED','EVENT_CANCELED','RESULT_CHANGED')",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "notification_type",
+        "schema": "repo_schema",
+        "comment": "시작·최초 발표·제외·일정 변경·취소·결과 변경. 실제 업무 확정에 연결해 발생 키 고정",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('PENDING','PROCESSING','COMPLETED','FAILED')",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "status",
+        "schema": "repo_schema",
+        "comment": "PENDING=대기",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "last_processed_user_id",
+        "schema": "repo_schema",
+        "comment": "고정 대상 집합에서 UUID 바이트 순으로 마지막 처리한 사용자 ID",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "attempt_count",
+        "schema": "repo_schema",
+        "comment": "작업 실행 시도 횟수",
+        "default": "0",
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "scheduled_at",
+        "schema": "repo_schema",
+        "comment": "알림 생성 예정 시각 UTC",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "next_attempt_at",
+        "schema": "repo_schema",
+        "comment": "다음 재시도 예정 시각 UTC",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "lease_until",
+        "schema": "repo_schema",
+        "comment": "작업 처리권 임대 만료 시각 UTC",
+        "default": null,
+        "ordinal": 12,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "last_error",
+        "schema": "repo_schema",
+        "comment": "마지막 작업 오류 내용",
+        "default": null,
+        "ordinal": 13,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 14,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "completed_at",
+        "schema": "repo_schema",
+        "comment": "완료 시각 UTC",
+        "default": null,
+        "ordinal": 15,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "notification_jobs",
+        "column": "attempt_base",
+        "schema": "repo_schema",
+        "comment": "현재 수동 복구 구간의 시작 선점 차수",
+        "default": "0",
+        "ordinal": 16,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "notifications": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "notifications",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "개인 알림 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "notifications",
+        "column": "job_id",
+        "schema": "repo_schema",
+        "comment": "알림 생성 작업 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "notifications",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "사용자 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "notifications",
+        "column": "event_id",
+        "schema": "repo_schema",
+        "comment": "연결 이벤트 ID",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(200)",
+        "extra": "",
+        "table": "notifications",
+        "column": "title",
+        "schema": "repo_schema",
+        "comment": "알림 제목",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "notifications",
+        "column": "body",
+        "schema": "repo_schema",
+        "comment": "알림 본문",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(500)",
+        "extra": "",
+        "table": "notifications",
+        "column": "link_url",
+        "schema": "repo_schema",
+        "comment": "알림 선택 시 이동 URL",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "notifications",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "tinyint(1)",
+        "extra": "",
+        "table": "notifications",
+        "column": "is_read",
+        "schema": "repo_schema",
+        "comment": "읽음 여부",
+        "default": "0",
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('PENDING','SENT','FAILED')",
+        "extra": "",
+        "table": "notifications",
+        "column": "mock_delivery_status",
+        "schema": "repo_schema",
+        "comment": "PENDING=발송 대기",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "notifications",
+        "column": "mock_sent_at",
+        "schema": "repo_schema",
+        "comment": "모의 발송 완료 시각 UTC",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "notifications",
+        "column": "delivery_attempt_count",
+        "schema": "repo_schema",
+        "comment": "모의 발송 시도 횟수",
+        "default": "0",
+        "ordinal": 12,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "notifications",
+        "column": "next_delivery_attempt_at",
+        "schema": "repo_schema",
+        "comment": "다음 모의 발송 재시도 예정 시각 UTC",
+        "default": null,
+        "ordinal": 13,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "notifications",
+        "column": "last_delivery_error",
+        "schema": "repo_schema",
+        "comment": "마지막 모의 발송 오류 내용",
+        "default": null,
+        "ordinal": 14,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "notifications",
+        "column": "delivery_attempt_base",
+        "schema": "repo_schema",
+        "comment": "현재 수동 발송 복구 구간의 시작 선점 차수",
+        "default": "0",
+        "ordinal": 15,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "quiz_answers": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "quiz_answers",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "문항 답변 및 채점 기록 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "quiz_answers",
+        "column": "submission_id",
+        "schema": "repo_schema",
+        "comment": "제출 요청 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "quiz_answers",
+        "column": "quiz_question_id",
+        "schema": "repo_schema",
+        "comment": "응답 문항 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "quiz_answers",
+        "column": "selected_option_id",
+        "schema": "repo_schema",
+        "comment": "OX 및 단일 선택에서 필수, 단답형은 NULL",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "quiz_answers",
+        "column": "mission_id",
+        "schema": "repo_schema",
+        "comment": "제출과 문항의 소속 미션",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "quiz_answers",
+        "column": "answer_text",
+        "schema": "repo_schema",
+        "comment": "단답형 입력, 선택형은 NULL",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "tinyint(1)",
+        "extra": "",
+        "table": "quiz_answers",
+        "column": "is_correct",
+        "schema": "repo_schema",
+        "comment": "서버 채점 결과",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "quiz_answers",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "quiz_question_options": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "quiz_question_options",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "퀴즈 선택지 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "quiz_question_options",
+        "column": "quiz_question_id",
+        "schema": "repo_schema",
+        "comment": "퀴즈 문항 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "quiz_question_options",
+        "column": "option_text",
+        "schema": "repo_schema",
+        "comment": "선택지 내용",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "quiz_question_options",
+        "column": "display_order",
+        "schema": "repo_schema",
+        "comment": "선택지 순서",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "tinyint(1)",
+        "extra": "",
+        "table": "quiz_question_options",
+        "column": "is_correct",
+        "schema": "repo_schema",
+        "comment": "정답 여부",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "quiz_question_options",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "quiz_question_progress": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "quiz_question_progress",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "문항 정답 진행 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "quiz_question_progress",
+        "column": "quiz_question_id",
+        "schema": "repo_schema",
+        "comment": "정답으로 완료한 퀴즈 문항 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "quiz_question_progress",
+        "column": "correct_answer_id",
+        "schema": "repo_schema",
+        "comment": "정답 판정의 근거 답변 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "quiz_question_progress",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "사용자 ID",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "quiz_question_progress",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "reward_policies": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "reward_policies",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "보상 정책 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "reward_policies",
+        "column": "created_by",
+        "schema": "repo_schema",
+        "comment": "등록 관리자 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('ATTENDANCE','MISSION','GAME')",
+        "extra": "",
+        "table": "reward_policies",
+        "column": "reward_type",
+        "schema": "repo_schema",
+        "comment": "ATTENDANCE=출석 / MISSION=미션 / GAME=게임",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "reward_policies",
+        "column": "game_id",
+        "schema": "repo_schema",
+        "comment": "GAME 정책일 때 필수",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "reward_policies",
+        "column": "reward_ticket_count",
+        "schema": "repo_schema",
+        "comment": "보상으로 지급할 응모권 수",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "reward_policies",
+        "column": "effective_from",
+        "schema": "repo_schema",
+        "comment": "정책 적용 시작 시각 UTC",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "reward_policies",
+        "column": "effective_until",
+        "schema": "repo_schema",
+        "comment": "정책 적용 종료 시각 UTC",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "reward_policies",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "VIRTUAL GENERATED",
+        "table": "reward_policies",
+        "column": "open_guard",
+        "schema": "repo_schema",
+        "comment": "",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "YES",
+        "generation": "(case when ((`effective_until` is null) and (`reward_type` = _utf8mb4\\'ATTENDANCE\\')) then unhex(repeat(_utf8mb4\\'00\\',16)) when ((`effective_until` is null) and (`reward_type` = _utf8mb4\\'GAME\\')) then `game_id` else NULL end)"
+      },
+      {
+        "type": "enum('GOLD','SILVER','BRONZE')",
+        "extra": "",
+        "table": "reward_policies",
+        "column": "reward_ticket_type",
+        "schema": "repo_schema",
+        "comment": "보상 등급 설정의 역할은 보완 필요. 출석 BRONZE 고정, 게임·미션은 무작위 지급이므로 고정 결과로 해석하지 않음",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "YES",
+        "generation": ""
+      }
+    ],
+    "survey_answers": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "survey_answers",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "설문 응답 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "survey_answers",
+        "column": "submission_id",
+        "schema": "repo_schema",
+        "comment": "최종 제출 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "survey_answers",
+        "column": "mission_id",
+        "schema": "repo_schema",
+        "comment": "제출과 문항의 소속 미션",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "survey_answers",
+        "column": "survey_question_id",
+        "schema": "repo_schema",
+        "comment": "설문 문항 ID",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "survey_answers",
+        "column": "selected_option_id",
+        "schema": "repo_schema",
+        "comment": "단일 선택 답변",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "survey_answers",
+        "column": "answer_text",
+        "schema": "repo_schema",
+        "comment": "자유 입력 답변",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "survey_answers",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "응답 저장 시각 UTC",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "survey_question_options": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "survey_question_options",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "설문 선택지 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "survey_question_options",
+        "column": "survey_question_id",
+        "schema": "repo_schema",
+        "comment": "단일 선택 설문 문항 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "survey_question_options",
+        "column": "option_text",
+        "schema": "repo_schema",
+        "comment": "선택지 내용",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "survey_question_options",
+        "column": "display_order",
+        "schema": "repo_schema",
+        "comment": "선택지 순서",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "survey_question_options",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "survey_questions": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "survey_questions",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "설문 문항 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "survey_questions",
+        "column": "mission_id",
+        "schema": "repo_schema",
+        "comment": "설문 미션 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('SINGLE_CHOICE','FREE_TEXT')",
+        "extra": "",
+        "table": "survey_questions",
+        "column": "question_type",
+        "schema": "repo_schema",
+        "comment": "단일 선택 또는 자유 입력",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "survey_questions",
+        "column": "question_text",
+        "schema": "repo_schema",
+        "comment": "질문 내용",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "tinyint(1)",
+        "extra": "",
+        "table": "survey_questions",
+        "column": "is_required",
+        "schema": "repo_schema",
+        "comment": "필수 응답 여부",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "int",
+        "extra": "",
+        "table": "survey_questions",
+        "column": "display_order",
+        "schema": "repo_schema",
+        "comment": "문항 순서",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "survey_questions",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "survey_questions",
+        "column": "updated_at",
+        "schema": "repo_schema",
+        "comment": "마지막 수정 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "ticket_histories": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "ticket_histories",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "응모권 한 장의 처리 이력 ID. 확정 후 수정·삭제 없이 보존",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "ticket_histories",
+        "column": "ticket_id",
+        "schema": "repo_schema",
+        "comment": "처리 대상 응모권 ID. 한 티켓에 여러 버전의 이력이 누적됨",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "ticket_histories",
+        "column": "original_use_history_id",
+        "schema": "repo_schema",
+        "comment": "REFUND의 원본 USE 이력 ID. 동일 사용 이력은 한 번만 반환. 다른 유형 NULL",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "ticket_histories",
+        "column": "corrected_history_id",
+        "schema": "repo_schema",
+        "comment": "CORRECTION의 정정 대상 이력 ID. 같은 티켓의 과거 기록. 다른 유형 NULL. 원본 수정 없이 새 이력 추가",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "ticket_histories",
+        "column": "event_entry_id",
+        "schema": "repo_schema",
+        "comment": "USE 개별 응모 ID. 한 응모에 여러 티켓 사용 가능. 다른 처리 NULL",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "enum('GRANT','USE','REFUND','EXPIRE','CORRECTION')",
+        "extra": "",
+        "table": "ticket_histories",
+        "column": "operation_type",
+        "schema": "repo_schema",
+        "comment": "지급 / 사용 / 반환 / 만료 / 정정. 반환·정정은 해당 원본 이력에 연결",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "ticket_histories",
+        "column": "ticket_version",
+        "schema": "repo_schema",
+        "comment": "처리 후 티켓 버전. 최초 GRANT 1, 이후 1씩 증가하는 이력 순서",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('AVAILABLE','RETURNED','SPENT','EXPIRED')",
+        "extra": "",
+        "table": "ticket_histories",
+        "column": "status",
+        "schema": "repo_schema",
+        "comment": "처리 결과 상태. 해당 버전 처리 완료 당시 값이며 이후 변경하지 않음",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "ticket_histories",
+        "column": "expires_at",
+        "schema": "repo_schema",
+        "comment": "처리 결과 만료 시각 UTC. 해당 버전 완료 당시 값이며 이후 변경하지 않음",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "ticket_histories",
+        "column": "reason",
+        "schema": "repo_schema",
+        "comment": "처리 사유. 원문 예외·개인정보·비밀값 저장 금지",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "ticket_histories",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "실제 처리 시각 UTC. 반환 만료 계산의 기준",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "tickets": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "tickets",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "응모권 한 장 ID. 반환과 재사용 후에도 유지",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "tickets",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "소유 사용자 ID. 최초 확정 후 변경 금지",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "tickets",
+        "column": "attendance_reward_claim_id",
+        "schema": "repo_schema",
+        "comment": "최초 출석 지급 근거 ID. 다른 보상 종류이면 NULL. 같은 청구로 여러 장 지급 가능. 확정 후 변경 금지",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "tickets",
+        "column": "mission_reward_claim_id",
+        "schema": "repo_schema",
+        "comment": "최초 미션 지급 근거 ID. 다른 보상 종류이면 NULL. 청구당 티켓 1장. 확정 후 변경 금지",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "tickets",
+        "column": "game_reward_claim_id",
+        "schema": "repo_schema",
+        "comment": "최초 게임 지급 근거 ID. 다른 보상 종류이면 NULL. 청구당 티켓 1장. 확정 후 변경 금지",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "enum('BRONZE','SILVER','GOLD')",
+        "extra": "",
+        "table": "tickets",
+        "column": "grade",
+        "schema": "repo_schema",
+        "comment": "최초 지급 등급. 출석 BRONZE 고정, 게임·미션은 최초 확정한 무작위 등급. 이후 불변. 기존 무등급 응모권은 없다고 가정하며 있다면 일괄 BRONZE로 전환",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('AVAILABLE','RETURNED','SPENT','EXPIRED')",
+        "extra": "",
+        "table": "tickets",
+        "column": "status",
+        "schema": "repo_schema",
+        "comment": "현재 상태. 최초 사용 가능 / 반환 후 사용 가능 / 사용됨 / 만료 처리됨",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "tickets",
+        "column": "expires_at",
+        "schema": "repo_schema",
+        "comment": "현재 만료 시각 UTC. 반환 성공 시 갱신",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "tickets",
+        "column": "version",
+        "schema": "repo_schema",
+        "comment": "현재 변경 순번. 최초 지급 1, 변경마다 1 증가. 마지막 이력 버전과 일치",
+        "default": "1",
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "tickets",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "최초 지급 시각 UTC. 변경 금지",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "tickets",
+        "column": "updated_at",
+        "schema": "repo_schema",
+        "comment": "최근 업무 처리 시각 UTC. 현재값 갱신과 함께 반영",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "user_game_stats": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "user_game_stats",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "식별자(UUID)",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "user_game_stats",
+        "column": "user_id",
+        "schema": "repo_schema",
+        "comment": "사용자 ID",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "user_game_stats",
+        "column": "game_id",
+        "schema": "repo_schema",
+        "comment": "게임 ID",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "user_game_stats",
+        "column": "best_score",
+        "schema": "repo_schema",
+        "comment": "개인 최고 점수",
+        "default": "0",
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "user_game_stats",
+        "column": "total_score",
+        "schema": "repo_schema",
+        "comment": "유효 플레이 누적 점수",
+        "default": "0",
+        "ordinal": 5,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "bigint",
+        "extra": "",
+        "table": "user_game_stats",
+        "column": "valid_play_count",
+        "schema": "repo_schema",
+        "comment": "유효 플레이 누적 횟수",
+        "default": "0",
+        "ordinal": 6,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "user_game_stats",
+        "column": "updated_at",
+        "schema": "repo_schema",
+        "comment": "수정 시각 UTC",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "user_game_stats",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "사용자별 게임 통계 최초 생성 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      }
+    ],
+    "users": [
+      {
+        "type": "binary(16)",
+        "extra": "",
+        "table": "users",
+        "column": "id",
+        "schema": "repo_schema",
+        "comment": "사용자 ID",
+        "default": null,
+        "ordinal": 1,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "varchar(20)",
+        "extra": "",
+        "table": "users",
+        "column": "name",
+        "schema": "repo_schema",
+        "comment": "사용자 이름",
+        "default": null,
+        "ordinal": 2,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('USER','ADMIN')",
+        "extra": "",
+        "table": "users",
+        "column": "role",
+        "schema": "repo_schema",
+        "comment": "USER=일반 사용자 / ADMIN=관리자",
+        "default": null,
+        "ordinal": 3,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('ACTIVE','INACTIVE')",
+        "extra": "",
+        "table": "users",
+        "column": "status",
+        "schema": "repo_schema",
+        "comment": "ACTIVE=활성 / INACTIVE=비활성",
+        "default": null,
+        "ordinal": 4,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "enum('EXCELLENT','VIP','VVIP')",
+        "extra": "",
+        "table": "users",
+        "column": "membership",
+        "schema": "repo_schema",
+        "comment": "EXCELLENT=우수 / VIP=VIP / VVIP=VVIP",
+        "default": null,
+        "ordinal": 5,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(11)",
+        "extra": "",
+        "table": "users",
+        "column": "phone_num",
+        "schema": "repo_schema",
+        "comment": "핸드폰 번호",
+        "default": null,
+        "ordinal": 6,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "varchar(255)",
+        "extra": "",
+        "table": "users",
+        "column": "email",
+        "schema": "repo_schema",
+        "comment": "이메일",
+        "default": null,
+        "ordinal": 7,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "users",
+        "column": "updated_at",
+        "schema": "repo_schema",
+        "comment": "수정 시각 UTC",
+        "default": null,
+        "ordinal": 8,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "users",
+        "column": "created_at",
+        "schema": "repo_schema",
+        "comment": "생성 시각 UTC",
+        "default": null,
+        "ordinal": 9,
+        "nullable": "NO",
+        "generation": ""
+      },
+      {
+        "type": "datetime(6)",
+        "extra": "",
+        "table": "users",
+        "column": "suspended_at",
+        "schema": "repo_schema",
+        "comment": "사용자 정지 시작 시각 UTC",
+        "default": null,
+        "ordinal": 10,
+        "nullable": "YES",
+        "generation": ""
+      },
+      {
+        "type": "text",
+        "extra": "",
+        "table": "users",
+        "column": "suspension_reason",
+        "schema": "repo_schema",
+        "comment": "사용자 정지 사유",
+        "default": null,
+        "ordinal": 11,
+        "nullable": "YES",
+        "generation": ""
+      }
+    ]
+  },
+  "foreignKeys": [
+    {
+      "name": "fk_reward_policies_1",
+      "child": "reward_policies",
+      "childcols": [
+        "game_id"
+      ],
+      "parent": "games",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "game_id"
+      ]
+    },
+    {
+      "name": "fk_reward_policies_2",
+      "child": "reward_policies",
+      "childcols": [
+        "created_by"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_missions_1",
+      "child": "missions",
+      "childcols": [
+        "reward_policy_id"
+      ],
+      "parent": "reward_policies",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_missions_2",
+      "child": "missions",
+      "childcols": [
+        "created_by"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_mission_submissions_1",
+      "child": "mission_submissions",
+      "childcols": [
+        "mission_id"
+      ],
+      "parent": "missions",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_mission_submissions_2",
+      "child": "mission_submissions",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_mission_submissions_3",
+      "child": "mission_submissions",
+      "childcols": [
+        "reward_policy_id"
+      ],
+      "parent": "reward_policies",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_mission_quiz_questions_1",
+      "child": "mission_quiz_questions",
+      "childcols": [
+        "mission_id"
+      ],
+      "parent": "missions",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_quiz_question_options_1",
+      "child": "quiz_question_options",
+      "childcols": [
+        "quiz_question_id"
+      ],
+      "parent": "mission_quiz_questions",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_quiz_answers_1",
+      "child": "quiz_answers",
+      "childcols": [
+        "submission_id",
+        "mission_id"
+      ],
+      "parent": "mission_submissions",
+      "parentcols": [
+        "id",
+        "mission_id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_quiz_answers_2",
+      "child": "quiz_answers",
+      "childcols": [
+        "quiz_question_id",
+        "mission_id"
+      ],
+      "parent": "mission_quiz_questions",
+      "parentcols": [
+        "id",
+        "mission_id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_quiz_answers_3",
+      "child": "quiz_answers",
+      "childcols": [
+        "selected_option_id",
+        "quiz_question_id"
+      ],
+      "parent": "quiz_question_options",
+      "parentcols": [
+        "id",
+        "quiz_question_id"
+      ],
+      "one": false,
+      "nullable": [
+        "selected_option_id"
+      ]
+    },
+    {
+      "name": "fk_quiz_question_progress_1",
+      "child": "quiz_question_progress",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_quiz_question_progress_2",
+      "child": "quiz_question_progress",
+      "childcols": [
+        "quiz_question_id"
+      ],
+      "parent": "mission_quiz_questions",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_quiz_question_progress_3",
+      "child": "quiz_question_progress",
+      "childcols": [
+        "correct_answer_id"
+      ],
+      "parent": "quiz_answers",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_survey_questions_1",
+      "child": "survey_questions",
+      "childcols": [
+        "mission_id"
+      ],
+      "parent": "missions",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_survey_question_options_1",
+      "child": "survey_question_options",
+      "childcols": [
+        "survey_question_id"
+      ],
+      "parent": "survey_questions",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_survey_answers_1",
+      "child": "survey_answers",
+      "childcols": [
+        "submission_id",
+        "mission_id"
+      ],
+      "parent": "mission_submissions",
+      "parentcols": [
+        "id",
+        "mission_id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_survey_answers_2",
+      "child": "survey_answers",
+      "childcols": [
+        "survey_question_id",
+        "mission_id"
+      ],
+      "parent": "survey_questions",
+      "parentcols": [
+        "id",
+        "mission_id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_survey_answers_3",
+      "child": "survey_answers",
+      "childcols": [
+        "selected_option_id",
+        "survey_question_id"
+      ],
+      "parent": "survey_question_options",
+      "parentcols": [
+        "id",
+        "survey_question_id"
+      ],
+      "one": false,
+      "nullable": [
+        "selected_option_id"
+      ]
+    },
+    {
+      "name": "fk_mission_reward_claims_1",
+      "child": "mission_reward_claims",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_mission_reward_claims_2",
+      "child": "mission_reward_claims",
+      "childcols": [
+        "reward_policy_id"
+      ],
+      "parent": "reward_policies",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_mission_reward_claims_3",
+      "child": "mission_reward_claims",
+      "childcols": [
+        "mission_id"
+      ],
+      "parent": "missions",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_mission_reward_claims_4",
+      "child": "mission_reward_claims",
+      "childcols": [
+        "mission_submission_id"
+      ],
+      "parent": "mission_submissions",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_attendance_streak_policy_sets_1",
+      "child": "attendance_streak_policy_sets",
+      "childcols": [
+        "created_by"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_attendance_streak_policies_1",
+      "child": "attendance_streak_policies",
+      "childcols": [
+        "policy_set_id"
+      ],
+      "parent": "attendance_streak_policy_sets",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_attendances_1",
+      "child": "attendances",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_attendance_streaks_1",
+      "child": "attendance_streaks",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_attendance_streaks_2",
+      "child": "attendance_streaks",
+      "childcols": [
+        "policy_set_id"
+      ],
+      "parent": "attendance_streak_policy_sets",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_attendance_reward_claims_1",
+      "child": "attendance_reward_claims",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_attendance_reward_claims_2",
+      "child": "attendance_reward_claims",
+      "childcols": [
+        "attendance_id"
+      ],
+      "parent": "attendances",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_attendance_reward_claims_3",
+      "child": "attendance_reward_claims",
+      "childcols": [
+        "reward_policy_id"
+      ],
+      "parent": "reward_policies",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "reward_policy_id"
+      ]
+    },
+    {
+      "name": "fk_attendance_reward_claims_4",
+      "child": "attendance_reward_claims",
+      "childcols": [
+        "attendance_streak_policy_id"
+      ],
+      "parent": "attendance_streak_policies",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "attendance_streak_policy_id"
+      ]
+    },
+    {
+      "name": "fk_game_plays_1",
+      "child": "game_plays",
+      "childcols": [
+        "game_id"
+      ],
+      "parent": "games",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_game_plays_2",
+      "child": "game_plays",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_user_game_stats_1",
+      "child": "user_game_stats",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_user_game_stats_2",
+      "child": "user_game_stats",
+      "childcols": [
+        "game_id"
+      ],
+      "parent": "games",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_game_reward_claims_1",
+      "child": "game_reward_claims",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_game_reward_claims_2",
+      "child": "game_reward_claims",
+      "childcols": [
+        "game_id"
+      ],
+      "parent": "games",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_game_reward_claims_3",
+      "child": "game_reward_claims",
+      "childcols": [
+        "reward_policy_id"
+      ],
+      "parent": "reward_policies",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_game_reward_claims_4",
+      "child": "game_reward_claims",
+      "childcols": [
+        "game_play_id",
+        "user_id",
+        "game_id"
+      ],
+      "parent": "game_plays",
+      "parentcols": [
+        "id",
+        "user_id",
+        "game_id"
+      ],
+      "one": true,
+      "nullable": []
+    },
+    {
+      "name": "fk_game_log_batches_1",
+      "child": "game_log_batches",
+      "childcols": [
+        "game_play_id"
+      ],
+      "parent": "game_plays",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_game_play_analyses_1",
+      "child": "game_play_analyses",
+      "childcols": [
+        "game_play_id"
+      ],
+      "parent": "game_plays",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_event_prizes_1",
+      "child": "event_prizes",
+      "childcols": [
+        "event_id"
+      ],
+      "parent": "events",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_event_participants_1",
+      "child": "event_participants",
+      "childcols": [
+        "event_id"
+      ],
+      "parent": "events",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_event_participants_2",
+      "child": "event_participants",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_event_entries_1",
+      "child": "event_entries",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_event_entries_2",
+      "child": "event_entries",
+      "childcols": [
+        "participant_id",
+        "user_id"
+      ],
+      "parent": "event_participants",
+      "parentcols": [
+        "id",
+        "user_id"
+      ],
+      "one": false,
+      "nullable": [
+        "participant_id"
+      ]
+    },
+    {
+      "name": "fk_draw_runs_1",
+      "child": "draw_runs",
+      "childcols": [
+        "event_id"
+      ],
+      "parent": "events",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_candidates_1",
+      "child": "draw_candidates",
+      "childcols": [
+        "draw_run_id"
+      ],
+      "parent": "draw_runs",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_candidates_2",
+      "child": "draw_candidates",
+      "childcols": [
+        "participant_id"
+      ],
+      "parent": "event_participants",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_run_candidates_1",
+      "child": "draw_run_candidates",
+      "childcols": [
+        "draw_run_id"
+      ],
+      "parent": "draw_runs",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_run_candidates_2",
+      "child": "draw_run_candidates",
+      "childcols": [
+        "candidate_id"
+      ],
+      "parent": "draw_candidates",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_results_1",
+      "child": "draw_results",
+      "childcols": [
+        "draw_run_id"
+      ],
+      "parent": "draw_runs",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_results_2",
+      "child": "draw_results",
+      "childcols": [
+        "event_prize_id"
+      ],
+      "parent": "event_prizes",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_results_3",
+      "child": "draw_results",
+      "childcols": [
+        "draw_run_id",
+        "candidate_id"
+      ],
+      "parent": "draw_run_candidates",
+      "parentcols": [
+        "draw_run_id",
+        "candidate_id"
+      ],
+      "one": true,
+      "nullable": [
+        "candidate_id"
+      ]
+    },
+    {
+      "name": "fk_award_cancellations_1",
+      "child": "award_cancellations",
+      "childcols": [
+        "draw_result_id"
+      ],
+      "parent": "draw_results",
+      "parentcols": [
+        "id"
+      ],
+      "one": true,
+      "nullable": []
+    },
+    {
+      "name": "fk_award_cancellations_2",
+      "child": "award_cancellations",
+      "childcols": [
+        "canceled_by"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_award_cancellations_3",
+      "child": "award_cancellations",
+      "childcols": [
+        "draw_run_id"
+      ],
+      "parent": "draw_runs",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "draw_run_id"
+      ]
+    },
+    {
+      "name": "fk_draw_publications_1",
+      "child": "draw_publications",
+      "childcols": [
+        "event_id"
+      ],
+      "parent": "events",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_publications_2",
+      "child": "draw_publications",
+      "childcols": [
+        "source_draw_id",
+        "event_id"
+      ],
+      "parent": "draw_runs",
+      "parentcols": [
+        "id",
+        "event_id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_publications_3",
+      "child": "draw_publications",
+      "childcols": [
+        "confirmed_by"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "confirmed_by"
+      ]
+    },
+    {
+      "name": "fk_draw_failures_1",
+      "child": "draw_failures",
+      "childcols": [
+        "draw_run_id"
+      ],
+      "parent": "draw_runs",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_checks_1",
+      "child": "draw_checks",
+      "childcols": [
+        "draw_run_id"
+      ],
+      "parent": "draw_runs",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_checks_2",
+      "child": "draw_checks",
+      "childcols": [
+        "checked_by"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_result_confirmations_1",
+      "child": "draw_result_confirmations",
+      "childcols": [
+        "draw_run_id"
+      ],
+      "parent": "draw_runs",
+      "parentcols": [
+        "id"
+      ],
+      "one": true,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_result_confirmations_2",
+      "child": "draw_result_confirmations",
+      "childcols": [
+        "confirmed_by"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_publication_results_1",
+      "child": "draw_publication_results",
+      "childcols": [
+        "publication_id",
+        "event_id"
+      ],
+      "parent": "draw_publications",
+      "parentcols": [
+        "id",
+        "event_id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_publication_results_2",
+      "child": "draw_publication_results",
+      "childcols": [
+        "draw_result_id",
+        "draw_run_id"
+      ],
+      "parent": "draw_results",
+      "parentcols": [
+        "id",
+        "draw_run_id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_publication_results_3",
+      "child": "draw_publication_results",
+      "childcols": [
+        "draw_run_id",
+        "event_id"
+      ],
+      "parent": "draw_runs",
+      "parentcols": [
+        "id",
+        "event_id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_draw_publication_results_4",
+      "child": "draw_publication_results",
+      "childcols": [
+        "confirmation_id",
+        "draw_run_id"
+      ],
+      "parent": "draw_result_confirmations",
+      "parentcols": [
+        "id",
+        "draw_run_id"
+      ],
+      "one": false,
+      "nullable": [
+        "confirmation_id"
+      ]
+    },
+    {
+      "name": "fk_tickets_1",
+      "child": "tickets",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_tickets_2",
+      "child": "tickets",
+      "childcols": [
+        "attendance_reward_claim_id",
+        "user_id"
+      ],
+      "parent": "attendance_reward_claims",
+      "parentcols": [
+        "id",
+        "user_id"
+      ],
+      "one": false,
+      "nullable": [
+        "attendance_reward_claim_id"
+      ]
+    },
+    {
+      "name": "fk_tickets_3",
+      "child": "tickets",
+      "childcols": [
+        "mission_reward_claim_id",
+        "user_id"
+      ],
+      "parent": "mission_reward_claims",
+      "parentcols": [
+        "id",
+        "user_id"
+      ],
+      "one": true,
+      "nullable": [
+        "mission_reward_claim_id"
+      ]
+    },
+    {
+      "name": "fk_tickets_4",
+      "child": "tickets",
+      "childcols": [
+        "game_reward_claim_id",
+        "user_id"
+      ],
+      "parent": "game_reward_claims",
+      "parentcols": [
+        "id",
+        "user_id"
+      ],
+      "one": true,
+      "nullable": [
+        "game_reward_claim_id"
+      ]
+    },
+    {
+      "name": "fk_ticket_histories_1",
+      "child": "ticket_histories",
+      "childcols": [
+        "ticket_id"
+      ],
+      "parent": "tickets",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_ticket_histories_2",
+      "child": "ticket_histories",
+      "childcols": [
+        "event_entry_id"
+      ],
+      "parent": "event_entries",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "event_entry_id"
+      ]
+    },
+    {
+      "name": "fk_ticket_histories_3",
+      "child": "ticket_histories",
+      "childcols": [
+        "original_use_history_id",
+        "ticket_id"
+      ],
+      "parent": "ticket_histories",
+      "parentcols": [
+        "id",
+        "ticket_id"
+      ],
+      "one": true,
+      "nullable": [
+        "original_use_history_id"
+      ]
+    },
+    {
+      "name": "fk_ticket_histories_4",
+      "child": "ticket_histories",
+      "childcols": [
+        "corrected_history_id",
+        "ticket_id"
+      ],
+      "parent": "ticket_histories",
+      "parentcols": [
+        "id",
+        "ticket_id"
+      ],
+      "one": false,
+      "nullable": [
+        "corrected_history_id"
+      ]
+    },
+    {
+      "name": "fk_abuse_cases_1",
+      "child": "abuse_cases",
+      "childcols": [
+        "event_id"
+      ],
+      "parent": "events",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "event_id"
+      ]
+    },
+    {
+      "name": "fk_abuse_cases_2",
+      "child": "abuse_cases",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_abuse_cases_3",
+      "child": "abuse_cases",
+      "childcols": [
+        "attendance_id"
+      ],
+      "parent": "attendances",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "attendance_id"
+      ]
+    },
+    {
+      "name": "fk_abuse_cases_4",
+      "child": "abuse_cases",
+      "childcols": [
+        "mission_submission_id"
+      ],
+      "parent": "mission_submissions",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "mission_submission_id"
+      ]
+    },
+    {
+      "name": "fk_abuse_cases_5",
+      "child": "abuse_cases",
+      "childcols": [
+        "game_play_id"
+      ],
+      "parent": "game_plays",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "game_play_id"
+      ]
+    },
+    {
+      "name": "fk_abuse_cases_6",
+      "child": "abuse_cases",
+      "childcols": [
+        "reviewed_by"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "reviewed_by"
+      ]
+    },
+    {
+      "name": "fk_notification_jobs_1",
+      "child": "notification_jobs",
+      "childcols": [
+        "event_id"
+      ],
+      "parent": "events",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "event_id"
+      ]
+    },
+    {
+      "name": "fk_notification_jobs_2",
+      "child": "notification_jobs",
+      "childcols": [
+        "source_job_id"
+      ],
+      "parent": "notification_jobs",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "source_job_id"
+      ]
+    },
+    {
+      "name": "fk_notifications_1",
+      "child": "notifications",
+      "childcols": [
+        "job_id"
+      ],
+      "parent": "notification_jobs",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_notifications_2",
+      "child": "notifications",
+      "childcols": [
+        "user_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_notifications_3",
+      "child": "notifications",
+      "childcols": [
+        "event_id"
+      ],
+      "parent": "events",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "event_id"
+      ]
+    },
+    {
+      "name": "fk_audit_logs_1",
+      "child": "audit_logs",
+      "childcols": [
+        "actor_id"
+      ],
+      "parent": "users",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": [
+        "actor_id"
+      ]
+    },
+    {
+      "name": "fk_publication_execution_version",
+      "child": "draw_publication_executions",
+      "childcols": [
+        "publication_id",
+        "event_id"
+      ],
+      "parent": "draw_publications",
+      "parentcols": [
+        "id",
+        "event_id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_publication_execution_run",
+      "child": "draw_publication_executions",
+      "childcols": [
+        "draw_run_id",
+        "event_id"
+      ],
+      "parent": "draw_runs",
+      "parentcols": [
+        "id",
+        "event_id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_publication_execution_confirmation",
+      "child": "draw_publication_executions",
+      "childcols": [
+        "confirmation_id",
+        "draw_run_id"
+      ],
+      "parent": "draw_result_confirmations",
+      "parentcols": [
+        "id",
+        "draw_run_id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_event_entries_event",
+      "child": "event_entries",
+      "childcols": [
+        "event_id"
+      ],
+      "parent": "events",
+      "parentcols": [
+        "id"
+      ],
+      "one": false,
+      "nullable": []
+    },
+    {
+      "name": "fk_event_entries_participant_event",
+      "child": "event_entries",
+      "childcols": [
+        "participant_id",
+        "event_id",
+        "user_id"
+      ],
+      "parent": "event_participants",
+      "parentcols": [
+        "id",
+        "event_id",
+        "user_id"
+      ],
+      "one": false,
+      "nullable": [
+        "participant_id"
+      ]
+    }
+  ],
+  "uniqueKeys": {
+    "users": [
+      [
+        "id"
+      ],
+      [
+        "email"
+      ],
+      [
+        "phone_num"
+      ]
+    ],
+    "reward_policies": [
+      [
+        "id"
+      ],
+      [
+        "reward_type",
+        "open_guard"
+      ],
+      [
+        "game_id",
+        "effective_from"
+      ]
+    ],
+    "missions": [
+      [
+        "id"
+      ]
+    ],
+    "mission_submissions": [
+      [
+        "id"
+      ],
+      [
+        "id",
+        "mission_id"
+      ]
+    ],
+    "mission_quiz_questions": [
+      [
+        "id"
+      ],
+      [
+        "mission_id",
+        "display_order"
+      ],
+      [
+        "id",
+        "mission_id"
+      ]
+    ],
+    "quiz_question_options": [
+      [
+        "id"
+      ],
+      [
+        "quiz_question_id",
+        "display_order"
+      ],
+      [
+        "id",
+        "quiz_question_id"
+      ]
+    ],
+    "quiz_answers": [
+      [
+        "id"
+      ],
+      [
+        "submission_id",
+        "quiz_question_id"
+      ]
+    ],
+    "quiz_question_progress": [
+      [
+        "id"
+      ],
+      [
+        "user_id",
+        "quiz_question_id"
+      ]
+    ],
+    "survey_questions": [
+      [
+        "id"
+      ],
+      [
+        "mission_id",
+        "display_order"
+      ],
+      [
+        "id",
+        "mission_id"
+      ]
+    ],
+    "survey_question_options": [
+      [
+        "id"
+      ],
+      [
+        "survey_question_id",
+        "display_order"
+      ],
+      [
+        "id",
+        "survey_question_id"
+      ]
+    ],
+    "survey_answers": [
+      [
+        "id"
+      ],
+      [
+        "submission_id",
+        "survey_question_id"
+      ]
+    ],
+    "mission_reward_claims": [
+      [
+        "id"
+      ],
+      [
+        "id",
+        "user_id"
+      ],
+      [
+        "user_id",
+        "mission_id"
+      ]
+    ],
+    "attendance_streak_policy_sets": [
+      [
+        "id"
+      ],
+      [
+        "effective_month"
+      ]
+    ],
+    "attendance_streak_policies": [
+      [
+        "id"
+      ],
+      [
+        "policy_set_id",
+        "milestone_days"
+      ]
+    ],
+    "attendances": [
+      [
+        "id"
+      ],
+      [
+        "user_id",
+        "attendance_date"
+      ]
+    ],
+    "attendance_streaks": [
+      [
+        "id"
+      ],
+      [
+        "user_id",
+        "streak_month"
+      ]
+    ],
+    "attendance_reward_claims": [
+      [
+        "id"
+      ],
+      [
+        "id",
+        "user_id"
+      ],
+      [
+        "user_id",
+        "reward_type",
+        "source_key"
+      ]
+    ],
+    "games": [
+      [
+        "id"
+      ],
+      [
+        "code"
+      ]
+    ],
+    "game_plays": [
+      [
+        "id"
+      ],
+      [
+        "id",
+        "user_id",
+        "game_id"
+      ]
+    ],
+    "user_game_stats": [
+      [
+        "id"
+      ],
+      [
+        "user_id",
+        "game_id"
+      ]
+    ],
+    "game_reward_claims": [
+      [
+        "id"
+      ],
+      [
+        "id",
+        "user_id"
+      ],
+      [
+        "game_play_id"
+      ],
+      [
+        "user_id",
+        "source_key"
+      ],
+      [
+        "user_id",
+        "game_id",
+        "reward_date"
+      ]
+    ],
+    "game_log_batches": [
+      [
+        "id"
+      ]
+    ],
+    "game_play_analyses": [
+      [
+        "id"
+      ],
+      [
+        "game_play_id",
+        "analyzer_version",
+        "input_hash"
+      ]
+    ],
+    "events": [
+      [
+        "id"
+      ]
+    ],
+    "event_prizes": [
+      [
+        "id"
+      ],
+      [
+        "event_id",
+        "prize_rank"
+      ]
+    ],
+    "event_participants": [
+      [
+        "id"
+      ],
+      [
+        "event_id",
+        "user_id"
+      ],
+      [
+        "id",
+        "event_id",
+        "user_id"
+      ],
+      [
+        "id",
+        "user_id"
+      ]
+    ],
+    "event_entries": [
+      [
+        "id"
+      ]
+    ],
+    "banners": [
+      [
+        "id"
+      ],
+      [
+        "display_order"
+      ]
+    ],
+    "draw_runs": [
+      [
+        "id"
+      ],
+      [
+        "id",
+        "event_id"
+      ],
+      [
+        "event_id",
+        "run_number"
+      ]
+    ],
+    "draw_candidates": [
+      [
+        "id"
+      ],
+      [
+        "draw_run_id",
+        "participant_id"
+      ]
+    ],
+    "draw_run_candidates": [
+      [
+        "draw_run_id",
+        "candidate_id"
+      ]
+    ],
+    "draw_results": [
+      [
+        "id"
+      ],
+      [
+        "id",
+        "draw_run_id"
+      ],
+      [
+        "draw_run_id",
+        "event_prize_id",
+        "slot_number"
+      ],
+      [
+        "draw_run_id",
+        "candidate_id"
+      ],
+      [
+        "draw_run_id",
+        "selection_order"
+      ]
+    ],
+    "award_cancellations": [
+      [
+        "id"
+      ],
+      [
+        "draw_result_id"
+      ],
+      [
+        "request_key"
+      ]
+    ],
+    "draw_publications": [
+      [
+        "id"
+      ],
+      [
+        "id",
+        "event_id"
+      ],
+      [
+        "event_id",
+        "revision"
+      ]
+    ],
+    "draw_failures": [
+      [
+        "id"
+      ]
+    ],
+    "draw_checks": [
+      [
+        "id"
+      ]
+    ],
+    "draw_result_confirmations": [
+      [
+        "id"
+      ],
+      [
+        "draw_run_id"
+      ],
+      [
+        "id",
+        "draw_run_id"
+      ]
+    ],
+    "draw_publication_results": [
+      [
+        "publication_id",
+        "draw_result_id"
+      ]
+    ],
+    "tickets": [
+      [
+        "id"
+      ],
+      [
+        "mission_reward_claim_id"
+      ],
+      [
+        "game_reward_claim_id"
+      ]
+    ],
+    "ticket_histories": [
+      [
+        "id"
+      ],
+      [
+        "id",
+        "ticket_id"
+      ],
+      [
+        "original_use_history_id"
+      ],
+      [
+        "ticket_id",
+        "ticket_version"
+      ],
+      [
+        "event_entry_id",
+        "ticket_id"
+      ]
+    ],
+    "abuse_cases": [
+      [
+        "id"
+      ],
+      [
+        "detection_key"
+      ]
+    ],
+    "notification_jobs": [
+      [
+        "id"
+      ],
+      [
+        "occurrence_key"
+      ]
+    ],
+    "notifications": [
+      [
+        "id"
+      ],
+      [
+        "job_id",
+        "user_id"
+      ]
+    ],
+    "audit_logs": [
+      [
+        "id"
+      ]
+    ],
+    "draw_publication_executions": [
+      [
+        "publication_id",
+        "draw_run_id"
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "name": "chk_abuse_one_source",
+      "table": "abuse_cases",
+      "clause": "((((`attendance_id` is not null) + (`mission_submission_id` is not null)) + (`game_play_id` is not null)) <= 1)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_abuse_review_shape",
+      "table": "abuse_cases",
+      "clause": "(((`review_status` = _utf8mb4\\'PENDING\\') and (`reviewed_by` is null) and (`reviewed_at` is null) and (`review_reason` is null)) or ((`review_status` in (_utf8mb4\\'ALLOWED\\',_utf8mb4\\'CONFIRMED\\')) and (`reviewed_by` is not null) and (`reviewed_at` is not null) and (`review_reason` is not null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_abuse_source_evidence",
+      "table": "abuse_cases",
+      "clause": "((`attendance_id` is not null) or (`mission_submission_id` is not null) or (`game_play_id` is not null) or ((`request_id` is not null) and (`evidence` is not null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_attendance_claim_shape",
+      "table": "attendance_reward_claims",
+      "clause": "(((`reward_type` = _utf8mb4\\'DAILY\\') and (`reward_policy_id` is not null) and (`attendance_streak_policy_id` is null) and (`milestone_days` is null)) or ((`reward_type` = _utf8mb4\\'STREAK\\') and (`attendance_streak_policy_id` is not null) and (`milestone_days` is not null) and (`reward_policy_id` is null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_attendance_claim_ticket",
+      "table": "attendance_reward_claims",
+      "clause": "(`ticket_count` >= 1)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_attendance_milestone",
+      "table": "attendance_reward_claims",
+      "clause": "((`milestone_days` is null) or (`milestone_days` between 1 and 28))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_streak_policy_milestone",
+      "table": "attendance_streak_policies",
+      "clause": "(`milestone_days` between 1 and 28)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_streak_policy_reward",
+      "table": "attendance_streak_policies",
+      "clause": "(`reward_ticket_count` >= 1)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_streak_days",
+      "table": "attendance_streaks",
+      "clause": "(`consecutive_days` between 0 and 31)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_banner_order",
+      "table": "banners",
+      "clause": "(`display_order` between 1 and 5)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_candidate_counts",
+      "table": "draw_candidates",
+      "clause": "((`ticket_count` >= 0) and (`weight` >= 1))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_publication_confirmation_pair",
+      "table": "draw_publications",
+      "clause": "(((`confirmed_by` is null) and (`confirmed_at` is null)) or ((`confirmed_by` is not null) and (`confirmed_at` is not null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_publication_revision",
+      "table": "draw_publications",
+      "clause": "(`revision` >= 1)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_publication_type_revision",
+      "table": "draw_publications",
+      "clause": "(((`publication_type` = _utf8mb4\\'INITIAL\\') and (`revision` = 1)) or ((`publication_type` = _utf8mb4\\'UPDATE\\') and (`revision` >= 2)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_publication_update",
+      "table": "draw_publications",
+      "clause": "((`publication_type` <> _utf8mb4\\'UPDATE\\') or ((`confirmed_by` is not null) and (`confirmed_at` is not null) and (`reason` is not null) and (trim(`reason`) <> _utf8mb4\\'\\')))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_draw_result_shape",
+      "table": "draw_results",
+      "clause": "(((`result_type` = _utf8mb4\\'UNFILLED\\') and (`candidate_id` is null) and (`selection_order` is null)) or ((`result_type` = _utf8mb4\\'SELECTED\\') and (`candidate_id` is not null) and (`selection_order` is not null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_draw_selection_order",
+      "table": "draw_results",
+      "clause": "((`selection_order` is null) or (`selection_order` >= 1))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_draw_slot",
+      "table": "draw_results",
+      "clause": "(`slot_number` >= 1)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_draw_attempt",
+      "table": "draw_runs",
+      "clause": "(((`attempt_id` is null) and (`lease_until` is null)) or ((`attempt_id` is not null) and (`lease_until` is not null) and (`retry_cycle_started_at` is not null) and (`status` in (_utf8mb4\\'PREPARING\\',_utf8mb4\\'READY\\',_utf8mb4\\'RUNNING\\'))))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_draw_confirmed_time",
+      "table": "draw_runs",
+      "clause": "((`status` <> _utf8mb4\\'CONFIRMED\\') or (`confirmed_at` is not null))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_draw_empty_fixed_input",
+      "table": "draw_runs",
+      "clause": "((`status` not in (_utf8mb4\\'NO_ENTRIES\\',_utf8mb4\\'NO_CANDIDATES\\')) or ((`algorithm_version` is not null) and (`rules_snapshot` is not null) and (`snapshot_fixed_at` is not null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_draw_fixed_input",
+      "table": "draw_runs",
+      "clause": "((`status` not in (_utf8mb4\\'READY\\',_utf8mb4\\'RUNNING\\',_utf8mb4\\'CONFIRMED\\')) or ((`algorithm_version` is not null) and (`rules_snapshot` is not null) and (`snapshot_fixed_at` is not null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_draw_number",
+      "table": "draw_runs",
+      "clause": "(((`draw_type` = _utf8mb4\\'INITIAL\\') and (`run_number` = 0)) or ((`draw_type` = _utf8mb4\\'REPLACEMENT\\') and (`run_number` >= 1)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_draw_retry",
+      "table": "draw_runs",
+      "clause": "((`retry_at` is null) or ((`status` = _utf8mb4\\'FAILED\\') and (`attempt_id` is null) and (`retry_cycle_started_at` is not null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_entry_deducted",
+      "table": "event_entries",
+      "clause": "(`deducted_ticket_count` >= 0)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_entry_requested",
+      "table": "event_entries",
+      "clause": "(`requested_ticket_count` >= 0)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_entry_requested_grades",
+      "table": "event_entries",
+      "clause": "((`requested_bronze_count` >= 0) and (`requested_silver_count` >= 0) and (`requested_gold_count` >= 0))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_entry_status",
+      "table": "event_entries",
+      "clause": "(((`status` = _utf8mb4\\'ACCEPTED\\') and (`participant_id` is not null) and (`rejection_code` is null) and (`rejection_reason` is null)) or ((`status` = _utf8mb4\\'REJECTED\\') and (`participant_id` is null) and (`rejection_code` is not null) and (`rejection_reason` is not null) and (`deducted_ticket_count` = 0)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_participant_used",
+      "table": "event_participants",
+      "clause": "(`used_ticket_count` >= 0)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_event_prize_rank",
+      "table": "event_prizes",
+      "clause": "(`prize_rank` >= 1)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_event_prize_winner_count",
+      "table": "event_prizes",
+      "clause": "(`winner_count` > 0)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_event_dates",
+      "table": "events",
+      "clause": "(`ends_at` > `starts_at`)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_event_ticket_limit",
+      "table": "events",
+      "clause": "((`max_tickets_per_user` is null) or (`max_tickets_per_user` > 0))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_batch_count",
+      "table": "game_log_batches",
+      "clause": "((`event_count` > 0) and (`first_sequence_no` <= `last_sequence_no`))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_batch_storage",
+      "table": "game_log_batches",
+      "clause": "(((`storage_status` = _utf8mb4\\'STORED\\') and (`stored_at` is not null)) or ((`storage_status` <> _utf8mb4\\'STORED\\') and (`stored_at` is null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_analysis_counts",
+      "table": "game_play_analyses",
+      "clause": "(((`event_count` is null) or (`event_count` >= 0)) and ((`duplicate_event_count` is null) or (`duplicate_event_count` >= 0)) and ((`missing_sequence_count` is null) or (`missing_sequence_count` >= 0)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_analysis_result",
+      "table": "game_play_analyses",
+      "clause": "(((`status` = _utf8mb4\\'COMPLETED\\') and (`verdict` is not null) and (`completed_at` is not null)) or ((`status` <> _utf8mb4\\'COMPLETED\\') and (`verdict` is null) and (`completed_at` is null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_game_play_context",
+      "table": "game_plays",
+      "clause": "(((`rules_snapshot` is null) and (`play_token_hash` is null) and (`generator_version` is null) and (`generation_seed` is null)) or ((`rules_snapshot` is not null) and (json_type(`rules_snapshot`) = _utf8mb4\\'OBJECT\\') and (`play_token_hash` is not null) and (char_length(`play_token_hash`) = 64) and (`generator_version` is not null) and (char_length(`generator_version`) > 0) and (`generation_seed` is not null) and (`generation_seed` between 1 and 4294967295)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_game_play_result",
+      "table": "game_plays",
+      "clause": "((`rules_snapshot` is null) or ((`completed_at` is null) and (`score` is null) and (`result_hash` is null)) or ((`completed_at` is not null) and (`completed_at` >= `created_at`) and (`result_hash` is not null) and (char_length(`result_hash`) = 64) and ((`score` is null) or (`score` >= 0))))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_game_claim_ticket",
+      "table": "game_reward_claims",
+      "clause": "(`ticket_count` = 1)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_quiz_correct_answer",
+      "table": "mission_quiz_questions",
+      "clause": "(((`question_type` = _utf8mb4\\'SHORT_ANSWER\\') and (`correct_answer` is not null)) or ((`question_type` <> _utf8mb4\\'SHORT_ANSWER\\') and (`correct_answer` is null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_mission_claim_ticket",
+      "table": "mission_reward_claims",
+      "clause": "(`ticket_count` = 1)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_mission_dates",
+      "table": "missions",
+      "clause": "(`ends_at` > `starts_at`)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_notification_attempt_base",
+      "table": "notification_jobs",
+      "clause": "((`attempt_base` >= 0) and (`attempt_base` <= `attempt_count`))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_notification_attempts",
+      "table": "notification_jobs",
+      "clause": "(`attempt_count` >= 0)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_delivery_attempt_base",
+      "table": "notifications",
+      "clause": "((`delivery_attempt_base` >= 0) and (`delivery_attempt_base` <= `delivery_attempt_count`))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_delivery_attempts",
+      "table": "notifications",
+      "clause": "(`delivery_attempt_count` >= 0)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_quiz_answer_shape",
+      "table": "quiz_answers",
+      "clause": "((`selected_option_id` is not null) or (`answer_text` is not null))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_reward_current_quantity",
+      "table": "reward_policies",
+      "clause": "(((`reward_type` = _utf8mb4\\'ATTENDANCE\\') and (`reward_ticket_count` >= 1)) or ((`reward_type` in (_utf8mb4\\'MISSION\\',_utf8mb4\\'GAME\\')) and (`reward_ticket_count` = 1)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_reward_policy_game",
+      "table": "reward_policies",
+      "clause": "(((`reward_type` = _utf8mb4\\'GAME\\') and (`game_id` is not null)) or ((`reward_type` <> _utf8mb4\\'GAME\\') and (`game_id` is null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_reward_policy_period",
+      "table": "reward_policies",
+      "clause": "((`effective_until` is null) or (`effective_until` > `effective_from`))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_reward_policy_quantity",
+      "table": "reward_policies",
+      "clause": "(`reward_ticket_count` >= 1)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_history_correction_source",
+      "table": "ticket_histories",
+      "clause": "(((`operation_type` = _utf8mb4\\'CORRECTION\\') and (`corrected_history_id` is not null)) or ((`operation_type` <> _utf8mb4\\'CORRECTION\\') and (`corrected_history_id` is null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_history_entry",
+      "table": "ticket_histories",
+      "clause": "(((`operation_type` = _utf8mb4\\'USE\\') and (`event_entry_id` is not null)) or ((`operation_type` <> _utf8mb4\\'USE\\') and (`event_entry_id` is null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_history_no_self_correction",
+      "table": "ticket_histories",
+      "clause": "((`corrected_history_id` is null) or (`corrected_history_id` <> `id`))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_history_no_self_refund",
+      "table": "ticket_histories",
+      "clause": "((`original_use_history_id` is null) or (`original_use_history_id` <> `id`))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_history_refund_source",
+      "table": "ticket_histories",
+      "clause": "(((`operation_type` = _utf8mb4\\'REFUND\\') and (`original_use_history_id` is not null)) or ((`operation_type` <> _utf8mb4\\'REFUND\\') and (`original_use_history_id` is null)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_history_state",
+      "table": "ticket_histories",
+      "clause": "(((`operation_type` = _utf8mb4\\'GRANT\\') and (`status` = _utf8mb4\\'AVAILABLE\\')) or ((`operation_type` = _utf8mb4\\'USE\\') and (`status` = _utf8mb4\\'SPENT\\')) or ((`operation_type` = _utf8mb4\\'REFUND\\') and (`status` = _utf8mb4\\'RETURNED\\')) or ((`operation_type` = _utf8mb4\\'EXPIRE\\') and (`status` = _utf8mb4\\'EXPIRED\\')) or (`operation_type` = _utf8mb4\\'CORRECTION\\'))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_history_version",
+      "table": "ticket_histories",
+      "clause": "(((`operation_type` = _utf8mb4\\'GRANT\\') and (`ticket_version` = 1)) or ((`operation_type` <> _utf8mb4\\'GRANT\\') and (`ticket_version` >= 2)))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_ticket_attendance_bronze",
+      "table": "tickets",
+      "clause": "((`attendance_reward_claim_id` is null) or (`grade` = _utf8mb4\\'BRONZE\\'))",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_ticket_source",
+      "table": "tickets",
+      "clause": "((((`attendance_reward_claim_id` is not null) + (`mission_reward_claim_id` is not null)) + (`game_reward_claim_id` is not null)) = 1)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_ticket_times",
+      "table": "tickets",
+      "clause": "(`updated_at` >= `created_at`)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_ticket_version",
+      "table": "tickets",
+      "clause": "(`version` >= 1)",
+      "schema": "repo_schema"
+    },
+    {
+      "name": "chk_game_stats",
+      "table": "user_game_stats",
+      "clause": "((`best_score` >= 0) and (`valid_play_count` >= 0))",
+      "schema": "repo_schema"
+    }
+  ]
+}
