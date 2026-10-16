@@ -9,6 +9,7 @@ GETDDO 백엔드에서 마주한 문제, 검토한 선택지와 검증 결과를
 - [멘토링 안내](Mentoring)
 - [전체 아키텍처와 책임 경계](Mentoring-Architecture)
 - [기능별 구현·사용 이유·대표 테스트](Mentoring-Features)
+- [추첨·결과 공개 상세 시퀀스](Mentoring-Drawing-Sequences)
 - [실제 테스트 결과와 확인 범위](Mentoring-Tests)
 
 [ERD 자료](ERD)는 2026-10-16 ERDCloud 내보내기 원본과 도메인별 이미지·컬럼·관계 표로 갱신했습니다. 현재 정책과 DB 정의의 기준은 연결한 공용 spec과 Flyway입니다.

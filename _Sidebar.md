@@ -12,6 +12,7 @@
 - [전체 아키텍처](Mentoring-Architecture)
 - [기능별 설명·사용 이유](Mentoring-Features)
 - [응모권·출석·미션·응모·요청 제한 흐름](Mentoring-Domain-Flows)
+- [추첨·결과 공개 상세 시퀀스](Mentoring-Drawing-Sequences)
 - [테스트 결과](Mentoring-Tests)
 
 **기술 글**
