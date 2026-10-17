@@ -70,3 +70,17 @@ test는 DB 없는 단위·MVC·설정 검증, integrationTest는 실제 MySQL·�
 - 서비스 부하 테스트의 TPS·p95 지연·최대 동시 사용자 수. 기능 동시성 테스트는 잠금·원자성 검증이며 부하 성능 실험과 다르다.
 
 기존 [UUID v4/v7 삽입 실험](MySQL-UUID-v4-v7)은 별도 조건의 실험이다. 그 수치를 이 서비스의 운영 처리량이나 이번 변경의 성능 개선으로 바꾸어 설명하지 않는다.
+
+## 2026-10-17 전민규 담당 후속 PR 검증
+
+위 2,204개 결과와 원본 CSV·JSON은 기존 dev15f2d95c 실행으로 보존한다. 아래 후속 검증을 기존 합계에 더하거나 현재 전체 테스트 합계로 덮어쓰지 않는다.
+
+| 범위 | 확인한 기준 | 실제 확인 | 미완료·별도 확인 |
+| --- | --- | --- | --- |
+| 타꼬런 | PR #113, e49f9c58 | 최신 CI 빌드·테스트·이미지 SUCCESS. 초기 head d694f10c의 사용자 로컬 단위 XML은1,241개·실패/오류/스킵0 | 확인 시 PR 미병합, 실제 FE·DB 설정·배포·FE/Java 공통 입력 검증 |
+| 배너 | PR #110, b1b223a8 | 최신 CI 빌드·테스트·이미지 SUCCESS | 확인 시 PR 미병합, 실제 이미지·공유 DB 이전·FE·잠금 순서 후속 |
+| 알림·관리자 사용자 | dev6daa5119의 현재 소스와 대표 테스트 | 이 위키 보완에서 코드·명세·테스트 소스를 대조 | 새 단독 테스트 실행·실제 배포 성공을 추가 주장하지 않음 |
+
+[확인한 PR·커밋별 원본 상태 JSON](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/domain-flows-2026-10-17/pr-checks.json). 각 CI의 `./gradlew build`는 단위·MySQL 통합 테스트를 포함한다. 이 위키 작성 과정에서 테스트·빌드를 새로 실행하지 않았다.
+
+상세: [알림](Mentoring-Notification-Flows) · [게임](Mentoring-Game-Flows) · [백오피스](Mentoring-Backoffice-Flows) · [배너](Mentoring-Banner-Flows)

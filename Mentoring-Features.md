@@ -9,9 +9,13 @@
 
 기능별로 “어떤 요청을 처리하는가 → 현재 구현 방식 → 이 방식이 해결하는 문제 → 무엇을 테스트했는가” 순서로 설명한다. 아래 이유는 현재 코드의 책임과 효과를 설명한 것이며, 과거에 모든 대안을 비교·채택했다는 주장은 아니다. 실제 실행 결과·테스트 수는 [테스트 결과](Mentoring-Tests)를 함께 본다.
 
+> 2026-10-17 보완: 아래 User·Game·Notification 및 추가한 Backoffice·Banner는 연결된 상세 문서의 최신 코드·PR 기준으로 확인한다. 다른 영역의 기존 설명과 15f2d95c 기준은 유지한다. 미병합 PR을 dev 완료로 표시하지 않는다.
+
 ## User
 
 **사용자 문맥·관리자 사용자 조회**
+
+관리자 조회의 최신 코드·권한·검색·공개 필드는 [백오피스 상세](Mentoring-Backoffice-Flows)를 따른다.
 
 - 구현: 미리 준비한 사용자를 선택하고 DB의 역할·멤버십을 대조한다. 본인 정보와 관리자 사용자 목록·상세 조회를 제공한다.
 - 사용 이유: 헤더 값을 그대로 권한으로 신뢰하지 않고 실제 DB 값을 사용하며 HTTP 문맥 처리를 공통화한다.
@@ -53,13 +57,14 @@
 
 ## Game
 
-**게임 조회·시작·결과 검증 기반**
+**게임 조회·시작·결과·보상·통계**
 
-- 구현: 활성 게임 목록·상세·공개 규칙을 조회하고 플레이 시작 시 토큰 해시·규칙 스냅샷·생성 버전·seed를 저장한다. ColorWordValidator가 서버 검증 기반을 제공한다.
-- 사용 이유: 조회와 플레이 생성을 분리하고 시작 이후 규칙이 바뀌어도 당시 조건으로 문제·점수를 검증할 수 있게 한다.
-- 검증 항목과 범위: 활성 게임·공개 필드·시작 저장 실패·토큰/규칙/seed와 검증기 입력을 테스트한다. 기준 dev의 결과 제출 API·게임 보상·통계 전체 연결은 완료로 표시하지 않는다.
-- 코드: [GamePlayStartService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/core/src/main/java/com/getddo/core/game/service/GamePlayStartService.java)
-- 대표 테스트: [GamePlayApiIntegrationTest.java](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/api/src/integrationTest/java/com/getddo/api/game/GamePlayApiIntegrationTest.java)
+- 구현: 현재 dev에는 색깔 게임의 결과·보상·통계 연결이 있다. 타꼬런은 PR #113에서 120Hz·xorshift32로 확장하며 확인 시 미병합이다.
+- 사용 이유: 서버 발급 플레이·시작 스냅샷·입력 해시로 최초 결과를 보존하고 유효 결과·통계·일일 보상을 함께 확정한다.
+- 검증 항목과 범위: 타꼬런 최신 head e49f9c58의 CI 빌드·테스트·이미지 성공을 확인했다. 실제 FE·게임 설정/보상 정책·배포와 공통 입력 교차 검증은 별도다.
+- 상세 흐름·설계·문제와 한계: [게임 시작·서버 판정·결과·보상](Mentoring-Game-Flows)
+- 코드: [GamePlayResultRecorder.java](https://github.com/Uplus-GETDDO/getddo-be/blob/e49f9c588c655818740a2da6e1a10bc9d26509d7/core/src/main/java/com/getddo/core/game/service/GamePlayResultRecorder.java)
+- 대표 테스트: [TakkoRunApiIntegrationTest.java](https://github.com/Uplus-GETDDO/getddo-be/blob/e49f9c588c655818740a2da6e1a10bc9d26509d7/api/src/integrationTest/java/com/getddo/api/game/TakkoRunApiIntegrationTest.java)
 
 ## Ticket
 
@@ -95,11 +100,34 @@
 
 **알림 생성·모의 발송·읽음·복구**
 
-- 구현: 작업 발생 키와 사용자 조합으로 알림을 생성하고 생성 작업·모의 발송의 선점과 재시도 구간을 관리한다. 읽음은 발송 상태와 분리한다.
-- 사용 이유: 장애 후 재처리해도 같은 사용자에게 같은 알림을 중복 생성하지 않고, 늦게 끝난 이전 처리자가 현재 시도를 덮어쓰지 못하게 한다.
-- 검증 항목과 범위: 시작·일정 변경·취소 안내, 선점·재시도·수동 복구·중복 방지·본인 읽음을 검증한다. 실제 문자·이메일·외부 푸시는 발송하지 않는다.
-- 코드: [NotificationJobService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/core/src/main/java/com/getddo/core/notification/service/NotificationJobService.java)
-- 대표 테스트: [NotificationJobIntegrationTest.java](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/storage/db/src/integrationTest/java/com/getddo/db/notification/NotificationJobIntegrationTest.java)
+- 구현: 발생 작업과 사용자별 알림을 DB에 저장하고 워커가 생성·모의 발송·재시도를 처리한다. 작업과 읽음·발송 상태를 구분한다.
+- 사용 이유: 원본 업무를 알림 전체 생성과 분리하고 실패 재처리·늦은 worker·관리자 복구에서 중복과 상태 덮어쓰기를 막는다.
+- 검증 항목과 범위: 시작·변경·취소·실제 공개 등록, 선점·복구·본인 읽음의 테스트 코드를 확인했다. 실제 외부 푸시·문자·메일과 운영 부하 성능은 완료 범위가 아니다.
+- 상세 흐름·설계·문제와 한계: [알림 생성·모의 발송·읽음·복구](Mentoring-Notification-Flows)
+- 코드: [NotificationJobService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/notification/service/NotificationJobService.java)
+- 대표 테스트: [NotificationJobIntegrationTest.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/storage/db/src/integrationTest/java/com/getddo/db/notification/NotificationJobIntegrationTest.java)
+
+## Backoffice
+
+**관리자 사용자 조회·업무별 운영 경계**
+
+- 구현: 활성 관리자에게 사용자 목록·상세를 제공한다. 알림·배너와 다른 담당자의 운영 API는 각 업무 계약으로 연결한다.
+- 사용 이유: DB 역할 확인과 업무 권한을 구분하고 운영에 필요한 DTO만 반환하며 다른 담당자의 처리 로직을 복제하지 않는다.
+- 검증 항목과 범위: 권한·검색·페이징·공개 필드와 복구 감사 경계를 확인한다. 사용자 수정·수동 응모권 지급/회수·공통 감사 조회는 제외다.
+- 상세 흐름·설계·문제와 한계: [백오피스 조회·권한·운영 경계](Mentoring-Backoffice-Flows)
+- 코드: [AdminUserQueryService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/user/service/AdminUserQueryService.java)
+- 대표 테스트: [AdminUserIntegrationTest.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/api/src/integrationTest/java/com/getddo/api/user/AdminUserIntegrationTest.java)
+
+## Banner
+
+**배너 CRUD·전체 순서·공개 이미지·감사**
+
+- 구현: PR #110에서 최대5개·이벤트 연결·숨김·이전 URL 보존·원자적 순서·감사를 제공한다. 확인 시 미병합이다.
+- 사용 이유: 빈 목록 동시 등록과 CHECK/UNIQUE 아래 순서 교환을 보호하고 기존 데이터를 임의로 삭제하지 않는다.
+- 검증 항목과 범위: 최신 head b1b223a8의 CI 빌드·테스트·이미지 성공을 확인했다. 이미지 업로드·CDN·실제 DB 이전·FE·잠금 개선 후속은 구분한다.
+- 상세 흐름·설계·문제와 한계: [배너 등록·순서·이미지·감사](Mentoring-Banner-Flows)
+- 코드: [BannerService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/b1b223a8715fee4e9127971a0f14d291c24c9419/core/src/main/java/com/getddo/core/banner/service/BannerService.java)
+- 대표 테스트: [BannerApiIntegrationTest.java](https://github.com/Uplus-GETDDO/getddo-be/blob/b1b223a8715fee4e9127971a0f14d291c24c9419/api/src/integrationTest/java/com/getddo/api/banner/BannerApiIntegrationTest.java)
 
 ## Common
 
@@ -113,14 +141,14 @@
 
 ## Remaining
 
-기준 dev에 병합된 코드와 현재 공용 정책을 대조한 후속 확인이다. 각 담당자의 작업 브랜치 완료 여부까지 판정하지 않는다.
+기존 기준 dev의 기록을 유지하되 게임·배너·전민규 담당 운영 경계는 2026-10-17 재확인 내용을 표시했다. 다른 담당자의 작업 완료 여부를 이번 보완으로 일괄 판정하지 않는다.
 
 | 영역 | 기준 dev와 남은 연결 |
 | --- | --- |
 | 이미지 | images.bucket/base-url 설정과 imageKey 저장은 있다. S3 업로드 API·이벤트/경품 imageUrl·CloudFront·FE 표시 연결은 별도 확인 |
-| 게임 | 조회·시작·검증기 기반은 있다. 결과 제출·보상 지급·통계의 전체 API 연결은 기준 dev에 없음 |
+| 게임 | 2026-10-17 재확인: 색깔 게임 결과·보상·통계는 dev에 있다. 타꼬런은 PR #113 CI 성공·미병합이며 실제 FE/DB 연결은 후속. [상세](Mentoring-Game-Flows) |
 | 최초 공개 | 공용 정책은 마감+5분 자동 추첨 후 관리자 확인·별도 수동 공개다. GD-199의 최초 공개 연결을 기존 공개 서비스와 구분해 확인 |
-| 배너·관리자 정책 | 공용 계약과 테이블이 존재하는 것만으로 CRUD·순서 관리·정책 운영 API 완료를 판단하지 않음. 기준 dev에 배너 Controller 없음 |
+| 배너·관리자 정책 | 2026-10-17 재확인: 배너는 PR #110 CI 성공·미병합. 관리자 게임·보상 정책 상세 계약은 별도. [배너 상세](Mentoring-Banner-Flows) · [운영 경계](Mentoring-Backoffice-Flows) |
 | 지급 전 차단 | abuse_cases 등 저장 구조는 있으나 전용 차단 서비스/API가 기준 dev에 없음. 추첨 후보 제외·응모권 회수를 되살리지 않음 |
 | 운영 검증 | 실제 AWS·SSM 배포, 이미지/IAM·CloudFront, FE 종합 흐름과 부하 성능은 로컬 테스트 결과와 별도로 확인 |
 
