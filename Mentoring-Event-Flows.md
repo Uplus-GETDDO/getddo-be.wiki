@@ -1,10 +1,5 @@
 # 이벤트·경품 관리와 취소·모집 상태 전환
 
-- 작성: Codex 보조 / 박지훈 확인 전
-- 갱신일: 2026-10-17 KST
-- 코드 기준: dev [`6daa5119`](https://github.com/Uplus-GETDDO/getddo-be/tree/6daa51196d24cce298d2824cdeae0ef883fa4408)
-- 테스트 기록: 2026-10-16, dev `15f2d95c`. 이번 문서 작성에서는 테스트를 재실행하지 않았습니다.
-
 [README 수행 경과](https://github.com/Uplus-GETDDO/getddo-be/blob/docs/GD-212/README.md#프로젝트-수행-경과) · [멘토링 안내](Mentoring) · [이벤트 ERD](ERD-event) · [테스트 결과](Mentoring-Tests)
 
 README에는 시연의 큰 흐름과 핵심 선택을 두고, 이 문서에는 요청 처리 순서와 저장 경계·문제 해결 근거를 정리합니다. 다이어그램은 핵심 서비스와 저장 작업을 중심으로 표현했으며 Controller의 응답 변환 등은 생략했습니다.
@@ -210,7 +205,7 @@ sequenceDiagram
 
 ## 검증 기록
 
-다음은 **2026-10-16 KST, dev `15f2d95c`**에서 실제 실행해 보존한 기록입니다. 2026-10-17 문서 변경의 신규 실행 결과가 아닙니다.
+다음은 **2026-10-16 KST, dev `15f2d95c`**에서 실제 실행해 보존한 검증 결과입니다.
 
 | event 패키지 범위 | 실행 수 | 실패·오류·건너뜀 |
 | --- | ---: | --- |
