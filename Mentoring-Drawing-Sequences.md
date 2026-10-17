@@ -1,7 +1,7 @@
 # 추첨 확정과 공개를 분리한 상세 처리 흐름
 
 - 담당자 / 범위: 석종수 / 추첨·결과 공개
-- 작성: Codex 보조 — README에 게시된 시퀀스 다이어그램 이동, 검토 대기
+- 작성: Codex 보조 — README에 게시된 시퀀스 다이어그램 이동
 - 작성일: 2026-10-16
 - 관련 작업: [README 멘토링 구성 PR #109](https://github.com/Uplus-GETDDO/getddo-be/pull/109)
 - 이동 원본: [README 기준 커밋 25754f8e](https://github.com/Uplus-GETDDO/getddo-be/blob/25754f8eeb7f33365311f3da319664e1f7faa8a5/README.md)
