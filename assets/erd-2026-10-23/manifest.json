@@ -1,0 +1,27 @@
+{
+  "receivedDate": "2026-10-23",
+  "sourceImage": "1016 GETDDO MAIN ERD.png",
+  "sourceImageSize": [
+    8030,
+    4692
+  ],
+  "sourceSha256": "ef8f81a154035c83d891678560856e3a4ca8a07c1f11d596931afcbd67477214",
+  "eventViewport": [
+    4250,
+    137,
+    7222,
+    1329
+  ],
+  "eventTables": [
+    "events",
+    "event_prizes",
+    "event_participants",
+    "event_entries",
+    "banners"
+  ],
+  "processing": "Original PNG copied without resizing; event image is an exact crop without redrawing or masking.",
+  "eventColumnAddition": "events.detail_image_key VARCHAR(500) NULL DEFAULT NULL",
+  "migration": "storage/db/src/main/resources/db/migration/event/V031__add_event_detail_image_key.sql",
+  "migrationRevision": "63d6b5b5",
+  "schemaMetadata": "The 2026-10-16 schema.json remains a historical snapshot; ERD-event.md additionally documents V031. No MySQL metadata extraction was rerun."
+}

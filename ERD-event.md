@@ -1,16 +1,16 @@
 # 이벤트·응모 ERD
 
-정리: Codex · 갱신일: 2026-10-16 · 담당자 확인 전
+정리: Codex · 갱신일: 2026-10-23 · 담당자 확인 전
 
-[ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/full.png) · [ERDCloud](https://www.erdcloud.com/d/vuDvgmGQcvHf6f6g9)
+[ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-23/full.png) · [ERDCloud](https://www.erdcloud.com/d/vuDvgmGQcvHf6f6g9)
 
 이벤트·경품·응모자·응모 요청·배너에 해당하는 도메인 이미지와 5개 테이블의 컬럼·관계를 정리했습니다.
 
 ## 도메인 전체 ERD
 
-[![이벤트·응모 도메인 ERD](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/domains/event.png)](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/domains/event.png)
+[![이벤트·응모 도메인 ERD](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-23/domains/event.png)](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-23/domains/event.png)
 
-제공된 ERDCloud PNG를 원본 해상도로 잘라낸 이미지입니다. 겹치는 영역의 인접 도메인 표만 가렸으며, 도메인 내 테이블·문구·관계선은 다시 그리지 않았습니다. 이미지를 누르면 원본 크기로 열립니다. 아래 컬럼·관계 표는 전체 Flyway 적용 결과 기준이며, 캡처가 실제 DB 정의를 대체하지 않습니다.
+2026-10-23에 제공된 ERDCloud PNG를 원본 해상도로 잘라낸 이미지입니다. `events.detail_image_key`가 포함되며, 도메인 내 테이블·문구·관계선은 다시 그리거나 가리지 않았습니다. 이미지를 누르면 원본 크기로 열립니다. 아래 컬럼·관계 표는 기존 Flyway 적용 결과에 V031의 상세 이미지 컬럼을 보완한 자료이며, 캡처가 실제 DB 정의를 대체하지 않습니다.
 
 ## 테이블 목록
 
@@ -40,11 +40,13 @@
 
 ## 컬럼 설명
 
-기준은 BE dev `88833cef`의 전체 Flyway 24개 적용 결과입니다. 기존 MySQL 메타데이터를 추출한 커밋 이후 마이그레이션 변경이 없음을 확인했습니다. 아래 SQL 링크는 해당 테이블의 최초 생성 위치이며, 후속 ALTER까지 적용한 최종 컬럼을 표에 적었습니다.
+기존 표는 BE dev `88833cef`의 Flyway 24개 적용 결과이며, 이번에는 dev `63d6b5b5`에 포함된 V031의 `events.detail_image_key`를 추가했습니다. MySQL 메타데이터를 다시 추출하지 않았으므로 아래의 기존 JSON은 2026-10-16 스냅샷입니다. SQL 생성 링크와 후속 마이그레이션을 함께 확인합니다.
 
 관련 마이그레이션: [V006__create_event_tables.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/event/V006__create_event_tables.sql) · [V017__add_event_list_index.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/event/V017__add_event_list_index.sql) · [V026__add_entry_rejection_columns.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/event/V026__add_entry_rejection_columns.sql) · [V027__add_event_lifecycle_due_indexes.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/event/V027__add_event_lifecycle_due_indexes.sql)
 
-[정의 원본 JSON](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/schema.json) · [이미지·버전 정보](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/manifest.json)
+추가 마이그레이션: [V031__add_event_detail_image_key.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/63d6b5b5/storage/db/src/main/resources/db/migration/event/V031__add_event_detail_image_key.sql)
+
+[기존 정의 스냅샷 JSON](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/schema.json) · [이미지·버전 정보](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-23/manifest.json)
 
 `PK`는 기본 키, `FK`는 외래 키, `UQ`는 단일 컬럼 고유 키입니다. 복합 고유 키는 표 아래에 표시합니다. 기본값 `—`는 별도의 비NULL 기본값이 없다는 뜻입니다. `TINYINT(1)`은 MySQL의 BOOLEAN 저장 타입이며 참/거짓은 1/0입니다. 물리 ENUM 허용값은 API에서 새로 사용할 상태를 확정하는 의미가 아닙니다.
 
@@ -58,6 +60,7 @@
 | `title` | `VARCHAR(200)` | — | 불가 | — | 이벤트 제목 |
 | `description` | `TEXT` | — | 불가 | — | 상세 설명 |
 | `image_key` | `VARCHAR(500)` | — | 허용 | — | 이미지 저장소 경로 |
+| `detail_image_key` | `VARCHAR(500)` | — | 허용 | `NULL` | 이벤트 상세 설명 이미지의 S3 저장 키. 예: `events/uuid.png`. 썸네일·경품 이미지와 별도로 보관하며 URL 자체는 저장하지 않음 |
 | `event_type` | `ENUM` | — | 불가 | — | NO_TICKET=응모권 미사용 / TICKET=응모권 사용<br>물리 허용값: `NO_TICKET`, `TICKET` |
 | `weighting_enabled` | `TINYINT(1)` | — | 불가 | `0` | 추첨 가중치 적용 여부 |
 | `max_tickets_per_user` | `INT` | — | 허용 | — | 사용자별 이벤트 누적 상한 |
