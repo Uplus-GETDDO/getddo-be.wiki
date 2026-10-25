@@ -19,6 +19,7 @@
 - [배너 등록·순서·이미지·감사 흐름](Mentoring-Banner-Flows)
 - [추첨·결과 공개 상세 시퀀스](Mentoring-Drawing-Sequences)
 - [테스트 결과](Mentoring-Tests)
+- [정합성 보장과 검증](Consistency-Verification)
 
 **기술 글**
 
