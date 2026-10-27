@@ -1,6 +1,6 @@
 # 보상 정책 ERD
 
-정리: Codex · 갱신일: 2026-10-16 · 담당자 확인 전
+정리: Codex · 갱신일: 2026-10-27 · 담당자 확인 전
 
 [ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/full.png) · [ERDCloud](https://www.erdcloud.com/d/TD6HcLSupbKDD9Z2E)
 
@@ -10,7 +10,7 @@
 
 [![보상 정책 도메인 ERD](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/domains/reward.png)](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/domains/reward.png)
 
-제공된 ERDCloud PNG를 원본 해상도로 잘라낸 이미지입니다. 겹치는 영역의 인접 도메인 표만 가렸으며, 도메인 내 테이블·문구·관계선은 다시 그리지 않았습니다. 이미지를 누르면 원본 크기로 열립니다. 아래 컬럼·관계 표는 전체 Flyway 적용 결과 기준이며, 캡처가 실제 DB 정의를 대체하지 않습니다.
+제공된 ERDCloud PNG를 원본 해상도로 잘라낸 이미지입니다. 겹치는 영역의 인접 도메인 표만 가렸으며, 도메인 내 테이블·문구·관계선은 다시 그리지 않았습니다. 이미지를 누르면 원본 크기로 열립니다. 아래 컬럼·관계 표는 전체 Flyway 적용 결과 기준이며, 캡처는 과거 배치 자료이며 아래 후속 변경을 포함한 현재 DB 정의를 대체하지 않습니다.
 
 ## 테이블 목록
 
@@ -29,9 +29,15 @@
 
 다른 도메인에서 이 도메인을 참조하는 테이블: [`attendance_reward_claims`](ERD-attendance#attendance_reward_claims) · [`game_reward_claims`](ERD-game#game_reward_claims) · [`mission_reward_claims`](ERD-mission#mission_reward_claims) · [`mission_submissions`](ERD-mission#mission_submissions) · [`missions`](ERD-mission#missions).
 
+## 후속 마이그레이션 반영 — 2026-10-27
+
+- V029: `reward_policies.reward_ticket_type`에 `PLATINUM`을 추가합니다. 게임·미션의 무작위 등급 지급을 고정 등급 설정으로 해석하지 않습니다.
+
+[V029__add_platinum_ticket_grade.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/storage/db/src/main/resources/db/migration/ticket/V029__add_platinum_ticket_grade.sql)
+
 ## 컬럼 설명
 
-기준은 BE dev `88833cef`의 전체 Flyway 24개 적용 결과입니다. 기존 MySQL 메타데이터를 추출한 커밋 이후 마이그레이션 변경이 없음을 확인했습니다. 아래 SQL 링크는 해당 테이블의 최초 생성 위치이며, 후속 ALTER까지 적용한 최종 컬럼을 표에 적었습니다.
+기준은 BE dev `88833cef`의 전체 Flyway 24개 적용 결과입니다. 과거 MySQL 메타데이터에 후속 마이그레이션 변경을 아래와 같이 보완했습니다. 이번에는 DB 메타데이터를 다시 추출하지 않았습니다. 아래 SQL 링크는 해당 테이블의 최초 생성 위치이며, 후속 ALTER까지 적용한 최종 컬럼을 표에 적었습니다.
 
 관련 마이그레이션: [V002__create_reward_tables.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/reward/V002__create_reward_tables.sql)
 
@@ -54,7 +60,7 @@
 | `effective_until` | `DATETIME(6)` | — | 허용 | — | 정책 적용 종료 시각 UTC |
 | `created_at` | `DATETIME(6)` | — | 불가 | — | 생성 시각 UTC |
 | `open_guard` | `BINARY(16)` | — | 허용 | — | —<br>생성식: ``(case when ((`effective_until` is null) and (`reward_type` = _utf8mb4\'ATTENDANCE\')) then unhex(repeat(_utf8mb4\'00\',16)) when ((`effective_until` is null) and (`reward_type` = _utf8mb4\'GAME\')) then `game_id` else NULL end)`` (VIRTUAL GENERATED) |
-| `reward_ticket_type` | `ENUM` | — | 허용 | — | 보상 등급 설정의 역할은 보완 필요. 출석 BRONZE 고정, 게임·미션은 무작위 지급이므로 고정 결과로 해석하지 않음<br>물리 허용값: `GOLD`, `SILVER`, `BRONZE` |
+| `reward_ticket_type` | `ENUM` | — | 허용 | — | 보상 등급 설정의 역할은 보완 필요. 출석 BRONZE 고정, 게임·미션은 무작위 지급이므로 고정 결과로 해석하지 않음<br>물리 허용값: `PLATINUM`, `GOLD`, `SILVER`, `BRONZE` |
 
 고유 제약: (`reward_type`, `open_guard`) · (`game_id`, `effective_from`)
 

@@ -2,8 +2,8 @@
 
 - 담당자 / 범위: 전민규 / 해당 기능의 BE 구현과 연동 경계
 - 작성: Codex 보조, 사용자 요청에 따른 코드·명세 대조
-- 작성일 / 확인일: 2026-10-17 KST
-- 기준 코드: dev `6daa51196d24cce298d2824cdeae0ef883fa4408`; 배너 PR #110, 감사 문서 PR #104의 미병합 상태는 각 절에서 구분
+- 작성일: 2026-10-17 KST / 현행 설명 갱신: 2026-10-27 KST
+- 기준 코드: README·dev `c1da1bb7`. 날짜·커밋이 표시된 테스트 결과는 당시 실행 기록으로 보존
 - 검토 상태: 담당자 확인 전. 설명 게시·CI 성공·병합·실제 운영 완료를 구분한다.
 
 [멘토링 순서](Mentoring) · [기능별 요약](Mentoring-Features) · [알림](Mentoring-Notification-Flows) · [게임](Mentoring-Game-Flows) · [백오피스](Mentoring-Backoffice-Flows) · [배너](Mentoring-Banner-Flows)
@@ -16,11 +16,11 @@
 | --- | --- | --- |
 | 사용자 목록·상세 | dev에 제공, 조회 전용 | 전민규, 사용자·공통 문맥은 A 기반 재사용 |
 | 알림 작업·발송 이력·실패 복구 | dev에 제공 | 전민규, 원본 발생 사실은 각 업무 담당자가 전달 |
-| 배너 CRUD·순서 | PR #110에 구현, 확인 시 미병합 | 전민규, 이미지 기반 A·이벤트 상태 E·화면 FE 연동 |
+| 배너 CRUD·순서 | dev에 제공, PR #110은 2026-10-17 병합 | 전민규, 이미지 기반 A·이벤트 상태 E·화면 FE 연동 |
 | 공통 감사 기록 | 내부 기록 유지 | A 저장 기반, 각 업무의 기록 시점·내용은 소비 담당자 |
 | 공통 감사 검색·목록·상세 AU01/AU02 | 이번 버전 제외 | 전용 조회 API·화면을 새로 구현하지 않음 |
 | 응모권 운영 조회 | D의 업무 API 사용 | C가 지급·차감·반환을 복제하지 않음 |
-| 추첨·명단 검토·결과 공개 | B의 업무 API 사용 | 현재 GD-199의 단일 발표 연결은 별도 PR |
+| 추첨·명단 검토·결과 공개 | B의 업무 API 사용 | GD-199 단일 발표 요청 제공, PR #108 병합 완료 |
 | 이벤트 운영·취소 | E의 업무 API 사용 | D 반환·C 알림·공통 감사와 연결 |
 | 관리자 게임·보상 정책 운영 | 상세 구현·담당 계약 선결 | 초안 경로가 있다는 이유로 완료 처리하지 않음 |
 
@@ -121,13 +121,13 @@ sequenceDiagram
 - [NotificationAdminIntegrationTest.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/storage/db/src/integrationTest/java/com/getddo/db/notification/NotificationAdminIntegrationTest.java): 최종 실패 복구·감사·상태 경쟁.
 - [AdminNotificationControllerTest.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/api/src/test/java/com/getddo/api/notification/controller/AdminNotificationControllerTest.java): 관리자 요청·봉투·입력 해석.
 
-이 페이지에서는 새 테스트·브라우저·서버를 실행하지 않았다. 위 테스트 소스와 코드 경계를 확인했으며, 기존 [테스트 결과](Mentoring-Tests)의 2,204개 수치를 현재 브랜치의 최신 합계로 바꾸지 않는다. 실제 FE 연결·배포, 관리자 게임과 보상 정책 운영의 상세 계약은 후속이다. 감사 조회 제외 PR #104는 확인 시 미병합이며 정책의 제외와 문서 반영 진행 상태를 구분한다.
+이 페이지에서는 새 테스트·브라우저·서버를 실행하지 않았다. 위 테스트 소스와 코드 경계를 확인했으며, 기존 [테스트 결과](Mentoring-Tests)의 2,204개 수치를 현재 브랜치의 최신 합계로 바꾸지 않는다. 실제 FE 연결·배포, 관리자 게임과 보상 정책 운영의 상세 계약은 후속이다. 감사 조회 제외 PR #104는 2026-10-17 병합됐다. 공통 감사 조회는 제외하고 내부 업무 감사 기록은 유지한다.
 
 ## 관련 자료
 
-- [CurrentUserArgumentResolver.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/api/src/main/java/com/getddo/api/common/context/CurrentUserArgumentResolver.java)
-- [AdminUserQueryService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/user/service/AdminUserQueryService.java)
-- [AdminUserQueryRepositoryImpl.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/storage/db/src/main/java/com/getddo/db/user/repository/AdminUserQueryRepositoryImpl.java)
-- [AdminUserResponse.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/api/src/main/java/com/getddo/api/user/dto/response/AdminUserResponse.java)
-- [NotificationAdminService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/notification/service/NotificationAdminService.java)
-- [관리자 사용자 조회 API](https://github.com/Uplus-GETDDO/getddo-spec/blob/bda7722f34474448a30f21d18dda2e1bc39d328a/05-api/user.md) · [감사 기록 유지·조회 제외](https://github.com/Uplus-GETDDO/getddo-spec/blob/bda7722f34474448a30f21d18dda2e1bc39d328a/05-api/audit.md) · [구현·제외 범위](https://github.com/Uplus-GETDDO/getddo-spec/blob/bda7722f34474448a30f21d18dda2e1bc39d328a/00-requirements/scope.md)
+- [CurrentUserArgumentResolver.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/api/src/main/java/com/getddo/api/common/context/CurrentUserArgumentResolver.java)
+- [AdminUserQueryService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/user/service/AdminUserQueryService.java)
+- [AdminUserQueryRepositoryImpl.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/storage/db/src/main/java/com/getddo/db/user/repository/AdminUserQueryRepositoryImpl.java)
+- [AdminUserResponse.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/api/src/main/java/com/getddo/api/user/dto/response/AdminUserResponse.java)
+- [NotificationAdminService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/notification/service/NotificationAdminService.java)
+- [관리자 사용자 조회 API](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/05-api/user.md) · [감사 기록 유지·조회 제외](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/05-api/audit.md) · [구현·제외 범위](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/00-requirements/scope.md)

@@ -1,7 +1,7 @@
 # GETDDO 멘토링 안내
 
 - 작성: Codex / 박지훈 검토용
-- 기준: 2026-10-16 KST, dev `15f2d95c`
+- 기준: 2026-10-27 KST, README·dev `c1da1bb7`
 - 관련 작업: [GD-212](https://ureca4.atlassian.net/browse/GD-212)
 - 검토 상태: 담당자 확인 전. 게시 여부와 기능 완료 여부는 구분한다.
 
@@ -24,7 +24,7 @@
 - [백오피스 조회·권한·운영 경계](Mentoring-Backoffice-Flows)
 - [배너 등록·순서·이미지·감사 흐름](Mentoring-Banner-Flows)
 
-2026-10-17 코드와 PR 상태로 보완했다. 각 문서에 dev·미병합 PR 기준과 검증 한계를 별도로 표시한다. 기존 발표 자료 전체의 기준 커밋을 일괄 변경한 것은 아니다.
+최신 README를 기준으로 기능·아키텍처 설명을 맞췄다. 날짜·커밋이 명시된 과거 테스트 결과는 당시 실행 기록으로 보존하고, 최신 정합성 시험은 [정합성 검증](Consistency-Verification)에서 확인한다.
 
 ## 프로젝트 소개
 
@@ -35,18 +35,18 @@ flowchart LR
     Activity["출석·미션·게임 활동"] --> Claim["서버 검증·보상 청구"]
     Claim --> Ticket["응모권 지급·이력"]
     Ticket --> Entry["이벤트 응모·차감"]
-    Entry --> Draw["마감 후 추첨·결과 확정"]
+    Entry --> Draw["마감 +1분부터 자동 추첨·결과 확정"]
     Draw --> Publication["관리자 확인·수동 공개 정책"]
     Publication --> Result["공개 명단·내 결과 조회"]
 ```
 
-위 그림은 서비스 목표 흐름이다. 게임 결과 제출·보상 연결과 최초 수동 공개 연결 등 기준 dev에 아직 없는 작업은 [기능별 구현 범위](Mentoring-Features#remaining)에서 구분한다. 로그인 없이 준비한 가상 사용자를 선택하며, 문자·이메일·외부 푸시는 실제 발송 대신 모의 처리한다.
+위 그림은 현재 README의 서비스 흐름이다. 네 게임의 결과·보상 연결과 관리자 단일 발표 요청을 제공한다. [기능별 구현 범위](Feature-Implementation-Overview)에서 상세를 확인한다. 로그인 없이 준비한 가상 사용자를 선택하며, 문자·이메일·외부 푸시는 실제 발송 대신 모의 처리한다.
 
 ## ERD 자료
 
-2026-10-16에 제공된 **ERDCloud 내보내기 원본 PNG(8030×4692)**로 전체·도메인별 이미지를 갱신했다. 컬럼·관계 표는 dev `88833cef`의 전체 Flyway 적용 결과를 기준으로 45개 테이블·397개 컬럼·96개 FK 제약을 정리했다. 이미지가 물리 정의를 대체하지 않으며 실제 스키마는 [V026 응모 거절 확장](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/event/V026__add_entry_rejection_columns.sql) 등을 포함한 전체 Flyway가 기준이다. DBML의 후속 변경 누락은 그대로 옮기지 않았다. 이전 2026-10-02 이미지 파일은 이력 자료로 보존했다.
+README의 전체 ERD 이미지와 11개 도메인·46개 테이블 구성을 따른다. 과거 MySQL 메타데이터의 397개 컬럼·96개 FK 집계는 최신 전체 스키마 집계로 사용하지 않는다. 실제 정의는 최신 Flyway이며, 각 도메인 페이지에 후속 마이그레이션의 컬럼·관계·인덱스 변경을 표시한다.
 
-[전체 ERD와 도메인별 이미지](ERD) · [원격 DBML](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/docs/03-database/schema.dbml) · [Flyway 목록](https://github.com/Uplus-GETDDO/getddo-be/tree/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/storage/db/src/main/resources/db/migration) · [ERDCloud](https://www.erdcloud.com/d/TD6HcLSupbKDD9Z2E)
+[전체 ERD와 도메인별 설명](ERD) · [Flyway 목록](https://github.com/Uplus-GETDDO/getddo-be/tree/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/storage/db/src/main/resources/db/migration)
 
 ## 멘토링에서 확인할 부분
 
@@ -58,4 +58,4 @@ flowchart LR
 
 ## 범위 기준
 
-현재 코드의 설명과 공용 정책을 구분한다. [공용 구현 범위](https://github.com/Uplus-GETDDO/getddo-spec/blob/8666b4e/00-requirements/scope.md)·[이벤트 규칙](https://github.com/Uplus-GETDDO/getddo-spec/blob/8666b4e/02-domain/event.md)·[추첨 규칙](https://github.com/Uplus-GETDDO/getddo-spec/blob/8666b4e/02-domain/drawing.md)이 정책의 원본이며, 이 Wiki가 새 업무 규칙을 정하지 않는다. 업무별 상세 구현 문서의 검토 상태와 미구현 연결도 함께 확인한다.
+현재 코드의 설명과 공용 정책을 구분한다. [공용 구현 범위](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/00-requirements/scope.md)·[이벤트 규칙](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/02-domain/event.md)·[추첨 규칙](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/02-domain/drawing.md)이 정책의 원본이며, 이 Wiki가 새 업무 규칙을 정하지 않는다. 업무별 상세 문서의 검토 상태와 실제 실행 검증 범위도 함께 확인한다.

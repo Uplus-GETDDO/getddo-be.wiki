@@ -2,8 +2,8 @@
 
 - 담당자 / 범위: 전민규 / 해당 기능의 BE 구현과 연동 경계
 - 작성: Codex 보조, 사용자 요청에 따른 코드·명세 대조
-- 작성일 / 확인일: 2026-10-17 KST
-- 기준 코드: [PR #110](https://github.com/Uplus-GETDDO/getddo-be/pull/110) `b1b223a8715fee4e9127971a0f14d291c24c9419`. 확인 시 미병합이며 dev의 기존 URL 테이블과 구분
+- 작성일: 2026-10-17 KST / 현행 설명 갱신: 2026-10-27 KST
+- 기준 코드: README·dev `c1da1bb7`. 날짜·커밋이 표시된 테스트 결과는 당시 실행 기록으로 보존
 - 검토 상태: 담당자 확인 전. 설명 게시·CI 성공·병합·실제 운영 완료를 구분한다.
 
 [멘토링 순서](Mentoring) · [기능별 요약](Mentoring-Features) · [알림](Mentoring-Notification-Flows) · [게임](Mentoring-Game-Flows) · [백오피스](Mentoring-Backoffice-Flows) · [배너](Mentoring-Banner-Flows)
@@ -97,7 +97,7 @@ flowchart LR
 
 | 선택 | 이유 | 감수한 조건 |
 | --- | --- | --- |
-| 기존 이벤트 상태 조회·잠금 재사용 | 취소 이벤트에 신규 연결되는 경합을 줄임 | 현재 등록·수정의 이벤트→카탈로그 잠금 순서 개선은 후속 |
+| 기존 이벤트 상태 조회·잠금 재사용 | 취소 이벤트에 신규 연결되는 경합을 줄임 | 등록·수정은 이벤트 → 카탈로그 순서로 잠금, 삭제·순서 변경은 카탈로그 잠금 |
 | 카탈로그 제어 행 | 빈 목록의 동시 첫 등록도 같은 잠금을 잡음 | 배너 쓰기를 직렬화하며 부하 성능은 별도 검증 |
 | 변경 순서 행만 동일 ID 재삽입 | 기존 CHECK·UNIQUE와 생성 시각 보존 | 외부 FK·삭제 트리거 추가 시 저장 전략 재검토 |
 | 기존 URL 행 보존 | 운영 데이터 유무를 모른 채 삭제·임의 연결하지 않음 | 미연결 행은 관리자에게만 노출하고 실제 DB 이전 확인 필요 |
@@ -112,7 +112,7 @@ flowchart LR
 | ID 배열이 같다는 이유로 순서4→1 정리의 감사 기록 누락 | 실제 전후 스냅샷으로 변경 여부 비교 |
 | 동일 순서 요청에도 불필요한 기록이 생길 수 있음 | 값이 바뀌지 않은 비어 있지 않은 목록의 감사 생략 회귀 테스트 |
 
-현재 이벤트 잠금과 카탈로그·재삽입의 FK 잠금 경합 가능성은 정적 리뷰에서 확인했다. 사용자는 잠금 개선을 이번 PR의 추가 변경에서 제외하고 후속 검토로 남기도록 선택했다. 이 문서나 CI 성공을 교착 가능성 해결의 근거로 쓰지 않는다.
+초기 리뷰에서 이벤트·카탈로그·재삽입의 잠금 경합을 검토했다. 현재 등록·수정은 이벤트 → 카탈로그 순서로 잠가 순서를 통일한다. 모든 종류의 교착이 없다는 보장이나 실제 부하 성능 검증으로 확대하지 않는다.
 
 ## 검증 근거와 한계
 
@@ -123,14 +123,14 @@ PR #110의 최신 리뷰 반영 head b1b223a8에서 GitHub Actions 빌드·테�
 - [BannerApiIntegrationTest.java](https://github.com/Uplus-GETDDO/getddo-be/blob/b1b223a8715fee4e9127971a0f14d291c24c9419/api/src/integrationTest/java/com/getddo/api/banner/BannerApiIntegrationTest.java): 실제 API·MySQL CRUD·순서 교환·동시 등록·감사 실패 롤백.
 - [BannerMigrationIntegrationTest.java](https://github.com/Uplus-GETDDO/getddo-be/blob/b1b223a8715fee4e9127971a0f14d291c24c9419/storage/db/src/integrationTest/java/com/getddo/db/banner/BannerMigrationIntegrationTest.java): 이전 마이그레이션에서 V028로의 데이터 보존.
 
-공유·운영 DB의 이전 데이터, 실제 이미지 업로드·CDN·FE 연결·부하 성능은 별도 확인이다. PR은 확인 시 미병합이므로 dev의 기존 ERD에 새 `event_id`·카탈로그 테이블이 아직 없다는 점을 구분한다. 기존 ERD 캡처를 PR 완료 후 DB에 적용됐다는 이미지로 교체하지 않는다.
+공유·운영 DB의 이전 데이터, 실제 이미지 업로드·CDN·FE 연결·부하 성능은 별도 확인이다. PR #110은 2026-10-17 병합됐고 현재 V028에는 `banners.event_id`·카탈로그 잠금 테이블이 포함돼 있다. [이벤트·배너 ERD](ERD-event)의 현재 설명과 과거 캡처를 구분한다.
 
 ## 관련 자료
 
-- [BannerService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/b1b223a8715fee4e9127971a0f14d291c24c9419/core/src/main/java/com/getddo/core/banner/service/BannerService.java)
-- [BannerOrder.java](https://github.com/Uplus-GETDDO/getddo-be/blob/b1b223a8715fee4e9127971a0f14d291c24c9419/core/src/main/java/com/getddo/core/banner/domain/BannerOrder.java)
-- [BannerRepositoryImpl.java](https://github.com/Uplus-GETDDO/getddo-be/blob/b1b223a8715fee4e9127971a0f14d291c24c9419/storage/db/src/main/java/com/getddo/db/banner/repository/BannerRepositoryImpl.java)
-- [BannerImageUrls.java](https://github.com/Uplus-GETDDO/getddo-be/blob/b1b223a8715fee4e9127971a0f14d291c24c9419/api/src/main/java/com/getddo/api/banner/config/BannerImageUrls.java)
-- [0008-banner-catalog-order-storage.md](https://github.com/Uplus-GETDDO/getddo-be/blob/b1b223a8715fee4e9127971a0f14d291c24c9419/docs/04-decisions/0008-banner-catalog-order-storage.md)
-- [banners.md](https://github.com/Uplus-GETDDO/getddo-be/blob/b1b223a8715fee4e9127971a0f14d291c24c9419/docs/02-api/banners.md)
-- [배너 API와 이전 행 예외](https://github.com/Uplus-GETDDO/getddo-spec/blob/bda7722f34474448a30f21d18dda2e1bc39d328a/05-api/banner.md) · [배너 규칙](https://github.com/Uplus-GETDDO/getddo-spec/blob/bda7722f34474448a30f21d18dda2e1bc39d328a/02-domain/banner.md)
+- [BannerService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/banner/service/BannerService.java)
+- [BannerOrder.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/banner/domain/BannerOrder.java)
+- [BannerRepositoryImpl.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/storage/db/src/main/java/com/getddo/db/banner/repository/BannerRepositoryImpl.java)
+- [BannerImageUrls.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/api/src/main/java/com/getddo/api/banner/config/BannerImageUrls.java)
+- [0008-banner-catalog-order-storage.md](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/docs/04-decisions/0008-banner-catalog-order-storage.md)
+- [banners.md](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/docs/02-api/banners.md)
+- [배너 API와 이전 행 예외](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/05-api/banner.md) · [배너 규칙](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/02-domain/banner.md)

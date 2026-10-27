@@ -2,8 +2,8 @@
 
 - 담당자 / 범위: 전민규 / 해당 기능의 BE 구현과 연동 경계
 - 작성: Codex 보조, 사용자 요청에 따른 코드·명세 대조
-- 작성일 / 확인일: 2026-10-17 KST
-- 기준 코드: 공통 게임 dev `6daa51196d24cce298d2824cdeae0ef883fa4408`, 타꼬런 [PR #113](https://github.com/Uplus-GETDDO/getddo-be/pull/113) `e49f9c588c655818740a2da6e1a10bc9d26509d7` (확인 시 미병합)
+- 작성일: 2026-10-17 KST / 현행 설명 갱신: 2026-10-27 KST
+- 기준 코드: README·dev `c1da1bb7`. 날짜·커밋이 표시된 테스트 결과는 당시 실행 기록으로 보존
 - 검토 상태: 담당자 확인 전. 설명 게시·CI 성공·병합·실제 운영 완료를 구분한다.
 
 [멘토링 순서](Mentoring) · [기능별 요약](Mentoring-Features) · [알림](Mentoring-Notification-Flows) · [게임](Mentoring-Game-Flows) · [백오피스](Mentoring-Backoffice-Flows) · [배너](Mentoring-Banner-Flows)
@@ -20,7 +20,7 @@
 | G04 `PUT /games/{gameId}/plays/{playId}/result` | 종료 입력 제출 | 최초 결과·유효 통계·보상 확정 |
 | G05 `GET /games/{gameId}/statistics/me` | 본인 통계·오늘 보상 여부 | 조회로 통계 행·보상을 만들지 않음 |
 
-경로의 `/api/v1`은 생략했다. 색깔 게임 결과·통계·보상 연결은 현재 dev에 있고, 타꼬런은 PR #113에서 확장한다. 관리자 게임 AG01~03은 공개 게임 API와 별개이며 운영 계약 선결 작업이다.
+경로의 `/api/v1`은 생략했다. 색깔·타꼬런·타이밍·주문 네 게임이 같은 시작·결과·통계·보상 흐름을 사용한다. 타꼬런 PR #113은 2026-10-17 병합됐다. 관리자 게임 AG01~03은 공개 게임 API와 별개이며 운영 계약 선결 작업이다.
 
 ## 처리 흐름
 
@@ -50,6 +50,8 @@ sequenceDiagram
 | --- | --- | --- | ---: |
 | 글자색깔 맞추기 | 순서·답·문제별 풀이 시간 | 저장한 생성 버전·seed와 규칙으로 답변 검증 | 50 |
 | 타꼬런 | `endTick`, `inputs[].tick/type` | 120Hz·xorshift32로 점프·장애물·충돌 재현 | 400 |
+| 타꼬 타이밍 | 종료까지의 타이밍 입력 | 저장 규칙·생성 seed로 성공·퍼펙트·첫 실패 종료 판정 | 50 |
+| 타꼬 주문 | 종료까지의 주문 입력 | 저장 규칙·seed로 주문 정답·점수·세 번째 실패 종료 판정 | 18 |
 
 타꼬런은 `TAKKO_RUN`, `takko-run-v1`, `takko-run-generator-v1`을 사용한다. 한 tick은 정확히 1/120초이고 G03의 `tickMs`도 `1000/120` 값이다. 반올림한 8.333ms를 반복해서 계산하지 않는다.
 
@@ -108,7 +110,7 @@ sequenceDiagram
 | 실제 다른 요청이 그 플레이를 처리 중 | 202 PROCESSING, 점수·보상 미확정 |
 | 입력 필드 형식 오류 | 400, 결과를 INVALID로 저장하지 않음 |
 | 형식은 맞지만 규칙·시작·종료가 맞지 않음 | 200 INVALID, 점수·통계·보상 제외 |
-| 본문 1MiB 또는 입력 10,000개 초과 | 413, 결과 미확정 |
+| 본문 또는 게임별 입력 상한 초과 | 계약에 따라 413, 결과 미확정. 각 게임의 상한을 구분 |
 | 결과 제출 한도 초과 | 429와 Retry-After, 저장 처리 전 제한 |
 | 타인·없는 판·토큰 불일치 | 404로 숨김 |
 
@@ -116,7 +118,7 @@ sequenceDiagram
 
 ## 설계 선택
 
-- 공통 시작·결과 Controller를 재사용한다. 게임별 차이는 시작 처리기와 판정기에 둬 타꼬런용 결과·통계·지급 코드를 중복 구현하지 않는다.
+- 공통 시작·결과 Controller를 재사용한다. 게임별 차이는 시작 처리기와 판정기에 둬 각 게임의 결과·통계·지급 코드를 중복 구현하지 않는다.
 - 점수는 서버가 확정한다. 입력 재현은 입력으로 가능한 결과를 확인하는 방식이며 실제 사람이 플레이했다는 증명은 아니다.
 - `playId`와 정규화한 입력 해시를 쓴다. JSON 키 순서·공백은 같은 입력으로 보고 같은 tick의 입력 배열 순서는 다른 기록으로 구분한다.
 - 게임별 보상 기준과 사유는 지원 버전을 명시한다. 미지원 게임에 색깔 게임의 50점 기준을 자동 적용하지 않는다.
@@ -140,14 +142,14 @@ sequenceDiagram
 - [TakkoRunValidatorTest.java](https://github.com/Uplus-GETDDO/getddo-be/blob/e49f9c588c655818740a2da6e1a10bc9d26509d7/core/src/test/java/com/getddo/core/game/service/TakkoRunValidatorTest.java): 종료 번호·시간 상한·입력 시간선·저장 규칙.
 - [TakkoRunResponseTest.java](https://github.com/Uplus-GETDDO/getddo-be/blob/e49f9c588c655818740a2da6e1a10bc9d26509d7/api/src/test/java/com/getddo/api/game/dto/response/TakkoRunResponseTest.java): 정확한 tickMs와 색깔 게임 응답 호환.
 
-실제 FE는 고정 step·seed·입력 기록·G03/G04/G05를 연결해야 한다. 통합 테스트의 보상 입력 생성은 Java 재생기를 이용하므로 독립적인 FE/Java 교차 검증을 대신하지 않는다. 실제 개발 DB의 게임 설정과 유효한 GAME 보상 정책, FE 연동·배포는 별도 확인이다. 보상 정책 누락은 보상 대상 결과·통계 저장까지 롤백시킬 수 있다. 서버 실제 경과시간과 활성시간 대조는 합의대로 후속이다. 타이밍·주문 등 다른 게임의 정책을 이 문서로 확정하지 않는다.
+이 절의 수치와 링크는 2026-10-17 타꼬런 시험 기록이다. 현재 네 게임의 구현 여부와 이 과거 실행 범위를 구분한다. FE/BE의 고정 step·seed·입력 기록·G03/G04/G05 연동은 게임별 실행 근거로 확인한다. 통합 테스트의 보상 입력 생성은 Java 재생기를 이용하므로 독립적인 FE/Java 교차 검증을 대신하지 않는다. 실제 개발 DB의 게임 설정과 유효한 GAME 보상 정책, FE 연동·배포는 별도 확인이다. 보상 정책 누락은 보상 대상 결과·통계 저장까지 롤백시킬 수 있다. 서버 실제 경과시간과 활성시간 대조는 합의대로 후속이다. 타이밍·주문의 채택 계약은 [타이밍](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/05-api/game-takko-timing-draft.md)·[주문](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/05-api/game-takko-order-draft.md)을 따르며 각 게임의 시작 처리기·검증기가 현재 dev에 있다.
 
 ## 관련 자료
 
-- [GamePlayStartService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/e49f9c588c655818740a2da6e1a10bc9d26509d7/core/src/main/java/com/getddo/core/game/service/GamePlayStartService.java)
-- [GamePlayResultService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/e49f9c588c655818740a2da6e1a10bc9d26509d7/core/src/main/java/com/getddo/core/game/service/GamePlayResultService.java)
-- [GamePlayResultRecorder.java](https://github.com/Uplus-GETDDO/getddo-be/blob/e49f9c588c655818740a2da6e1a10bc9d26509d7/core/src/main/java/com/getddo/core/game/service/GamePlayResultRecorder.java)
-- [TakkoRunReplay.java](https://github.com/Uplus-GETDDO/getddo-be/blob/e49f9c588c655818740a2da6e1a10bc9d26509d7/core/src/main/java/com/getddo/core/game/domain/TakkoRunReplay.java)
-- [GameStatisticsService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/e49f9c588c655818740a2da6e1a10bc9d26509d7/core/src/main/java/com/getddo/core/game/service/GameStatisticsService.java)
-- [game-takko-run.md](https://github.com/Uplus-GETDDO/getddo-be/blob/e49f9c588c655818740a2da6e1a10bc9d26509d7/docs/02-api/game-takko-run.md)
-- [타꼬런 채택 계약](https://github.com/Uplus-GETDDO/getddo-spec/blob/bda7722f34474448a30f21d18dda2e1bc39d328a/05-api/game-takko-run-draft.md) · [공통 게임 API](https://github.com/Uplus-GETDDO/getddo-spec/blob/bda7722f34474448a30f21d18dda2e1bc39d328a/05-api/game.md)
+- [GamePlayStartService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/game/service/GamePlayStartService.java)
+- [GamePlayResultService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/game/service/GamePlayResultService.java)
+- [GamePlayResultRecorder.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/game/service/GamePlayResultRecorder.java)
+- [TakkoRunReplay.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/game/domain/TakkoRunReplay.java)
+- [GameStatisticsService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/game/service/GameStatisticsService.java)
+- [game-takko-run.md](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/docs/02-api/game-takko-run.md)
+- [타꼬런 채택 계약](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/05-api/game-takko-run-draft.md) · [공통 게임 API](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/05-api/game.md)

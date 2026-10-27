@@ -2,8 +2,8 @@
 
 - 담당자 / 범위: 전민규 / 해당 기능의 BE 구현과 연동 경계
 - 작성: Codex 보조, 사용자 요청에 따른 코드·명세 대조
-- 작성일 / 확인일: 2026-10-17 KST
-- 기준 코드: dev `6daa51196d24cce298d2824cdeae0ef883fa4408`
+- 작성일: 2026-10-17 KST / 현행 설명 갱신: 2026-10-27 KST
+- 기준 코드: README·dev `c1da1bb7`. 날짜·커밋이 표시된 테스트 결과는 당시 실행 기록으로 보존
 - 검토 상태: 담당자 확인 전. 설명 게시·CI 성공·병합·실제 운영 완료를 구분한다.
 
 [멘토링 순서](Mentoring) · [기능별 요약](Mentoring-Features) · [알림](Mentoring-Notification-Flows) · [게임](Mentoring-Game-Flows) · [백오피스](Mentoring-Backoffice-Flows) · [배너](Mentoring-Banner-Flows)
@@ -38,7 +38,7 @@
 
 시작 대상 선정은 `users.membership`을 DB에서 비교한다. 반면 이미 받은 알림의 조회·읽음은 멤버십 자격을 요구하지 않는다. 공통 사용자 문맥은 DB 사용자·역할을 확인하고, 선택 멤버십 헤더를 보내면 DB 값과 비교한다. `membershipRequired=false`가 모든 사용자 확인을 생략한다는 뜻은 아니다.
 
-최초 수동 공개 전체 연결은 B의 GD-199 작업과 구분한다. 알림 쪽에는 실제 공개된 버전으로 작업을 등록하는 연결이 있다. 마감 5분 뒤 자동 추첨한다는 사실만으로 알림을 생성하지 않는다.
+GD-199의 관리자 단일 발표 요청과 실제 공개 버전의 알림 작업 등록이 연결돼 있다. 확인 기록·최초 공개는 발표 요청에서 함께 처리하며 사용자별 알림 생성·모의 발송은 워커가 이어서 처리한다. 마감 1분 뒤 자동 추첨한다는 사실만으로 알림을 생성하지 않는다.
 
 ### ② 업무 변경과 알림 작업 등록
 
@@ -130,11 +130,11 @@ FE의 `/events/{id}/results` 호환 경로, 실제 개발 DB·배포, 많은 수
 
 ## 관련 자료
 
-- [NotificationJobService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/notification/service/NotificationJobService.java)
-- [NotificationAdminService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/notification/service/NotificationAdminService.java)
-- [NotificationJobRepositoryImpl.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/storage/db/src/main/java/com/getddo/db/notification/repository/NotificationJobRepositoryImpl.java)
-- [NotificationJpaRepository.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/storage/db/src/main/java/com/getddo/db/notification/repository/NotificationJpaRepository.java)
-- [EventStartNotificationRepositoryImpl.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/storage/db/src/main/java/com/getddo/db/notification/repository/EventStartNotificationRepositoryImpl.java)
-- [DrawPublicationNotificationService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/drawing/service/DrawPublicationNotificationService.java)
-- [notification-worker.md](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/docs/06-runbook/notification-worker.md)
-- [알림 API](https://github.com/Uplus-GETDDO/getddo-spec/blob/bda7722f34474448a30f21d18dda2e1bc39d328a/05-api/notification.md) · [실제 결과 공개 기준](https://github.com/Uplus-GETDDO/getddo-spec/blob/bda7722f34474448a30f21d18dda2e1bc39d328a/02-domain/drawing.md)
+- [NotificationJobService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/notification/service/NotificationJobService.java)
+- [NotificationAdminService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/notification/service/NotificationAdminService.java)
+- [NotificationJobRepositoryImpl.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/storage/db/src/main/java/com/getddo/db/notification/repository/NotificationJobRepositoryImpl.java)
+- [NotificationJpaRepository.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/storage/db/src/main/java/com/getddo/db/notification/repository/NotificationJpaRepository.java)
+- [EventStartNotificationRepositoryImpl.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/storage/db/src/main/java/com/getddo/db/notification/repository/EventStartNotificationRepositoryImpl.java)
+- [DrawPublicationNotificationService.java](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/drawing/service/DrawPublicationNotificationService.java)
+- [notification-worker.md](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/docs/06-runbook/notification-worker.md)
+- [알림 API](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/05-api/notification.md) · [실제 결과 공개 기준](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/02-domain/drawing.md)

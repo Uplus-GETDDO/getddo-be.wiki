@@ -7,6 +7,10 @@
 
 [멘토링 순서](Mentoring) · [아키텍처](Mentoring-Architecture) · [기능별 설명](Mentoring-Features)
 
+## 현재 구현과 과거 시험의 구분 — 2026-10-27
+
+이 페이지의 2,204개 테스트와 후속 PR별 수치는 해당 날짜·커밋의 실행 기록이다. 아래 당시의 미병합·미검증 설명을 현재 구현 상태로 읽지 않는다. PR #104·#108·#110·#113은 2026-10-17 병합됐으며, 현재 기능은 [README](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/README.md)·[구현 요약](Feature-Implementation-Overview)을 따른다. 최신 스테이징 시험은 [정합성 검증](Consistency-Verification), 운영 배포·장애 전환은 [인프라 검증 기록](https://github.com/Uplus-GETDDO/getddo-infra#실제-테스트-결과)에서 별도로 확인한다. 이번 문서 갱신 중 새 테스트를 실행하거나 기존 합계를 다시 계산하지 않았다.
+
 ## 실행 조건과 명령
 
 Windows PowerShell, JDK 21, Gradle Wrapper 9.7.1, Spring Boot 4.1.1과 Testcontainers MySQL 8.4로 실행했다. 테스트 자원 제한 init script로 Gradle worker를 1개로 제한하고 병렬 실행을 끈 로컬 실행이다. 기존 개발 MySQL의 데이터는 테스트 대상으로 사용하지 않았다. 이 결과는 로컬 실행이며 원격 CI 성공을 대신하지 않는다.

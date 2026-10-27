@@ -1,6 +1,6 @@
 # 사용자 ERD
 
-정리: Codex · 갱신일: 2026-10-16 · 담당자 확인 전
+정리: Codex · 갱신일: 2026-10-27 · 담당자 확인 전
 
 [ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/full.png) · [ERDCloud](https://www.erdcloud.com/d/TD6HcLSupbKDD9Z2E)
 
@@ -10,7 +10,7 @@
 
 [![사용자 도메인 ERD](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/domains/user.png)](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/domains/user.png)
 
-제공된 ERDCloud PNG를 원본 해상도로 잘라낸 이미지입니다. 겹치는 영역의 인접 도메인 표만 가렸으며, 도메인 내 테이블·문구·관계선은 다시 그리지 않았습니다. 이미지를 누르면 원본 크기로 열립니다. 아래 컬럼·관계 표는 전체 Flyway 적용 결과 기준이며, 캡처가 실제 DB 정의를 대체하지 않습니다.
+제공된 ERDCloud PNG를 원본 해상도로 잘라낸 이미지입니다. 겹치는 영역의 인접 도메인 표만 가렸으며, 도메인 내 테이블·문구·관계선은 다시 그리지 않았습니다. 이미지를 누르면 원본 크기로 열립니다. 아래 컬럼·관계 표는 전체 Flyway 적용 결과 기준이며, 캡처는 과거 배치 자료이며 아래 후속 변경을 포함한 현재 DB 정의를 대체하지 않습니다.
 
 ## 테이블 목록
 
@@ -26,9 +26,15 @@
 
 다른 도메인에서 이 도메인을 참조하는 테이블: [`abuse_cases`](ERD-abuse#abuse_cases) · [`attendance_reward_claims`](ERD-attendance#attendance_reward_claims) · [`attendance_streak_policy_sets`](ERD-attendance#attendance_streak_policy_sets) · [`attendance_streaks`](ERD-attendance#attendance_streaks) · [`attendances`](ERD-attendance#attendances) · [`audit_logs`](ERD-audit#audit_logs) · [`award_cancellations`](ERD-drawing#award_cancellations) · [`draw_checks`](ERD-drawing#draw_checks) · [`draw_publications`](ERD-drawing#draw_publications) · [`draw_result_confirmations`](ERD-drawing#draw_result_confirmations) · [`event_entries`](ERD-event#event_entries) · [`event_participants`](ERD-event#event_participants) · [`game_plays`](ERD-game#game_plays) · [`game_reward_claims`](ERD-game#game_reward_claims) · [`mission_reward_claims`](ERD-mission#mission_reward_claims) · [`mission_submissions`](ERD-mission#mission_submissions) · [`missions`](ERD-mission#missions) · [`notifications`](ERD-notification#notifications) · [`quiz_question_progress`](ERD-mission#quiz_question_progress) · [`reward_policies`](ERD-reward#reward_policies) · [`tickets`](ERD-ticket#tickets) · [`user_game_stats`](ERD-game#user_game_stats).
 
+## 후속 마이그레이션 반영 — 2026-10-27
+
+- V035: `ix_users_created_id(created_at DESC,id DESC)`와 `ix_users_role_status(role,status)`를 추가합니다. 컬럼은 기존 정의를 유지합니다.
+
+[V035__add_admin_user_query_indexes.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/storage/db/src/main/resources/db/migration/user/V035__add_admin_user_query_indexes.sql)
+
 ## 컬럼 설명
 
-기준은 BE dev `88833cef`의 전체 Flyway 24개 적용 결과입니다. 기존 MySQL 메타데이터를 추출한 커밋 이후 마이그레이션 변경이 없음을 확인했습니다. 아래 SQL 링크는 해당 테이블의 최초 생성 위치이며, 후속 ALTER까지 적용한 최종 컬럼을 표에 적었습니다.
+기준은 BE dev `88833cef`의 전체 Flyway 24개 적용 결과입니다. 과거 MySQL 메타데이터에 후속 마이그레이션 변경을 아래와 같이 보완했습니다. 이번에는 DB 메타데이터를 다시 추출하지 않았습니다. 아래 SQL 링크는 해당 테이블의 최초 생성 위치이며, 후속 ALTER까지 적용한 최종 컬럼을 표에 적었습니다.
 
 관련 마이그레이션: [V001__create_user_tables.sql](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/user/V001__create_user_tables.sql)
 

@@ -5,17 +5,17 @@
 - 작성일: 2026-10-16
 - 관련 작업: [README 멘토링 구성 PR #109](https://github.com/Uplus-GETDDO/getddo-be/pull/109)
 - 이동 원본: [README 기준 커밋 25754f8e](https://github.com/Uplus-GETDDO/getddo-be/blob/25754f8eeb7f33365311f3da319664e1f7faa8a5/README.md)
-- 단일 발표 요청의 구현 기준: [GD-199 PR #108](https://github.com/Uplus-GETDDO/getddo-be/pull/108), `65889fc`. 작성 시점 미병합이며 README 브랜치의 구현 완료와 구분한다.
+- 단일 발표 요청의 구현 기준: [GD-199 PR #108](https://github.com/Uplus-GETDDO/getddo-be/pull/108), 2026-10-17 병합 완료. 현재는 관리자 발표 요청 한 번으로 확인·최초 공개를 함께 처리한다.
 
 ## 요약
 
 README에는 발표용 큰 흐름을 두고, 이 문서는 자동 추첨의 입력 고정·결과 확정과 관리자 검토·재추첨·최초 공개의 상세 호출을 설명한다. 실행 소유권 관리 등 일부 중간 호출은 생략한 설명용 시퀀스다.
 
-마감 5분 후 자동으로 진행하는 추첨과 관리자의 명시적인 결과 공개는 서로 다른 단계다. 정합성 검사 API는 검토를 돕는 별도 기능이며, 단일 발표 요청 전에 반드시 호출해야 하는 사전 확인 API를 뜻하지 않는다.
+마감 1분 후 자동으로 진행하는 추첨과 관리자의 명시적인 결과 공개는 서로 다른 단계다. 정합성 검사 API는 검토를 돕는 별도 기능이며, 단일 발표 요청 전에 반드시 호출해야 하는 사전 확인 API를 뜻하지 않는다.
 
 공용 정책은 [getddo-spec의 추첨 규칙](https://github.com/Uplus-GETDDO/getddo-spec/blob/main/02-domain/drawing.md)을 원본으로 사용한다. 이 문서는 구현 설명을 이동한 것으로 공용 정책을 새로 확정하거나 테스트·배포 완료를 추가로 주장하지 않는다.
 
-[README의 도메인별 수행 경과](https://github.com/Uplus-GETDDO/getddo-be/blob/docs/GD-212/README.md#프로젝트-수행-경과) · [멘토링 안내](Mentoring) · [전체 아키텍처](Mentoring-Architecture)
+[README의 도메인별 수행 경과](https://github.com/Uplus-GETDDO/getddo-be/blob/dev/README.md#핵심-기능과-설계) · [멘토링 안내](Mentoring) · [전체 아키텍처](Mentoring-Architecture)
 
 ## 자동 추첨과 결과 확정
 
@@ -32,7 +32,7 @@ sequenceDiagram
     participant A as DrawingSelectionService
     participant DB as MySQL
 
-    W->>S: 마감 5분이 지난 이벤트의 최초 실행 등록
+    W->>S: 마감 1분이 지난 이벤트의 최초 실행 등록
     S->>DB: 이벤트 FOR UPDATE
     S->>DB: 기존 최초 실행 조회 또는 PREPARING 등록
     S-->>W: 등록 커밋 후 runId 반환
@@ -112,7 +112,7 @@ sequenceDiagram
 
 ## 관련 자료
 
-- [후보·결과 저장](https://github.com/Uplus-GETDDO/getddo-be/blob/65889fc6e76d0ed090e05324d81c90be431c0176/docs/03-database/drawing-selection-storage.md)
-- [관리자 조회·정합성 검증](https://github.com/Uplus-GETDDO/getddo-be/blob/65889fc6e76d0ed090e05324d81c90be431c0176/docs/02-api/admin-draw-inspection.md)
-- [공개 버전과 확인 근거 저장](https://github.com/Uplus-GETDDO/getddo-be/blob/65889fc6e76d0ed090e05324d81c90be431c0176/docs/03-database/draw-publication-storage.md)
-- [추첨 실패 복구](https://github.com/Uplus-GETDDO/getddo-be/blob/65889fc6e76d0ed090e05324d81c90be431c0176/docs/06-runbook/draw-execution-recovery.md)
+- [후보·결과 저장](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/docs/03-database/drawing-selection-storage.md)
+- [관리자 조회·정합성 검증](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/docs/02-api/admin-draw-inspection.md)
+- [공개 버전과 확인 근거 저장](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/docs/03-database/draw-publication-storage.md)
+- [추첨 실패 복구](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/docs/06-runbook/draw-execution-recovery.md)

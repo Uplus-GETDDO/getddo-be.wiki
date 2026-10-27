@@ -1,6 +1,6 @@
 # 이벤트·경품 관리와 취소·모집 상태 전환
 
-[README 수행 경과](https://github.com/Uplus-GETDDO/getddo-be/blob/docs/GD-212/README.md#프로젝트-수행-경과) · [멘토링 안내](Mentoring) · [이벤트 ERD](ERD-event) · [테스트 결과](Mentoring-Tests)
+[README 수행 경과](https://github.com/Uplus-GETDDO/getddo-be/blob/dev/README.md#핵심-기능과-설계) · [멘토링 안내](Mentoring) · [이벤트 ERD](ERD-event) · [테스트 결과](Mentoring-Tests)
 
 README에는 시연의 큰 흐름과 핵심 선택을 두고, 이 문서에는 요청 처리 순서와 저장 경계·문제 해결 근거를 정리합니다. 다이어그램은 핵심 서비스와 저장 작업을 중심으로 표현했으며 Controller의 응답 변환 등은 생략했습니다.
 
@@ -59,7 +59,7 @@ sequenceDiagram
 | 재추첨 중 사용자 표시 | 발표 기록이 있으면 `PUBLISHED`, 최초 발표 전이면 `DRAW_CONFIRMED`로 표현합니다. 관리자 응답에는 실제 `REDRAWING`을 제공합니다. |
 | 삭제된 이벤트 | 사용자·관리자 목록과 상세에서 제외합니다. 상세는 없는 이벤트와 동일하게 404로 처리합니다. |
 
-관리자 응답의 `drawScheduledAt`은 마감 +5분의 최초 자동 추첨 기준 시각입니다. 실제 당첨자 공개 시각은 관리자의 발표 요청으로 정해지므로 이 값으로 사용자 발표 카운트다운을 만들지 않습니다.
+관리자 응답의 `drawScheduledAt`은 마감 +1분의 최초 자동 추첨 기준 시각입니다. 실제 당첨자 공개 시각은 관리자의 발표 요청으로 정해지므로 이 값으로 사용자 발표 카운트다운을 만들지 않습니다.
 
 ### ③ 시작 전 수정과 경품 교체
 
@@ -232,10 +232,10 @@ sequenceDiagram
 
 ## 관련 구현과 테스트
 
-- [등록 서비스](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/event/service/EventRegistrationService.java) · [조회 서비스](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/event/service/EventQueryService.java)
-- [수정 서비스](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/event/service/EventModificationService.java) · [경품 등수 교체](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/storage/db/src/main/java/com/getddo/db/event/entity/EventEntity.java)
-- [삭제 서비스](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/event/service/EventDeletionService.java) · [취소 서비스](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/event/service/EventCancellationService.java)
-- [전용 워커](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/api/src/main/java/com/getddo/api/event/config/EventLifecycleWorker.java) · [이벤트별 전환](https://github.com/Uplus-GETDDO/getddo-be/blob/6daa51196d24cce298d2824cdeae0ef883fa4408/core/src/main/java/com/getddo/core/event/service/EventLifecycleTransitionService.java)
+- [등록 서비스](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/event/service/EventRegistrationService.java) · [조회 서비스](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/event/service/EventQueryService.java)
+- [수정 서비스](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/event/service/EventModificationService.java) · [경품 등수 교체](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/storage/db/src/main/java/com/getddo/db/event/entity/EventEntity.java)
+- [삭제 서비스](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/event/service/EventDeletionService.java) · [취소 서비스](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/event/service/EventCancellationService.java)
+- [전용 워커](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/api/src/main/java/com/getddo/api/event/config/EventLifecycleWorker.java) · [이벤트별 전환](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/core/src/main/java/com/getddo/core/event/service/EventLifecycleTransitionService.java)
 - [등록 통합 테스트](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/api/src/integrationTest/java/com/getddo/api/event/AdminEventRegistrationTest.java) · [수정 통합 테스트](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/api/src/integrationTest/java/com/getddo/api/event/AdminEventModificationTest.java)
 - [삭제 통합 테스트](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/api/src/integrationTest/java/com/getddo/api/event/AdminEventDeletionTest.java) · [취소 통합 테스트](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/api/src/integrationTest/java/com/getddo/api/event/AdminEventCancellationTest.java)
 - [모집 상태·감사 통합 테스트](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/api/src/integrationTest/java/com/getddo/api/event/EventLifecycleAndAuditIntegrationTest.java) · [내부 상태 변경 통합 테스트](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/storage/db/src/integrationTest/java/com/getddo/db/event/EventStatusChangeIntegrationTest.java)
