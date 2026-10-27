@@ -4,7 +4,7 @@
 
 도메인을 선택하면 전체 ERD 이미지와 테이블별 컬럼·키·관계를 확인할 수 있습니다. **11개 도메인 · 45개 테이블 · 397개 컬럼 · 96개 FK 제약**은 2026-10-16 표의 집계입니다. 이번에는 전체 이미지와 이벤트·응모 이미지를 교체하고, 이벤트 표에 V031의 `detail_image_key`를 추가했습니다. 전체 메타데이터 집계는 재실행하지 않았습니다.
 
-[백엔드 README](https://github.com/Uplus-GETDDO/getddo-be/tree/dev#erd) · [ERDCloud](https://www.erdcloud.com/d/vuDvgmGQcvHf6f6g9) · [전체 원본 이미지](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-23/full.png)
+[백엔드 README](https://github.com/Uplus-GETDDO/getddo-be/tree/dev#erd) · [ERDCloud](https://www.erdcloud.com/d/TD6HcLSupbKDD9Z2E) · [전체 원본 이미지](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-23/full.png)
 
 ## 기준 자료
 

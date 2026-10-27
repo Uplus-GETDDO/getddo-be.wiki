@@ -46,7 +46,7 @@ flowchart LR
 
 2026-10-16에 제공된 **ERDCloud 내보내기 원본 PNG(8030×4692)**로 전체·도메인별 이미지를 갱신했다. 컬럼·관계 표는 dev `88833cef`의 전체 Flyway 적용 결과를 기준으로 45개 테이블·397개 컬럼·96개 FK 제약을 정리했다. 이미지가 물리 정의를 대체하지 않으며 실제 스키마는 [V026 응모 거절 확장](https://github.com/Uplus-GETDDO/getddo-be/blob/88833cef9971068d8042bb4fd7078db3da65f381/storage/db/src/main/resources/db/migration/event/V026__add_entry_rejection_columns.sql) 등을 포함한 전체 Flyway가 기준이다. DBML의 후속 변경 누락은 그대로 옮기지 않았다. 이전 2026-10-02 이미지 파일은 이력 자료로 보존했다.
 
-[전체 ERD와 도메인별 이미지](ERD) · [원격 DBML](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/docs/03-database/schema.dbml) · [Flyway 목록](https://github.com/Uplus-GETDDO/getddo-be/tree/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/storage/db/src/main/resources/db/migration) · [ERDCloud](https://www.erdcloud.com/d/vuDvgmGQcvHf6f6g9)
+[전체 ERD와 도메인별 이미지](ERD) · [원격 DBML](https://github.com/Uplus-GETDDO/getddo-be/blob/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/docs/03-database/schema.dbml) · [Flyway 목록](https://github.com/Uplus-GETDDO/getddo-be/tree/15f2d95c0ddd26083b80149bfb5c9bd576fc67cc/storage/db/src/main/resources/db/migration) · [ERDCloud](https://www.erdcloud.com/d/TD6HcLSupbKDD9Z2E)
 
 ## 멘토링에서 확인할 부분
 

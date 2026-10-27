@@ -2,7 +2,7 @@
 
 정리: Codex · 갱신일: 2026-10-16 · 담당자 확인 전
 
-[ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/full.png) · [ERDCloud](https://www.erdcloud.com/d/vuDvgmGQcvHf6f6g9)
+[ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/full.png) · [ERDCloud](https://www.erdcloud.com/d/TD6HcLSupbKDD9Z2E)
 
 일일·연속 출석과 보상 청구에 해당하는 도메인 이미지와 5개 테이블의 컬럼·관계를 정리했습니다.
 

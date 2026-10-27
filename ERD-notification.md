@@ -2,7 +2,7 @@
 
 정리: Codex · 갱신일: 2026-10-16 · 담당자 확인 전
 
-[ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/full.png) · [ERDCloud](https://www.erdcloud.com/d/vuDvgmGQcvHf6f6g9)
+[ERD 목록](ERD) · [전체 원본](https://raw.githubusercontent.com/wiki/Uplus-GETDDO/getddo-be/assets/erd-2026-10-16/full.png) · [ERDCloud](https://www.erdcloud.com/d/TD6HcLSupbKDD9Z2E)
 
 알림 생성 작업과 사용자 알림에 해당하는 도메인 이미지와 2개 테이블의 컬럼·관계를 정리했습니다.
 
