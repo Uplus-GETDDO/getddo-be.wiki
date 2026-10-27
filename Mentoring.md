@@ -1,13 +1,17 @@
-# GETDDO 멘토링 안내
+<a id="getddo-멘토링-안내"></a>
 
-- 작성: Codex / 박지훈 검토용
+# GETDDO 기술 문서 안내
+
+- 작성: Codex
 - 기준: 2026-10-27 KST, README·dev `c1da1bb7`
 - 관련 작업: [GD-212](https://ureca4.atlassian.net/browse/GD-212)
 - 검토 상태: 담당자 확인 전. 게시 여부와 기능 완료 여부는 구분한다.
 
-[멘토링 순서](Mentoring) · [아키텍처](Mentoring-Architecture) · [기능별 설명](Mentoring-Features) · [테스트 결과](Mentoring-Tests)
+[문서 안내](Mentoring) · [아키텍처](Mentoring-Architecture) · [기능별 설명](Mentoring-Features) · [테스트 결과](Mentoring-Tests)
 
-## 설명 순서
+<a id="설명-순서"></a>
+
+## 문서 구성
 
 | 순서 | 주제 | 설명할 질문 | 자료 |
 | --- | --- | --- | --- |
@@ -48,7 +52,9 @@ README의 전체 ERD 이미지와 11개 도메인·46개 테이블 구성을 따
 
 [전체 ERD와 도메인별 설명](ERD) · [Flyway 목록](https://github.com/Uplus-GETDDO/getddo-be/tree/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/storage/db/src/main/resources/db/migration)
 
-## 멘토링에서 확인할 부분
+<a id="멘토링에서-확인할-부분"></a>
+
+## 핵심 설계와 검증 항목
 
 - 응모권 한 장의 현재 상태와 변경 이력을 분리한 이유, 중복·동시 사용 방지 방법.
 - 응모·차감·이력, 이벤트 취소·반환, 업무 변경·감사가 함께 커밋되는 범위.

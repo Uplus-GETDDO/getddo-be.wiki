@@ -6,7 +6,7 @@
 - 기준 코드: README·dev `c1da1bb7`. 날짜·커밋이 표시된 테스트 결과는 당시 실행 기록으로 보존
 - 검토 상태: 담당자 확인 전. 설명 게시·CI 성공·병합·실제 운영 완료를 구분한다.
 
-[멘토링 순서](Mentoring) · [기능별 요약](Mentoring-Features) · [알림](Mentoring-Notification-Flows) · [게임](Mentoring-Game-Flows) · [백오피스](Mentoring-Backoffice-Flows) · [배너](Mentoring-Banner-Flows)
+[문서 안내](Mentoring) · [기능별 요약](Mentoring-Features) · [알림](Mentoring-Notification-Flows) · [게임](Mentoring-Game-Flows) · [백오피스](Mentoring-Backoffice-Flows) · [배너](Mentoring-Banner-Flows)
 
 ## 개요
 

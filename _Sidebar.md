@@ -4,9 +4,9 @@
 - [문제 해결](Home#문제-해결)
 - [아키텍처](Home#아키텍처)
 
-**멘토링**
+**기술 문서**
 
-- [소개와 발표 순서](Mentoring)
+- [문서 구성과 읽는 순서](Mentoring)
 - [기능별 구현 상세 모아보기](Feature-Implementation-Overview)
 - [전체 아키텍처](Mentoring-Architecture)
 - [기능별 설명·사용 이유](Mentoring-Features)

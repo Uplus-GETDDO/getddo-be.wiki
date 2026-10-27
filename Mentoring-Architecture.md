@@ -3,7 +3,7 @@
 - 갱신: 2026-10-27 / Codex, 담당자 확인 전
 - 기준: [최신 README](https://github.com/Uplus-GETDDO/getddo-be/blob/c1da1bb74e4ef366e8bf9dbd2831072ff7d40f68/README.md#아키텍처), 백엔드 dev `c1da1bb7`
 
-[멘토링 안내](Mentoring) · [기능별 설명](Mentoring-Features) · [정합성 검증](Consistency-Verification)
+[기술 문서 안내](Mentoring) · [기능별 설명](Mentoring-Features) · [정합성 검증](Consistency-Verification)
 
 ## 1. 시스템 구성
 

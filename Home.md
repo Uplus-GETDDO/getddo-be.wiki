@@ -1,12 +1,16 @@
-# GETDDO Backend 기술 기록
+<a id="getddo-backend-기술-기록"></a>
 
-GETDDO 백엔드에서 마주한 문제, 검토한 선택지와 검증 결과를 기록합니다. 프로젝트는 출석·미션·게임 활동과 응모권·이벤트·추첨을 다룹니다. 구현된 기능과 후속 연결은 기준 dev를 명시한 멘토링 자료에서 구분합니다. 기능 범위와 도메인 정책은 [공용 명세](https://github.com/Uplus-GETDDO/getddo-spec)를 기준으로 확인합니다.
+# GETDDO Backend 기술 문서
 
-## 멘토링 자료
+GETDDO 백엔드에서 마주한 문제, 검토한 선택지와 검증 결과를 기록합니다. 프로젝트는 출석·미션·게임 활동과 응모권·이벤트·추첨을 다룹니다. 구현된 기능과 후속 연결은 기준 dev를 명시한 기술 문서에서 구분합니다. 기능 범위와 도메인 정책은 [공용 명세](https://github.com/Uplus-GETDDO/getddo-spec)를 기준으로 확인합니다.
+
+<a id="멘토링-자료"></a>
+
+## 기술 문서
 
 **소개 → ERD → 전체 아키텍처 → 기능별 설명·사용 이유 → 테스트 결과** 순서로 확인합니다.
 
-- [멘토링 안내](Mentoring)
+- [기술 문서 안내](Mentoring)
 - [기능별 구현 상세 모아보기](Feature-Implementation-Overview)
 - [전체 아키텍처와 책임 경계](Mentoring-Architecture)
 - [기능별 구현·사용 이유·대표 테스트](Mentoring-Features)

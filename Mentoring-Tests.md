@@ -1,11 +1,11 @@
 # 테스트 결과와 검증 범위
 
-- 실행일: 2026-10-16 KST / 작성: Codex, 박지훈 검토용
+- 실행일: 2026-10-16 KST / 작성: Codex
 - 기준 코드: dev `15f2d95c0ddd26083b80149bfb5c9bd576fc67cc`. GD-212에서는 README·Wiki만 변경했다.
 - 관련 작업: [GD-212](https://ureca4.atlassian.net/browse/GD-212)
 - 전체 결과: **BUILD SUCCESSFUL**, 테스트 **2,204개**, 실패 0·오류 0·건너뜀 0.
 
-[멘토링 순서](Mentoring) · [아키텍처](Mentoring-Architecture) · [기능별 설명](Mentoring-Features)
+[문서 안내](Mentoring) · [아키텍처](Mentoring-Architecture) · [기능별 설명](Mentoring-Features)
 
 ## 현재 구현과 과거 시험의 구분 — 2026-10-27
 

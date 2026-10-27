@@ -2,7 +2,7 @@
 
 응모권, 출석, 미션, 이벤트 응모, 요청 빈도 제한이 요청 하나를 어떻게 처리하는지와 그렇게 만든 이유를 정리합니다. 측정 값은 노트북 한 대(Docker MySQL 8.4)에서 잰 상대 비교이며 운영 성능이 아닙니다.
 
-[멘토링 순서](Mentoring) · [아키텍처](Mentoring-Architecture) · [기능별 설명](Mentoring-Features) · [테스트 결과](Mentoring-Tests)
+[문서 안내](Mentoring) · [아키텍처](Mentoring-Architecture) · [기능별 설명](Mentoring-Features) · [테스트 결과](Mentoring-Tests)
 
 목차: [응모권](#응모권) · [출석](#출석) · [미션](#미션) · [이벤트 응모](#이벤트-응모) · [요청 빈도 제한](#요청-빈도-제한)
 

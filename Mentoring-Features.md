@@ -1,11 +1,11 @@
 # 기능별 구현 방식·사용 이유·검증 근거
 
-- 작성: Codex / 박지훈 검토용
+- 작성: Codex
 - 기준: 2026-10-27 KST, README·dev `c1da1bb7`
 - 관련 작업: [GD-212](https://ureca4.atlassian.net/browse/GD-212)
 - 검토 상태: 담당자 확인 전. 게시 여부와 기능 완료 여부는 구분한다.
 
-[멘토링 순서](Mentoring) · [아키텍처](Mentoring-Architecture) · [기능별 설명](Mentoring-Features) · [테스트 결과](Mentoring-Tests)
+[문서 안내](Mentoring) · [아키텍처](Mentoring-Architecture) · [기능별 설명](Mentoring-Features) · [테스트 결과](Mentoring-Tests)
 
 기능별로 “어떤 요청을 처리하는가 → 현재 구현 방식 → 이 방식이 해결하는 문제 → 무엇을 테스트했는가” 순서로 설명한다. 아래 이유는 현재 코드의 책임과 효과를 설명한 것이며, 과거에 모든 대안을 비교·채택했다는 주장은 아니다. 실제 실행 결과·테스트 수는 [테스트 결과](Mentoring-Tests)를 함께 본다.
 

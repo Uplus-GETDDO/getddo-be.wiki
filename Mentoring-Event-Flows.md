@@ -1,6 +1,6 @@
 # 이벤트·경품 관리와 취소·모집 상태 전환
 
-[README 수행 경과](https://github.com/Uplus-GETDDO/getddo-be/blob/dev/README.md#핵심-기능과-설계) · [멘토링 안내](Mentoring) · [이벤트 ERD](ERD-event) · [테스트 결과](Mentoring-Tests)
+[README 수행 경과](https://github.com/Uplus-GETDDO/getddo-be/blob/dev/README.md#핵심-기능과-설계) · [기술 문서 안내](Mentoring) · [이벤트 ERD](ERD-event) · [테스트 결과](Mentoring-Tests)
 
 README에는 시연의 큰 흐름과 핵심 선택을 두고, 이 문서에는 요청 처리 순서와 저장 경계·문제 해결 근거를 정리합니다. 다이어그램은 핵심 서비스와 저장 작업을 중심으로 표현했으며 Controller의 응답 변환 등은 생략했습니다.
 
