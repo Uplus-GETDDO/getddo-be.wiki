@@ -7,6 +7,7 @@ GETDDO 백엔드에서 마주한 문제, 검토한 선택지와 검증 결과를
 **소개 → ERD → 전체 아키텍처 → 기능별 설명·사용 이유 → 테스트 결과** 순서로 확인합니다.
 
 - [멘토링 안내](Mentoring)
+- [기능별 구현 상세 모아보기](Feature-Implementation-Overview)
 - [전체 아키텍처와 책임 경계](Mentoring-Architecture)
 - [기능별 구현·사용 이유·대표 테스트](Mentoring-Features)
 - [이벤트·경품 관리와 취소·모집 상태 전환](Mentoring-Event-Flows)
