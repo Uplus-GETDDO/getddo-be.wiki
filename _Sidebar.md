@@ -1,8 +1,6 @@
 **GETDDO Backend**
 
 - [Home](Home)
-- [기술 선택과 설계](Home#기술-선택과-설계)
-- [성능 검증](Home#성능-검증)
 - [문제 해결](Home#문제-해결)
 - [아키텍처](Home#아키텍처)
 
@@ -21,12 +19,6 @@
 - [추첨·결과 공개 상세 시퀀스](Mentoring-Drawing-Sequences)
 - [테스트 결과](Mentoring-Tests)
 - [정합성 보장과 검증](Consistency-Verification)
-
-**기술 글**
-
-- [정기 릴리스·서버 배포·버전 발행과 실패 대응](CI-CD-Release-Recovery)
-- [Docker·Compose 선택과 트레이드오프](Docker-Compose-Choice)
-- [UUID v7 선택과 MySQL 삽입 실험](MySQL-UUID-v4-v7)
 
 **ERD**
 
